@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>paper_two_causal_spillovers</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="paper_two_causal_spillovers_files/libs/clipboard/clipboard.min.js"></script>
+<script src="paper_two_causal_spillovers_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="paper_two_causal_spillovers_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="paper_two_causal_spillovers_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="paper_two_causal_spillovers_files/libs/quarto-html/popper.min.js"></script>
+<script src="paper_two_causal_spillovers_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="paper_two_causal_spillovers_files/libs/quarto-html/anchor.min.js"></script>
+<link href="paper_two_causal_spillovers_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="paper_two_causal_spillovers_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="paper_two_causal_spillovers_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="paper_two_causal_spillovers_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="paper_two_causal_spillovers_files/libs/bootstrap/bootstrap-652641348a67e24ece197d93bd7b57fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="paper-2-causal-spillover-effects-of-nrbs-2015-capital-floor-mandate" class="level1">
+<h1>Paper 2 — Causal Spillover Effects of NRB’s 2015 Capital-Floor Mandate</h1>
+<p><strong>Status:</strong> design settled, not yet implemented. <strong>Target venue:</strong> econometrics/finance venue, or ICAIF’s applied track.ss</p>
+<p><strong>One-line description:</strong> Estimate the causal spillover effect of NRB’s 2015 capital-floor mandate on Nepali BFIs, using Paper 1’s reconstructed interbank exposure matrix <span class="math inline">\(\hat W_t\)</span> as the exposure-mapping weight in an Aronow–Samii/Leung-style interference design.</p>
+<p><strong>Dependency on Paper 1 is strictly one-directional</strong>: Paper 1 consumes covariates + marginals + capital and outputs <span class="math inline">\(\hat W_t\)</span>. Paper 2 takes <span class="math inline">\(\hat W_t\)</span> as a fixed input and combines it with the capital-floor treatment dose and P&amp;L outcomes to estimate the causal spillover effect. None of Paper 2’s causal-identification machinery (DiD/RDD, parallel trends, no-sorting) appears anywhere in Paper 1’s model — see <code>paper1_network_reconstruction.md</code>.</p>
+<hr>
+<section id="identification-design" class="level2">
+<h2 class="anchored" data-anchor-id="identification-design">1. Identification design</h2>
+<ul>
+<li><strong>Primary</strong>: event-study / difference-in-differences around the 2015 capital-floor mandate year — treat the mandate as a quasi-random shock, under a parallel-trends assumption.</li>
+<li><strong>Secondary / robustness</strong>: regression discontinuity near the capital-floor threshold itself — under a no-sorting-near-cutoff assumption.</li>
+</ul>
+</section>
+<section id="interference-structure-aronowsamii-leung-style" class="level2">
+<h2 class="anchored" data-anchor-id="interference-structure-aronowsamii-leung-style">2. Interference structure (Aronow–Samii / Leung style)</h2>
+<p>Outcome for bank <span class="math inline">\(i\)</span> depends on two exposure components. Formalized as a panel regression (the natural functional form implied by the DiD design in §1 — stated explicitly here so every term can be matched one-to-one to a raw variable in §4):</p>
+<p><span class="math display">\[y_{i,t} = \beta \cdot \text{dose}_{i,t} + \gamma \cdot \text{spillover}_{i,t} + \delta^\top Z_{i,t} + \alpha_i + \tau_t + \varepsilon_{i,t} \qquad \text{(Eq. A)}\]</span></p>
+<ul>
+<li><strong>Direct treatment dose</strong> (<span class="math inline">\(\text{dose}_{i,t}\)</span>): own distance below the floor</li>
+<li><strong>Network exposure</strong> (the spillover carrier): neighbors’ treatment dose, weighted by Paper 1’s reconstructed exposure matrix: <span class="math display">\[\text{spillover}_{i,t} = \sum_j \hat W_{ij,t} \cdot \text{dose}_{j,t} \qquad \text{(Eq. B)}\]</span></li>
+<li><span class="math inline">\(Z_{i,t}\)</span>: the control vector (§4d)</li>
+<li><span class="math inline">\(\alpha_i, \tau_t\)</span>: bank and period fixed effects (absorb time-invariant bank heterogeneity and common shocks, standard in DiD)</li>
+</ul>
+<p>This is the exposure-mapping function <span class="math inline">\(f(z,\theta_i) \to D_i\)</span> in Aronow-Samii’s framework — here instantiated with <span class="math inline">\(\hat W_t\)</span> as the weighting structure instead of a known/designed network.</p>
+</section>
+<section id="the-aronowsamii-observational-vs-randomized-caveat-applies-throughout" class="level2">
+<h2 class="anchored" data-anchor-id="the-aronowsamii-observational-vs-randomized-caveat-applies-throughout">3. The Aronow–Samii observational-vs-randomized caveat (applies throughout)</h2>
+<p>Aronow &amp; Samii (2017)’s unbiasedness and conservative-variance guarantees (Horvitz-Thompson / Hájek estimators, the generalized propensity score <span class="math inline">\(\pi_i(d_k)\)</span>) are <strong>design-based</strong>: they hold because <span class="math inline">\(\Pr(Z=z)\)</span> is known by construction in a randomized experiment.</p>
+<p>The NRB capital-floor mandate is <strong>not</strong> a randomized assignment — it’s a regulator-driven, observational shock. So throughout this paper, <span class="math inline">\(\pi_i(d_k)\)</span> must instead be <strong>estimated</strong> from observables (size, capital ratio, BFI class) under a <strong>selection-on-observables / conditional ignorability</strong> assumption — the paper itself gestures at this extension via Tchetgen Tchetgen &amp; VanderWeele (2012).</p>
+<p><strong>Consequence</strong>: every property that would be “guaranteed” in Aronow-Samii’s original randomized setting (unbiasedness, conservative variance) becomes <strong>conditional on the propensity model being correctly specified</strong> in this paper. This downgrade applies to <em>every</em> regressor and estimator below, not just the headline spillover term — it should be stated once, prominently, and then referenced rather than re-derived at each step.</p>
+</section>
+<section id="variable-inventory" class="level2">
+<h2 class="anchored" data-anchor-id="variable-inventory">4. Variable inventory</h2>
+<p>Eq. (A) is estimated once per outcome — <span class="math inline">\(y_{i,t}\)</span> is instantiated separately for each row in §4b (same <span class="math inline">\(\text{dose}\)</span>, <span class="math inline">\(\text{spillover}\)</span>, <span class="math inline">\(Z_{i,t}\)</span> on the right-hand side each time).</p>
+<section id="a.-treatment-dose-textdose_it-in-eq.-a-b" class="level3">
+<h3 class="anchored" data-anchor-id="a.-treatment-dose-textdose_it-in-eq.-a-b">4a. Treatment dose — <span class="math inline">\(\text{dose}_{i,t}\)</span> in Eq. (A), (B)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Built from</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital-floor distance</td>
+<td><code>1 CAPITAL FUND</code> (Balance Sheet, Liabilities) ÷ size, measured against the 2015 regulatory floor</td>
+<td><span class="math inline">\(\text{dose}_{i,t} = \text{floor} - \dfrac{\text{CAPITAL FUND}_{i,t}}{\text{size}_{i,t}}\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b.-direct-outcomes-y_it-in-eq.-a-one-row-per-model-run" class="level3">
+<h3 class="anchored" data-anchor-id="b.-direct-outcomes-y_it-in-eq.-a-one-row-per-model-run">4b. Direct outcomes — <span class="math inline">\(y_{i,t}\)</span> in Eq. (A), one row per model run</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>NRB field</th>
+<th>Symbol instantiation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>12. Net Profit</code> / <code>9. Net Loss</code></td>
+<td><span class="math inline">\(y_{i,t} = \text{NetProfit}_{i,t}\)</span> (primary outcome)</td>
+</tr>
+<tr class="even">
+<td><code>7.1.1 / 7.1.2 / 7.1.3</code> loan-loss provision breakdown</td>
+<td><span class="math inline">\(y_{i,t} = \text{Provision}_{i,t}\)</span> (General Pass/Watch, Special, Additional — run separately or summed)</td>
+</tr>
+<tr class="odd">
+<td><code>8. Loan Written Off</code></td>
+<td><span class="math inline">\(y_{i,t} = \text{WriteOff}_{i,t}\)</span></td>
+</tr>
+<tr class="even">
+<td><code>1. Interest Income − 1. Interest Expense</code></td>
+<td><span class="math inline">\(y_{i,t} = \text{NIM}_{i,t}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>10. Provision for Income Tax</code> is <strong>not</strong> an outcome — it’s a control, moved to §4d below (it was mislabeled as an outcome in the first draft of this file).</p>
+</section>
+<section id="c.-spillover-network-exposure-term-eq.-b" class="level3">
+<h3 class="anchored" data-anchor-id="c.-spillover-network-exposure-term-eq.-b">4c. Spillover / network-exposure term — Eq. (B)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Source</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\hat W_{ij,t}\)</span></td>
+<td><strong>output of Paper 1</strong> — not re-estimated here, treated as fixed</td>
+<td>weight in Eq. (B)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\text{dose}_{j,t}\)</span></td>
+<td>same construction as §4a, applied to neighbor <span class="math inline">\(j\)</span></td>
+<td>summed term in Eq. (B)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="d.-controls-components-of-z_it-in-eq.-a" class="level3">
+<h3 class="anchored" data-anchor-id="d.-controls-components-of-z_it-in-eq.-a">4d. Controls — components of <span class="math inline">\(Z_{i,t}\)</span> in Eq. (A)</h3>
+<p>Same underlying raw fields as Paper 1’s <span class="math inline">\(X_{i,t}\)</span> (<code>paper1_network_reconstruction.md</code> §8e), reused here as regression controls rather than SBM reconstruction inputs — kept as a <em>separate</em> symbol (<span class="math inline">\(Z_{i,t}\)</span>, not <span class="math inline">\(X_{i,t}\)</span>) since here they enter a linear control vector, not a fitness exponent.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Built from</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(Z^{(1)}_{i,t}\)</span></td>
+<td><code>1 LIQUID FUNDS</code> (Assets) ÷ size</td>
+<td>liquidity ratio</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Z^{(2)}_{i,t}\)</span></td>
+<td><code>4 LOANS &amp; ADVANCES</code> ÷ <code>3 DEPOSITS</code></td>
+<td>loan-to-deposit pressure</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Z^{(3)}_{i,t}\)</span></td>
+<td><code>2.a NRB</code> ÷ <code>2 BORROWINGS</code></td>
+<td>NRB-dependence</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Z^{(4)}_{i,t}\)</span></td>
+<td><code>3 DEPOSITS</code> composition (Current/Savings/Fixed/Call)</td>
+<td>funding stability</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Z^{(5)}_{i,t}\)</span></td>
+<td><code>10. Provision for Income Tax</code> ÷ pre-tax profit</td>
+<td>effective tax rate (moved here from §4b)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Z^{(6)}_{i,t}\)</span> (optional)</td>
+<td><code>3.e Bonds and Securities</code> ÷ <code>2 BORROWINGS</code></td>
+<td>wholesale market access</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Z^{(7)}_{i,t}\)</span> (optional)</td>
+<td><code>2.c Foreign Banks and Fin. Ins.</code> (Liabilities)</td>
+<td>domestic vs.&nbsp;foreign interbank split</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="e.-statement-of-credit-secondary-outcome-concentration-control" class="level3">
+<h3 class="anchored" data-anchor-id="e.-statement-of-credit-secondary-outcome-concentration-control">4e. Statement of Credit — secondary outcome / concentration control</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Role</th>
+<th>Symbol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sector-wise credit (12 sectors + Others)</td>
+<td>secondary outcome, or concentration control</td>
+<td><span class="math inline">\(y_{i,t} = \text{SectorCredit}_{i,t}\)</span>, or an added <span class="math inline">\(Z^{(8)}_{i,t}\)</span> term</td>
+</tr>
+<tr class="even">
+<td>Product-wise credit</td>
+<td>control (loan-product mix)</td>
+<td>component of <span class="math inline">\(Z_{i,t}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Collateral-wise credit</td>
+<td>asset-quality control candidate</td>
+<td>component of <span class="math inline">\(Z_{i,t}\)</span> if used</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coverage caveat</strong>: <code>nrb_statement_of_credit.csv</code> currently has only 2 years of coverage in the extracted data — usable as a cross-sectional control at the mandate year if available, but <strong>not</strong> as a full event-study panel unless more years are collected.</p>
+</section>
+<section id="f.-terms-with-no-raw-field-source-latentlearned" class="level3">
+<h3 class="anchored" data-anchor-id="f.-terms-with-no-raw-field-source-latentlearned">4f. Terms with no raw-field source (latent/learned)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Appears in</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\beta, \gamma, \delta\)</span></td>
+<td>Eq. (A)</td>
+<td><strong>estimated</strong> regression coefficients</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\alpha_i, \tau_t\)</span></td>
+<td>Eq. (A)</td>
+<td><strong>estimated</strong> fixed effects</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\varepsilon_{i,t}\)</span></td>
+<td>Eq. (A)</td>
+<td>residual</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\pi_i(d_k)\)</span></td>
+<td>§3</td>
+<td><strong>estimated</strong> generalized propensity score, modeled as a function of <span class="math inline">\(X^{(1)}_{i,t}, X^{(2)}_{i,t}\)</span> (size, capital ratio — same raw fields as Paper 1’s covariates, reused as the propensity-model inputs) and BFI class</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="data-pipeline-caveats-relevant-to-this-paper" class="level2">
+<h2 class="anchored" data-anchor-id="data-pipeline-caveats-relevant-to-this-paper">5. Data-pipeline caveats relevant to this paper</h2>
+<ul>
+<li>The <code>item_code</code> collision documented in <code>paper1_network_reconstruction.md</code> §9 (Liabilities vs. Assets side both restarting at 1) affects the covariate/control construction in §4d as well, since several controls here pull from both sides of the Balance Sheet. Needs the same <code>side</code> column fix before any automated join.</li>
+<li>P&amp;L <code>item_code</code>s do not collide across Income/Expense sides in the same way balance-sheet Liabilities/Assets do (confirmed from the same extraction run) — the outcome variables in §4b are safe to join on <code>item_code</code> + <code>statement == "profit_and_loss"</code> as-is.</li>
+</ul>
+</section>
+<section id="paper-structure-not-yet-drafted-in-detail-placeholder" class="level2">
+<h2 class="anchored" data-anchor-id="paper-structure-not-yet-drafted-in-detail-placeholder">6. Paper structure (not yet drafted in detail — placeholder)</h2>
+<p>Econometrics-venue structure: Intro/motivation → institutional background (2015 mandate) → identification strategy (DiD + RDD) → data (NRB panel + <span class="math inline">\(\hat W_t\)</span> from Paper 1) → results → robustness (RDD, alternative propensity specifications per §3) → discussion.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

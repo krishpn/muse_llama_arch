@@ -1,7 +1,7 @@
 # Paper 2 — Causal Spillover Effects of NRB's 2015 Capital-Floor Mandate
 
 **Status:** design settled, not yet implemented. **Target venue:** econometrics/finance venue, or
-ICAIF's applied track.
+ICAIF's applied track.ss
 
 **One-line description:** Estimate the causal spillover effect of NRB's 2015 capital-floor
 mandate on Nepali BFIs, using Paper 1's reconstructed interbank exposure matrix $\hat W_t$ as the

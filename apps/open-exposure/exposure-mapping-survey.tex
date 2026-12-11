@@ -1,0 +1,1867 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  15pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[backend=biber,style=authoryear,natbib=true]{biblatex}
+\addbibresource{book.bib}
+
+
+% ==========================================
+% --- STYLE & FORMATTING SWITCH FLAG ---
+% ==========================================
+% Options: preprint, apa7, aaai
+\def\targetstyle{apa7}
+% ==========================================
+
+\usepackage{xstring}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{setspace}
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+% Spacing by target style (let Quarto YAML control papersize/margins)
+\IfStrEq{\targetstyle}{aaai}{%
+    \singlespacing%
+}{%
+    \IfStrEq{\targetstyle}{apa7}{%
+        \onehalfspacing%
+    }{%
+        \onehalfspacing%
+    }%
+}
+
+\usepackage{hyperref}
+\usepackage{lineno}
+% \linenumbers
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+
+\IfStrEq{\targetstyle}{aaai}{%
+    \pagestyle{plain}%
+}{%
+    \fancypagestyle{draftbanner}{%
+      \fancyhf{}%
+      \fancyhead[L]{\small\color{red}PREPRINT/WORKING PAPER}%
+      \fancyhead[C]{\small\color{red}\url{https://krishpn.github.io}}%
+      \fancyhead[R]{\small\color{red}PREPRINT/WORKING PAPER}%
+      \fancyfoot[L]{\small\color{red}PREPRINT/WORKING PAPER}%
+      \fancyfoot[C]{\thepage}%
+      \fancyfoot[R]{\small\color{red}PREPRINT/WORKING PAPER}%
+    }%
+    \pagestyle{draftbanner}%
+    \AtBeginDocument{\thispagestyle{draftbanner}}%
+}
+
+% --- Custom Math & Text Commands ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\quotes}[1]{``#1''}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Identification and Estimation of Spillover Effects Under Network Interference: A Survey from SUTVA to Exposure Mapping and Machine Learning},
+  pdfauthor={Krishna Neupane},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Identification and Estimation of Spillover Effects Under Network
+Interference: A Survey from SUTVA to Exposure Mapping and Machine
+Learning}
+\author{Krishna Neupane}
+\date{2026-12-04}
+\begin{document}
+\maketitle
+\begin{abstract}
+Network interference --- one unit's treatment spilling onto another's
+outcome --- began as a nuisance assumed away by the Stable Unit
+Treatment Value Assumption and has become a central estimand of modern
+causal inference. This survey organizes four decades of work along a
+five-era spine crossed by a methodological cut, and advances a single
+organizing argument. Causal inference rests on two formal frameworks,
+Neyman--Rubin potential outcomes and Pearl's causal graphs; under
+no-interference they are inter-translatable (Single-World Intervention
+Graphs). We argue that interference turns that equivalence into a
+necessary collaboration: a well-defined estimand must coarsen the
+assignment vector through an \textbf{exposure mapping} (so the
+potential-outcome schedule presupposes the network), while
+identification needs a diagram encoding who affects whom (so the graph
+must carry the same exposure structure). Exposure mapping is thus the
+object where the two frameworks meet under interference --- the lingua
+franca unifying peer-effects econometrics (identification) with
+design-based causal inference (estimation). Through this lens we chart
+two active frontiers, higher-order (hypergraph) interference and
+endogenous, treatment-induced network formation, and the
+econometrics-to-machine-learning shift (DML, causal forests, graph
+neural networks) reshaping estimation. A running application to
+corporate-insider director networks is the sharpest case: directors
+share boards and tips, so one can neither state the estimand without the
+board-interlock exposure nor identify it without the tip-network
+structure. A reproducible, relation-typed citation-graph analysis of the
+corpus corroborates the organizing taxonomy - its seven methodological
+families are recovered by the citation structure at a modularity of Q =
+0.54. We close with open problems in identification, inference, and
+scalable estimation on evolving networks.
+\end{abstract}
+
+
+\setstretch{1.5}
+\noindent\textbf{Keywords:} Rule 10b5-1; exposure mapping; causal
+inference; network interference; randomization inference. JEL: G34, G38,
+G14, C21.. \vspace{1.5em}
+
+\section{1. Introduction}\label{introduction}
+
+Many predominant questions in economics and the social sciences, such as
+whether education causes higher earnings, how family structure shapes
+child outcomes, or how a peer's trading activity drives one's own are
+inherently relationals and require separating causal mechanisms from
+simple association. Conventional causal frameworks isolate those
+mechanisms by contrasting between treated and untreated potential
+outcomes under the Stable Unit Treatment Value Assumption (SUTVA) and
+Cox's non-interference condition (\textcite{cox1958planning}), which
+restrict each unit to a single treatment and control outcome
+(\textcite{neyman1923selection}; \textcite{rubin1974estimating})
+invariant to others' assignments. In a networked environment, however,
+this restriction exposes SUTVA's core limitation: observing that linked
+units behave similarly reflects mere correlation unless the model
+mirrors how one unit's treatment spills over onto another's outcome or
+influence the overall behavior. Such adaptations relfect the real world
+application of social or economic phenomena. Therfore, social agents are
+exposed to the effects of their peers' actions or further down in the
+social or economic chains. Hence,a system desgined on the Neyman - Rubin
+potential outcomes tradition falls short. As a results, this survey the
+existing exposure mappings originated in potential outcomes tradtion and
+builds on the graphical causal models (\textcite{pearl1995causal};
+\textcite{pearl2019seven}) for identification and do-calculus, alongside
+continuous time event history approaches (\textcite{aalen2012causality})
+for dynamic processes and causal discovery methods
+(\textcite{maathuis2009estimating}) for learning underlying network
+dependencies. Technically, the treatment effects propagate through
+various network ties with underlying temporal carryover and spatial
+spillovers, so the simple contrast of treated ( \(Y_i(1)\) ) and
+untreated (\(Y_i(0)\)) is no longer identified without additional
+structure (\textcite{wilkins2024model};
+\textcite{galeotti2020targeting}). When a treatment spreads across
+networks, a simple comparision between treated and untreated units is
+inadquate which requires to how neighbors and past exposures shape
+outcomes (\textcite{wilkins2024model};
+\textcite{galeotti2020targeting}).
+
+Since \textcite{imai2010identification} proposed potential outcomes,
+researchers have steadily evolved how to treat spillovers. What began as
+an inconvenient flaw to assume away became a statistical nuisance
+corrected by clustering, then a puzzle for experimental design, and
+finally a central quantity that modern methods estimate directly across
+large networks.
+
+s
+
+\textbf{Thesis of this survey.} Causal inference rests on two formal
+frameworks --- the Neyman--Rubin \textbf{potential outcomes} and Pearl's
+\textbf{causal graphs} (§0.1). Under no-interference they are
+inter-translatable: Single-World Intervention Graphs
+(\textcite{richardson2013single}) and the economic comparison of
+\textcite{imbens2020potential} establish them as equivalent descriptions
+of the same assumptions. \emph{Interference breaks the easy translation
+and, we argue, turns that equivalence into a necessary collaboration.}
+Once a unit's outcome can depend on others' treatments, neither
+framework is self-sufficient:
+
+\begin{itemize}
+\tightlist
+\item
+  a \textbf{well-defined estimand} can no longer be written over the raw
+  \(2^N\)-dimensional assignment vector; it must coarsen the assignment
+  through an \textbf{exposure mapping} \(E_i = g_i(\mathbf{Z}, G)\), so
+  the potential-outcome schedule already presupposes the network \(G\)
+  (\textcite{aronow2017estimating};
+  \textcite{manski2013identification});
+\item
+  \textbf{identification} requires a diagram that encodes \emph{who
+  affects whom} --- interference \emph{is} edges among units --- so the
+  graphical account must carry that same exposure structure to read off
+  valid adjustment sets (\textcite{ogburn2014causal};
+  \textcite{ogburn2024causal}).
+\end{itemize}
+
+Our organizing claim is therefore that \textbf{exposure mapping is the
+object where the two frameworks meet under interference}: it is at once
+the dimension-reduction of the potential-outcome schedule and the
+network summary a causal diagram must condition on. This is a
+synthesizing lens, not a new theorem --- it extends the
+SWIG/\texttt{@imbens2020potential} reconciliation from the
+no-interference to the interference regime. Read this way, the survey's
+two source literatures are the two frameworks reaching the same
+destination from opposite directions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  the \textbf{econometrics of peer effects} --- \emph{identification}
+  (the reflection problem, linear-in-means models, network IVs), nearer
+  the structural/graphical tradition; and
+\item
+  \textbf{design-based causal inference under interference} ---
+  \emph{estimation} (partial interference, exposure mapping,
+  randomization inference), nearer potential outcomes.
+\end{enumerate}
+
+As \textcite{manski1993identificationendogenous} already observed,
+endogenous social effects --- ``peer influences,'' ``contagion,''
+``social interactions'' --- and treatment-effect spillovers ``describe
+the fundamental problem of interdependence.'' Exposure mapping is the
+lingua franca that unifies them (\textcite{aronow2017estimating};
+\textcite{manski2013identification}; \textcite{savje2024causal}).
+Corporate-insider director networks are our running application and the
+sharpest case of the thesis: as §7 shows, one cannot even \emph{state}
+the insider estimand without the board-interlock exposure, nor
+\emph{identify} it without the tip-network structure --- forcing the two
+live frontiers, \textbf{endogenous network formation} and
+\textbf{higher-order (hypergraph) interference}.
+
+\textbf{Empirical ubiquity (why this matters across fields).} Spillovers
+are first-order in public health / infectious disease via reduced
+transmission and herd effects (\textcite{struchiner1990behaviour};
+\textcite{vanderweele2015interference}; \textcite{tchetgen2012causal});
+in sociology / urban policy (Moving-to-Opportunity,
+\textcite{sobel2006randomized}); in education peer effects
+(\textcite{sacerdote2001peer}; \textcite{epple2011peer};
+\textcite{hong2006evaluating}; \textcite{calvo2009peer}); in crime
+(\textcite{glaeser1996crime}; \textcite{ballester2006s}); in development
+/ microcredit (\textcite{banerjee2024changes};
+\textcite{imai2021causal}); in technology adoption via complex contagion
+(\textcite{beaman2021can}); on two-sided platforms
+(\textcite{pouget2019testing}; \textcite{johari2022experimental}); and
+pervasively in corporate finance peer effects (\textcite{ali2023peer};
+\textcite{leary2014peer}; \textcite{grennan2019dividend}).
+
+\textbf{Roadmap.} §1--§5 trace five eras (the spine), each with a
+methodological cross-cut. §6 covers the two frontiers. §7 develops the
+insider-trading hypergraph application. §8 concludes. Table 1 is the
+one-page map.
+
+\subsection{0.1 Two frameworks: potential outcomes and
+DAGs}\label{two-frameworks-potential-outcomes-and-dags}
+
+Causal inference has two formal languages, and this survey uses both
+deliberately.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Potential outcomes (Neyman--Rubin).} Causation as contrasts of
+  counterfactual outcomes \(Y_i(\cdot)\) under assignments;
+  identification via (conditional) ignorability, overlap, and --- here
+  --- exposure mappings. Foundations: \textcite{neyman1923selection};
+  \textcite{rubin1974estimating}; \textcite{rubin2005causal};
+  \textcite{holland1986statistics}; \textcite{imbens2015causal};
+  \textcite{rosenbaum2002observational}. This is the survey's working
+  language (the estimands and estimators of §3--§7 are stated in it).
+\item
+  \textbf{Graphical / structural causal models (Pearl).} Causation
+  encoded in a DAG; identification by \(d\)-separation, the
+  back-door/front-door criteria, and the do-calculus; the ``ladder of
+  causation'' organizes association/intervention/counterfactual.
+  Foundations: \textcite{pearl1995causal};
+  \textcite{pearl2009causality}; \textcite{spirtes2000causation};
+  \textcite{lauritzen1996graphical}; \textcite{koller2009probabilistic};
+  \textcite{glymour2016causal}; \textcite{bareinboim2022pearl};
+  \textcite{shpitser2008complete}. We invoke DAGs for confounding
+  bookkeeping, good-vs-bad controls (\textcite{cinelli2022crash};
+  \textcite{elwert2013graphical}), valid adjustment sets
+  (\textcite{perkovic2018complete}), and structure discovery for
+  endogenous tie formation (\textcite{maathuis2009estimating}; §6.2,
+  P12).
+\end{itemize}
+
+\textbf{They are equivalent, not rival.} Single-World Intervention
+Graphs (\textcite{richardson2013single}) attach potential outcomes to
+nodes of a DAG, unifying the two; \textcite{imbens2020potential}
+compares them for empirical economics. The modern ``what-if'' synthesis
+(\textcite{hernan2020causal}) and g-methods / marginal structural models
+(\textcite{robins2000marginal}) move fluidly between them, as does the
+continuous-time causal school (\textcite{aalen2012causality}). Under
+interference this equivalence becomes a \emph{collaboration}: the
+exposure mapping a potential-outcome estimand requires is precisely the
+network structure a causal diagram must encode to identify it
+(\textcite{ogburn2014causal}), which is the sense in which §0's thesis
+treats exposure mapping as the two frameworks' shared object rather than
+a construct internal to either. \textbf{Convention in this survey:}
+estimands and interference assumptions are written in potential
+outcomes; DAGs are used whenever the identification argument --- which
+covariates to condition on, which paths are open --- is clearer drawn
+than written.
+
+\subsection{0.2 One insider trade, two frameworks, one
+object}\label{one-insider-trade-two-frameworks-one-object}
+
+A single worked example fixes the thesis. Let the units be the directors
+of a set of firms, joined by shared board seats --- an \emph{interlock}
+network \(G\). For director \(i\), let the treatment \(Z_i \in \{0,1\}\)
+record whether a material information event reaches her this quarter,
+and let the outcome \(Y_i\) be the abnormal profit on her subsequent
+trade. The causal question is the one a regulator actually asks: how
+much does access to information move an insider's trading profit?
+
+\emph{The potential-outcomes reading.} We would like the contrast
+\(Y_i(1) - Y_i(0)\) --- profit if informed versus not. Under SUTVA this
+is a clean, unit-level quantity. But directors sit on one another's
+boards: if a boardmate \(j\) is informed and trades, the price \(i\)
+faces --- and so \(i\)'s profit --- moves even when \(i\)'s \emph{own}
+status \(Z_i\) is held fixed. The outcome is really \(Y_i(\mathbf{Z})\),
+a function of the \emph{whole} vector of who-was-informed and of the
+interlock graph \(G\), and the two-point contrast \(Y_i(1) - Y_i(0)\) is
+no longer even well defined. To recover an estimand we must summarize
+the assignment through an \textbf{exposure mapping}
+\(E_i = g_i(\mathbf{Z}, G)\) --- say, the pair (own information, number
+of informed boardmates) --- and contrast outcomes across
+\emph{exposures}, \(Y_i(e) - Y_i(e')\). Note the price of admission: the
+potential-outcome schedule now presupposes the network \(G\)
+(\textcite{aronow2017estimating}).
+
+\emph{The graphical reading.} Now draw the arrows. Own information acts
+on own profit, \(Z_i \to Y_i\); interference adds the cross-arrows
+\(Z_j \to Y_i\) for every interlocked \(j\); and a latent board-quality
+or governance factor \(U\) feeds both who gets informed and who profits,
+opening the back-door path \(Z_i \leftarrow U \to Y_i\) that a naïve
+regression would misread as an information effect. To identify the
+effect --- to license \(\mathrm{do}(E_i = e)\), the regulator's ``what
+if this insider's exposure were \emph{set} to \(e\)'' --- the diagram
+must block that back-door, and \emph{which} covariates block it is
+dictated by who-affects-whom, i.e.~by the very same interlock structure
+\(G\) (\textcite{ogburn2014causal}).
+
+\emph{Where they meet.} Each framework, pushed into the interference
+case, reaches for the same object. Potential outcomes needs
+\(E_i = g_i(\mathbf{Z}, G)\) to \emph{write} the estimand; the graph
+needs it to \emph{identify} the estimand. Exposure mapping is that
+shared object --- at once the dimension-reduction of the
+potential-outcome schedule and the network summary the diagram must
+condition on. The regulator's counterfactual (``had this director not
+been exposed\ldots{}'') is a \(\mathrm{do}\)-operation on \(E_i\); its
+answer is a potential-outcome contrast; and whether that answer is
+identified is read off the interlock DAG. One trade, two grammars, one
+estimand --- the whole survey in miniature.
+
+\subsection{\texorpdfstring{Table 1 --- Evolution of the interference
+paradigm
+(\texttt{tbl-evolution})}{Table 1 --- Evolution of the interference paradigm (tbl-evolution)}}\label{table-1-evolution-of-the-interference-paradigm-tbl-evolution}
+
+\begin{table}
+
+\caption{\label{tbl-evolution}Evolution of the interference paradigm}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \begin{tabular}{@{} l >{\raggedright\arraybackslash}p{0.20\textwidth} p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} @{}}
+    \toprule
+    Period & Concept & Key methodological advance & Representative work \\
+    \midrule
+    Pre-1990 & SUTVA default & Classical RCTs assume non interference & \cite{neyman1923selection},\cite{rubin1974estimating},\cite{cox1958planning} \\
+    1990--2005 & Discovery & Empirical spillovers; identification via linear-in-means & \cite{manski1993identification},\cite{sacerdote2001peer},\cite{miguel2004worms} \\
+    2006--2012 & Partial interference & Two-stage cluster RCTs; direct / indirect / overall effects & \cite{sobel2006randomized},\cite{hudgens2008toward},\cite{tchetgen2012causal} \\
+    2013--2017 & Exposure mapping & Analytic language $E_i = g_i(\mathbf{Z}, G)$; randomization inference & \cite{manski2013identification},\cite{aronow2017estimating},\cite{athey2018exact} \\
+    2018--present & ML, dynamics \& arbitrary interference & Misspecification, ANI, DML/forests, panels, bipartite designs & \cite{savje2024causal},\cite{leung2022causal},\cite{arkhangelsky2024causal} \\
+    Frontier & Higher-order \& endogenous networks & Hypergraph interference; treatment-induced tie formation & \cite{yuan2021causal},\cite{ma2022learning},\cite{an2022causal} \\
+    \bottomrule
+  \end{tabular}
+  \begin{minipage}{\linewidth}
+    \vspace{0.5em}
+    \footnotesize
+    \emph{Notes:} Chronological and conceptual progression of causal interference frameworks in econometrics, statistics, and network science. RCT denotes randomized controlled trial; SUTVA denotes stable unit treatment value assumption; ANI denotes approximate neighborhood interference; DML denotes double/debiased machine learning.
+  \end{minipage}
+
+}
+
+\end{table}%
+
+\subsection{Figures 1--3 --- the corpus as a citation
+graph}\label{figures-13-the-corpus-as-a-citation-graph}
+
+Bibliometric and citation-network analysis is by now a well-established,
+widely recognized instrument for surveying a field: co-citation and
+bibliographic-coupling maps (\textcite{small1973cocitation}), the
+VOSviewer visual-bibliometrics toolkit
+(\textcite{vaneck2014visualizing}; \textcite{zupic2015bibliometric}),
+LLM-assisted claim-graph extraction at scale (\textcite{garg2025causal};
+\textcite{buehler2024accelerating}), and recent \emph{Journal of
+Economic Surveys} reviews that are themselves organized around
+co-authorship and correlation networks
+(\textcite{esmalifalak2025correlation}). \textbf{This survey uses the
+same instrument but to a different end.} The graph here is not the
+object of study (we map no authors, countries, or journals); it is a
+\emph{diagnostic} subordinate to a methodological thesis. Three things
+set it apart: (i) edges are \textbf{typed by relation}
+(\texttt{Edge\ labels\ use\ the\ relation\ vocabulary\ in\ graph.json})
+(\texttt{founds/extends/generalizes/parallel\ def/surveys/critiques/applies/}
+\texttt{component\ of/builds\ on).}), not raw co-citation or
+co-authorship; (ii) nodes are organized by a \textbf{semantic
+methodological taxonomy} (the seven thematic families) whose coherence
+is then \emph{tested} against the graph rather than assumed --- the
+citation structure recovers those families at modularity \(Q = 0.54\) (§
+reproducibility note); and (iii) the goal is to locate \textbf{where two
+causal frameworks converge} (exposure mapping), not to describe a
+field's sociology. The figures below are read in that spirit.
+
+The full reference corpus is maintained as a typed citation graph (105
+works, 138 relations; \href{graph.json}{\texttt{graph.json}}) and
+rendered by
+\href{viz_knowledge_graph.py}{\texttt{viz\_knowledge\_graph.py}} into
+three figures, all sharing one color key over the \textbf{seven thematic
+families} this survey is organized around (foundations · peer-effects ·
+interference \& exposure · design-based · higher-order/endogenous
+networks · causal-ML/GNN · insider-financial application). Together they
+make the thesis visible: the foundations (blue) and
+peer-effects/identification (green) families both route into the
+interference \& exposure family (red) --- the exposure-mapping hub where
+the two frameworks meet.
+
+\textbf{Figure 1. The network-interference literature as a typed
+citation graph.}
+\pandocbounded{\includegraphics[keepaspectratio]{graph.png}}
+\emph{Notes:} The figure plots the survey's reference corpus as a
+directed citation graph of N = 105 connected works (seven degree-0
+isolates omitted). Each node is a cited work; node area is proportional
+to total citation degree (in- plus out-edges within the corpus) and node
+colour denotes the work's thematic family (legend; see also Table 1).
+Edges are relation-typed citations harvested from the text and are drawn
+in the family colour when both endpoints belong to the same thematic
+family and in grey when they cross families, so grey edges locate the
+cross-disciplinary bridges. Node coordinates are produced by a
+Fruchterman--Reingold force-directed layout and have no quantitative
+interpretation; only adjacency and cluster membership are meaningful
+(the figure therefore has no coordinate axes). The two largest nodes,
+\textcite{aronow2017estimating} (exposure mapping) and
+\textcite{hudgens2008toward} (partial interference), are the corpus's
+twin hubs; representative grey bridges include
+\textcite{ogburn2014causal} (causal diagrams ↔ interference),
+\textcite{kaddour2022causal} (econometrics → machine learning), and
+\textcite{neupane2026explaining} (the insider-trading application of
+§7). \emph{Source:} Authors' construction; fully reproducible from
+\texttt{graph.json} via \texttt{viz\_knowledge\_graph.py}.
+
+\textbf{Figure 2. Family-blocked hierarchical clustering of the corpus.}
+\pandocbounded{\includegraphics[keepaspectratio]{graph_dendrogram.png}}
+\emph{Notes:} Agglomerative hierarchical clustering (average linkage) of
+the N = 105 works, using the shortest-path (hop) distance on the
+undirected citation graph as the dissimilarity. The clustering is
+\emph{family-blocked}: a separation larger than any within-family
+distance is added to every cross-family pair, so all within-family
+merges precede any cross-family merge and each of the seven thematic
+families forms a single contiguous block. The \textbf{horizontal axis}
+is merge (cophenetic) distance, with larger values indicating later,
+looser merges; the \textbf{vertical axis} lists the works by
+author--year citation key. Branch colour is the dominant thematic family
+of the merged cluster and leaf-label colour is the work's own family;
+grey links denote cross-family joins. Within each coloured block the
+dendrogram reflects the genuine citation-hop topology (which works bind
+most tightly), while the large grey joins at the right mark the
+boundaries between families --- a data-driven check that the seven
+thematic families posited in the text are also structurally coherent.
+\emph{Source:} Authors' construction; fully reproducible from
+\texttt{graph.json} via \texttt{viz\_knowledge\_graph.py}.
+
+\textbf{Figure 3. Composition of the corpus by publication era.}
+\pandocbounded{\includegraphics[keepaspectratio]{graph_stats.png}}
+\emph{Notes:} Count of cited works by publication era, with each bar
+stacked by thematic family. The \textbf{horizontal axis} gives the
+chronological eras of the literature (the survey's five-era spine of
+§§1--5, plus a ``frontier'' grouping for the most recent methodological
+work and an ``application'' grouping for the insider-trading papers);
+the \textbf{vertical axis} is the number of cited works. Segment colour
+denotes thematic family and the legend reports each family's total
+across all eras. Read left to right, the family composition traces the
+survey's narrative: causal foundations seed the pre-1990 base,
+peer-effects/identification dominate 1990--2005, interference \&
+exposure build through 2006--2017, causal-ML/GNN leads the post-2018
+surge, the higher-order/endogenous-network frontier is almost entirely
+post-2018, and the insider/financial application is wholly contemporary.
+\emph{Source:} Authors' construction; fully reproducible from
+\texttt{graph.json} via \texttt{viz\_knowledge\_graph.py}.
+
+Full reading notes and the reproducible palette are in
+\href{knowledge-graph.md}{\texttt{knowledge-graph.md}} §4.
+
+\subsection{Table 1a --- Corpus hubs: the most-cited works in the
+citation
+graph}\label{table-1a-corpus-hubs-the-most-cited-works-in-the-citation-graph}
+
+The ten works with the highest citation degree in the corpus graph (in-
+plus out-edges); these are the load-bearing references a reader should
+master first.
+
+\begin{table}
+
+\caption{\label{tbl-top-works}Top ten works by total citation degree and betweenness centrality}
+
+\centering{
+
+  \centering
+  
+  
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{} c >{\raggedright\arraybackslash}p{0.18\textwidth} r r S[table-format=1.2] >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} @{}}
+    \toprule
+    Rank & Work & Degree & In-cites & {Betw.} & Thematic family & Role \\
+    \midrule
+    1 & \cite{aronow2017estimating} & 15 & 13 & 0.42 & Interference \& exposure & General interference; Horvitz--Thompson/IPW under exposure mapping \\
+    2 & \cite{hudgens2008toward} & 10 & 8 & 0.27 & Interference \& exposure & Two-stage cluster randomization; direct/indirect/total/overall effects \\
+    3 & \cite{pearl1995causal} & 8 & 7 & 0.16 & Causal foundations (PO/DAG) & Causal diagrams / do-calculus (the graphical school) \\
+    4 & \cite{ma2022learning} & 7 & 4 & 0.17 & Networks: higher-order \& endogenous & Causal effects on hypergraphs \\
+    5 & \cite{guo2020learning} & 7 & 5 & 0.10 & Causal ML / GNN / reviews & GNN network deconfounder \\
+    6 & \cite{rubin1974estimating} & 6 & 4 & 0.07 & Causal foundations (PO/DAG) & Rubin causal model / SUTVA \\
+    7 & \cite{manski1993identificationendogenous} & 6 & 5 & 0.12 & Peer effects / identification & The reflection problem \\
+    8 & \cite{savje2024causal} & 6 & 1 & 0.05 & Interference \& exposure & Misspecified exposure mappings \\
+    9 & \cite{athey2016recursive} & 6 & 6 & 0.19 & Causal ML / GNN / reviews & Causal trees (HTE) \\
+    10 & \cite{leung2022causal} & 5 & 2 & 0.02 & Interference \& exposure & Approximate neighborhood interference (ANI) \\
+    \bottomrule
+  \end{tabular}
+  \begin{minipage}{\linewidth}
+    \vspace{0.5em}
+    \scriptsize
+    \emph{Notes:} Degree is the total (in + out) citation degree on the directed graph of 105 connected works; ties are broken by in-citations. ``Betw.'' is normalized betweenness centrality (undirected), measuring a \emph{bridging} role (the companion script prints \texttt{igraph}'s \textbf{raw} betweenness counts; Table~1a rescales them to $[0,1]$ --- see the reproducibility note for the exact conversion). The twin hubs (\cite{aronow2017estimating}, \cite{hudgens2008toward}) top both degree and betweenness, confirming that exposure mapping and partial interference are the field's load-bearing --- and literature-bridging --- constructs. \emph{Source:} Authors' construction from \texttt{graph.json}.
+  \end{minipage}
+
+}
+
+\end{table}%
+
+\subsection{Reproducibility and tools}\label{reproducibility-and-tools}
+
+All three figures and Table 1a are generated from a single
+machine-readable citation graph (\texttt{graph.json}; 105 works, 138
+typed relation-edges) by the open script
+\texttt{viz\_knowledge\_graph.py}. Graph layout, degree metrics,
+community detection, and the shortest-path (hop) distance matrix use
+\textbf{igraph} (\textcite{csardi2006igraph}); the agglomerative
+hierarchical clustering uses \textbf{SciPy}
+(\textcite{virtanen2020scipy}); all drawing is done in
+\textbf{matplotlib} (\textcite{hunter2007matplotlib}), with optional
+label de-overlap via \textbf{adjustText}. The pipeline is fully
+deterministic and re-runnable, so every figure and statistic in this
+section can be regenerated and audited from the released graph.
+
+The corpus graph is sparse and hub-dominated: density 0.013, mean degree
+2.6 (maximum 15), one giant component spanning 96\% of works (diameter
+12) plus a single four-work satellite, and a low global clustering
+coefficient (0.12). Crucially, the seven-way thematic-family partition
+attains a \textbf{modularity of Q = 0.54} --- well above the Q ≈ 0.3
+threshold conventionally taken to indicate meaningful community
+structure --- a quantitative check that the families organizing this
+survey are structurally coherent in the citation graph, not merely
+imposed by the authors.
+
+Two reporting conventions are worth making explicit. First,
+\textbf{betweenness} is reported two ways that coincide exactly. The
+script prints igraph's \emph{raw} betweenness --- the number of shortest
+paths through a node --- while Table 1a divides each by the maximum
+attainable value, the number of unordered pairs among the other \(N-1\)
+works, \(\binom{N-1}{2}=(N-1)(N-2)/2\). For \(N=105\) that constant is
+\(104\cdot 103/2 = 5{,}356\), so the two columns are identical up to
+this single divisor and rankings are preserved: \texttt{aronow17}
+\(2{,}273/5{,}356 = 0.42\), \texttt{hudgens08}
+\(1{,}458/5{,}356 = 0.27\), \texttt{athey16} \(1{,}020/5{,}356 = 0.19\),
+\texttt{ma22} \(917/5{,}356 = 0.17\). The rescaling only puts the
+measure on a \([0,1]\) scale comparable across graphs of different size.
+Second, \textbf{betweenness and PageRank crown different works, by
+design.} Degree and betweenness peak at \texttt{aronow2017estimating}
+--- the exposure-mapping hub through which most cross-family shortest
+paths run --- whereas PageRank (influence flowing \emph{backward} along
+citations) peaks at \texttt{hudgens2008toward}, with the early
+partial-interference roots \texttt{halloran1995causal} and
+\texttt{sobel2006randomized} close behind. The two notions of importance
+--- being the connector (betweenness) versus being the foundation others
+build on (PageRank) --- identify the survey's two load-bearing
+constructs, exposure mapping and partial interference, respectively.
+
+\subsection{Table 2 --- Where interference bites: application domains at
+a
+glance}\label{table-2-where-interference-bites-application-domains-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-domains}Empirical domains of network and spillover research}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    Domain & Representative work & Main claim \\
+    \midrule
+    Public health / vaccination & \cite{struchiner1990behaviour,hudgens2008toward,tchetgen2012causal} & Indirect (herd) effects dominate; group randomization identifies them \\
+    Education (peers, retention) & \cite{sacerdote2001peer,epple2011peer,hong2006evaluating} & Peer composition shifts outcomes; a clean causal peer effect is hard to pin down \\
+    Development / microcredit & \cite{miguel2004worms,banerjee2024changes,beaman2021can} & Externalities are large; treatment reshapes ties; adoption is complex contagion \\
+    Crime & \cite{glaeser1996crime,ballester2006s} & Criminal choices are interdependent; a ``key player'' drives aggregate crime \\
+    Platforms / marketplaces & \cite{pouget2019testing,johari2022experimental,bajari2023experimental,ugander2013graph} & Ignoring interference biases A/B tests; cluster/bipartite designs correct it \\
+    Corporate finance (peer effects) & \cite{ali2023peer,leary2014peer,grennan2019dividend} & Firms imitate peers' capital-structure and dividend policies \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\section{1. Era I (pre-1990): SUTVA as default --- the bug assumed
+away}\label{era-i-pre-1990-sutva-as-default-the-bug-assumed-away}
+
+\emph{Through-line.} Both frameworks are born here and, under
+no-interference, are inter-translatable (later formalized by SWIGs);
+interference is still invisible, so the object that will eventually
+reunite them --- the exposure mapping --- has no reason to exist yet.
+
+Fisher and Neyman designed randomized experiments under the implicit
+rule that one unit's treatment cannot affect another
+(\textcite{neyman1923selection}). \textcite{rubin1974estimating}
+formalized this within potential outcomes; \textcite{cox1958planning}
+named the no-interference condition. For decades interference was an
+inconvenience to ignore or, at best, to absorb into clustered standard
+errors. The fundamental problem of causal inference --- counterfactuals
+are never observed (\textcite{holland1986statistics}) --- was
+understood, but interdependence across units was not yet an object of
+study.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. Era II (1990--2005): discovery and the reflection
+problem}\label{era-ii-19902005-discovery-and-the-reflection-problem}
+
+\emph{Through-line.} Interference is discovered from both sides at once:
+the econometric/structural tradition names \emph{who influences whom}
+(the reflection problem) while the design tradition detects raw
+spillovers --- the first sign that \emph{defining} an effect and
+\emph{identifying} it will each require the network.
+
+\textbf{Cross-cut: identification (econometrics).}
+\textcite{manski1993identification} and
+\textcite{manski1993identificationendogenous} crystallized why
+observational peer-effects regressions fail. The \textbf{linear-in-means
+(LIM)} model,
+\[ y_i = \alpha + \beta \,\bar{y}_{-i} + \gamma \,\bar{X}_{-i} + \delta X_i + \epsilon_i, \]
+seeks to separate the \textbf{endogenous} effect (\(\beta\), behavioral
+contagion) from the \textbf{contextual} effect (\(\gamma\), peer
+characteristics). The \textbf{reflection problem}: under simultaneity
+\(\bar{y}_{-i}\) and \(\bar{X}_{-i}\) are collinear, so \(\beta\) and
+\(\gamma\) are not separately identified --- like inferring whether a
+person moves because of their mirror image. This is acute in education
+research (\textcite{epple2011peer}; \textcite{hong2006evaluating}).
+
+\textbf{Cross-cut: design (first fixes via exogeneity).}
+\textcite{sacerdote2001peer} used randomly assigned Dartmouth roommates
+to estimate peer effects on GPA free of selection.
+\textcite{miguel2004worms} randomized deworming at the \emph{school}
+level across 75 Kenyan schools --- the pivotal early recognition that
+\textbf{group-level randomization} handles a SUTVA violation: it keeps a
+genuinely unexposed control group and so identifies the \textbf{indirect
+(externality) effect}, revealing large positive spillovers to
+neighboring schools and justifying full subsidies.
+
+\textbf{Cross-cut: the homophily--contagion confound.} A unit's outcomes
+correlate with its peers' for two observationally similar reasons:
+influence (contagion) vs preexisting similarity / shared environment
+(homophily, the ``correlated effect''). Homophily can explain
+\textgreater50\% of behavioral similarity (\textcite{aral2011creating}),
+and the two are generically confounded in observational network studies
+(\textcite{shalizi2011homophily}). Modern remedies --- latent-position /
+negative-control methods (\textcite{mcfowland2023estimating};
+\textcite{liu2022regression}) and careful design --- are the subject of
+portfolio paper \textbf{P1}. Graphically, the confound is a
+\textbf{collider}: latent traits cause both behavior and tie formation,
+so conditioning on the realized network opens a spurious peer-effect
+path --- see Appendix D for the DAG and the block-without-the-collider
+identification argument.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Table 3 --- Era II works at a
+glance}\label{table-3-era-ii-works-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-peer-homophily}Key works on peer effects, social multipliers, and homophily}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{manski1993identificationendogenous} & Social-interactions econometrics & Reflection problem: endogenous vs.\ contextual effects unidentified in linear-in-means \\
+    \cite{sacerdote2001peer} & College roommates (education) & Random assignment reveals peer effects on GPA and social participation \\
+    \cite{miguel2004worms} & Deworming, Kenya (health/education) & School-level randomization identifies large positive externalities \\
+    \cite{graham2008identifying} & Social-interactions econometrics & Conditional-variance restrictions identify the social multiplier \\
+    \cite{aral2011creating} & Viral product design (online) & Homophily can account for $>$50\% of apcitet contagion \\
+    \cite{shalizi2011homophily} & Observational networks (theory) & Homophily and contagion are generically confounded \\
+    \cite{mcfowland2023estimating} & Homophilous social networks & Infer latent positions to recover causal peer influence \\
+    \cite{liu2022regression} & Dyadic peer analysis & Negative-control regression de-confounds homophily \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\section{3. Era III (2006--2012): partial interference and design-based
+identification}\label{era-iii-20062012-partial-interference-and-design-based-identification}
+
+\emph{Through-line.} Partial interference is the first explicit
+\emph{coarsening} of the assignment vector into a well-defined exposure
+--- the potential-outcome side taking its opening step toward the object
+that will crystallize, one era later, as the exposure mapping.
+
+The key simplifying structure: partition units into clusters and allow
+spillovers \textbf{only within} clusters (\textbf{partial
+interference}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textcite{sobel2006randomized} showed that under interference the
+  standard ATE estimator is misleading --- it estimates a difference of
+  subpopulation effects, not one causal quantity --- and proposed
+  comparing whole-population allocations to define neighborhood effects.
+  (The mechanistic precursor is \textcite{halloran1995causal} in
+  infectious disease: exposure depends on the \emph{population's}
+  assignment and contact structure.)
+\item
+  \textcite{hudgens2008toward} gave the canonical design:
+  \textbf{two-stage randomization} (groups, then individuals within
+  groups), identifying four estimands --- \textbf{direct, indirect,
+  total, overall} --- via IPW, with a \emph{stratified-interference}
+  assumption for tractable variance.
+\item
+  \textcite{tchetgen2012causal} supplied the inference machinery:
+  finite-sample confidence intervals (Hoeffding-type bounds), IPW for
+  observational settings, and a conservative variance bound.
+\item
+  \textcite{vanderweele2013social} (with
+  \textcite{vanderweele2015interference}) added the
+  \textbf{infectiousness effect} (often non-identifiable; principal
+  stratification) and, crucially, \textbf{sensitivity analysis} bounding
+  unmeasured confounding in interdependent systems.
+\item
+  Extensions handle two-stage designs with \textbf{noncompliance}
+  (\textcite{imai2021causal}; \textcite{basse2018analyzing}).
+\end{itemize}
+
+\subsection{Table 4 --- Era III works at a
+glance}\label{table-4-era-iii-works-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-partial-interference}Key works on partial interference and two-stage randomized designs}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{halloran1995causal} & Infectious disease & Exposure depends on the population's assignment and contact structure (precursor) \\
+    \cite{struchiner1990behaviour} & Vaccine programs & Defines direct / indirect / total / overall effects under interference \\
+    \cite{sobel2006randomized} & Housing mobility (MTO) & Under interference the standard ATE estimator is misleading \\
+    \cite{hudgens2008toward} & Infectious disease & Two-stage randomization identifies four causal estimands via IPW \\
+    \cite{tchetgen2012causal} & Epidemiology & Finite-sample inference + IPW for observational interference \\
+    \cite{vanderweele2013social} & Epidemiology / social & Infectiousness effect + sensitivity analysis for unmeasured confounding \\
+    \cite{basse2018analyzing} & Two-stage experiments & Analysis of two-stage designs under interference \\
+    \cite{imai2021causal} & Public-policy RCTs & Interference + noncompliance in two-stage randomized experiments \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\section{4. Era IV (2013--2017): exposure mapping --- the lingua
+franca}\label{era-iv-20132017-exposure-mapping-the-lingua-franca}
+
+\emph{Through-line.} The object itself arrives.
+\(E_i = g_i(\mathbf{Z}, G)\) is simultaneously the coarsening a
+potential-outcome estimand requires and the network summary a causal
+diagram must condition on --- this era is where the two frameworks
+demonstrably meet.
+
+\textbf{The core idea.} A unit's \emph{effective} exposure is a function
+of the full assignment vector and the network,
+\(E_i = g_i(\mathbf{Z}, G)\). This shifts the question from ``is there
+interference?'' to ``\textbf{which} components of \(\mathbf{Z}\) matter
+for unit \(i\), and how?'' Canonical mappings: direct \(g_i=Z_i\);
+neighborhood fraction \(g_i = \tfrac{1}{d_i}\sum_j G_{ij}Z_j\);
+threshold \(g_i = \mathbf{1}\{\sum_j G_{ij}Z_j \ge k\}\) (complex
+contagion, \textcite{beaman2021can}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Analytic precursor.} \textcite{manski2013identification}
+  introduced \textbf{Constant Treatment Response (CTR)}: outcomes depend
+  on \(\mathbf{Z}\) only through an \emph{effective treatment}
+  \(C_j(\mathbf{t})\). Under CTR outcomes are \textbf{partially
+  identified}; the Semi-Monotone-Treatment-Response assumption sharpens
+  the bounds.
+\item
+  \textbf{General randomization-based estimation.}
+  \textcite{aronow2017estimating} cemented exposure mapping for
+  \textbf{arbitrary but known} interference: it integrates the design,
+  the mapping \(f(\mathbf{Z},\theta_i)\!\to\! D_i\), and the estimands,
+  delivering unbiased Horvitz--Thompson / IPW estimates of average
+  potential outcomes and \textbf{conservative variance estimators} for
+  the irregular clustering that general network interference induces ---
+  generalizing beyond \textcite{hudgens2008toward}'s
+  partial-interference design.
+\item
+  \textbf{Randomization inference / exact p-values.}
+  \textcite{athey2018exact} test \emph{sharp} null hypotheses about
+  spillovers by re-randomizing the known assignment mechanism, yielding
+  exact finite-sample p-values. Their null taxonomy (no effects; no
+  spillovers; no \(k\)-th-order spillovers; no direct effects;
+  peer-effect homogeneity; threshold effects) is a reusable vocabulary
+  for \emph{what kind} of interference is present; \textbf{level sets}
+  handle non-sharp nulls. Related: \textcite{basse2019randomization};
+  \textcite{pouget2019testing};
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \emph{(Deep dive: Appendix A.)}
+  \end{enumerate}
+\end{itemize}
+
+\textbf{Cross-cut: econometric network identification.}
+\textcite{bramoulle2020peer} survey peer effects in networks; the key
+identifying device is that \textbf{peers-of-peers who are not direct
+peers} affect \(i\) only through \(i\)'s peers --- usable even with
+endogenous networks (if the network is unaffected by treatment).
+\textcite{blume2015linear} characterize identification in linear
+social-interactions models by the prior information on the sociomatrix;
+\textcite{graham2008identifying} identifies via conditional-variance
+restrictions.
+
+\subsection{Table 5 --- Era IV works at a
+glance}\label{table-5-era-iv-works-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-exposure-structural}Key works on exposure mapping, network experiments, and structural network identification}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{manski2013identification} & Treatment response w/ interactions & Constant Treatment Response $\rightarrow$ partial identification of social effects \\
+    \cite{aronow2017estimating} & Social-network experiment & HT/IPW estimation under arbitrary \emph{known} interference + conservative variance \\
+    \cite{athey2018exact} & Network A/B tests & Exact finite-sample $p$-values for sharp spillover nulls via randomization \\
+    \cite{bramoulle2020peer} & Peer effects (survey) & Identification hinges on network structure (peers-of-peers instrument) \\
+    \cite{blume2015linear} & Social-interactions econometrics & Identification set by prior information on the sociomatrix \\
+    \cite{ballester2006s} & Network games & A linear-quadratic ``key player'' maximizes aggregate activity \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\section{5. Era V (2018--present): ML, dynamics, and arbitrary
+interference}\label{era-v-2018present-ml-dynamics-and-arbitrary-interference}
+
+\emph{Through-line.} With exposure mapping fixed as the shared object,
+the two frameworks now stress-test it from both sides ---
+misspecification-robust ANI (design/potential-outcomes) and graphical
+treatments of network dependence (\textcite{ogburn2014causal}) --- while
+machine learning scales its estimation. The object is refined, not
+replaced.
+
+\textbf{Weaker structural assumptions.} - \textcite{savje2024causal}
+separates the \emph{definition} of an exposure mapping from the
+\emph{assumption} that it is correctly specified, giving estimands and
+guarantees under \textbf{misspecified} mappings (building the lineage
+\textcite{halloran1995causal} → \textcite{sobel2006randomized} →
+\textcite{hudgens2008toward} → \textcite{manski2013identification} /
+\textcite{aronow2017estimating}). See also \textcite{savje2021average}
+on unknown interference. - \textcite{leung2022causal} proposes
+\textbf{Approximate Neighborhood Interference (ANI)}: distant treatments
+have decaying but nonzero effects; HT estimators are consistent with a
+\textbf{network-HAC} variance. \textcite{leung2020treatment};
+\textcite{auerbach2021local} give complementary local approaches. -
+\textcite{ogburn2024causal} treats observational network data, building
+on \textcite{van2014causal} (causally connected units); referenced by
+the textbook treatment \textcite{wager2024causal}.
+
+\textbf{ML for nuisance functions and heterogeneity.} - \textbf{Double /
+debiased ML} gives \(\sqrt{n}\)-consistent, doubly robust effects by
+cross-fitting ML outcome/propensity models
+(\textcite{chernozhukov2018generic}). - \textbf{Causal forests} estimate
+heterogeneous effects \(\tau(e\mid X)\) (\textcite{athey2016recursive};
+\textcite{athey2019generalized}). - \textbf{Regression-based design}
+extends IPW to Hájek-type WLS with covariate adjustment and a
+\textbf{modified network-HAC} for positive-semidefinite, conservative
+SEs (\textcite{leung2022causal}; \textcite{gao2023causal}). - Textbook
+syntheses: \textcite{wager2024causal};
+\textcite{chernozhukov2024applied}; \textcite{imbens2024causal}.
+
+\textbf{Dynamics and panels.} \textcite{arkhangelsky2024causal} survey
+causal panel models beyond two-way fixed effects, favoring factor models
+/ synthetic control and \textbf{Synthetic Difference-in-Differences} for
+staggered, potentially contagious adoption --- treating network-wide
+spillovers as latent factors \(\lambda_i f_t\). (Direct relevance to
+portfolio \textbf{P3/P6}, event-timed shocks.)
+
+\textbf{Marketplace / bipartite designs.} \textcite{crepon2013labor}
+(two-stage labor-market randomization with displacement);
+\textcite{pouget2019testing} and bipartite interference;
+\textcite{bajari2023experimental} (marketplace experiments);
+\textcite{ugander2013graph} (graph cluster randomization);
+\textcite{agarwal2024mutli} (bandits under network interference).
+
+\textbf{Endogeneity \& mediation framing.} Interference reframed as a
+mediation pathway \(Z \to G \to \text{Exposure} \to Y\), with observed
+exposure a post-treatment mediator (\textcite{brand2023recent}). The
+\textbf{Shift-Share IV}
+\(\text{SSIV}_i = \sum_j (G^{\text{pre}}_{ij}/d^{\text{pre}}_i)\,Z_j\)
+instruments endogenous exposure using the pre-treatment network
+(denoised via eigendecomposition in dense graphs). This is the
+econometric engine for portfolio \textbf{P2} (partial-ID bounds) and the
+network IVs in \textbf{P7/P8}.
+
+\textbf{Synthesis --- the contemporary pipeline}
+(\textcite{brand2023recent}; \textcite{leung2022causal};
+\textcite{imbens2024causal}): (1) measure ties / model formation (ERGM,
+\textcite{wasserman1996logit}); (2) detect interference \& define
+exposure; (3) estimate via DML-WLS, correct SEs (network-HAC); (4)
+handle dynamics (exposure-as-mediator + SSIV); (5) assess heterogeneity
+(causal forests). \textbf{Design remains primary; ML is the secondary
+toolkit} (\textcite{holland1986statistics}).
+
+\textbf{The econometrics → ML shift.} Causal analysis is migrating into
+machine learning on three fronts --- estimation (flexible nuisance
+models), representation (learning invariant/causal features), and
+discovery (learning the graph) --- surveyed by
+\textcite{kaddour2022causal}; \textcite{scholkopf2021towards};
+\textcite{pearl2019seven}. For treatment effects this yields deep CATE
+learners (\textcite{shalit2017estimating}; \textcite{shi2019adapting};
+\textcite{louizos2017causal}; \textcite{curth2021nonparametric}) that
+succeed the forests/R-learner above. The deck adopts front one and
+tracks the rest (see \texttt{causal-ml-landscape.md}), keeping the
+identification-first caveat: under observational interference, ML buys
+flexibility, not identification.
+
+\subsection{Table 6 --- Era V works at a
+glance}\label{table-6-era-v-works-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-modern-designs}Key works on misspecified exposure, heterogeneous spillover effects, and modern experimental designs}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{savje2024causal} & Interference theory & Estimands/guarantees even under \emph{misspecified} exposure mappings \\
+    \cite{leung2022causal} & Network econometrics & Approximate neighborhood interference + network-HAC variance \\
+    \cite{ogburn2024causal} & Observational social networks & Identification/inference for a single interconnected network \\
+    \cite{chernozhukov2018generic} & Heterogeneous effects (RCTs) & Generic ML inference on treatment-effect heterogeneity \\
+    \cite{athey2016recursive,athey2019generalized} & Heterogeneous effects & Causal trees/forests for $\tau(e\mid X)$ \\
+    \cite{gao2023causal} & Network experiments & Regression-based design with network-robust SEs \\
+    \cite{arkhangelsky2024causal} & Panel/longitudinal policy & Factor/synthetic-control + SDID for staggered, contagious adoption \\
+    \cite{crepon2013labor} & Labor-market program & Two-stage randomization measures displacement/spillovers \\
+    \cite{bajari2023experimental,pouget2019testing} & Marketplaces / platforms & Bipartite \& marketplace designs for two-sided spillovers \\
+    \cite{agarwal2024mutli} & Sequential decisions & Bandits under network interference \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\subsection{5.6 Observational networks: joint propensity and GNN
+deconfounding}\label{observational-networks-joint-propensity-and-gnn-deconfounding}
+
+Most of the above is design-based (treatment is randomized). The harder
+--- and, for applications like financial insider networks, more
+realistic --- case is \textbf{observational} interference, where
+exposure is self-selected and the network may encode confounding. Two
+complementary lines address it:
+
+\begin{itemize}
+\item
+  \textbf{Joint-propensity identification.}
+  \textcite{forastiere2021identification} identify and estimate
+  \emph{both} individual and interference (neighborhood) effects in
+  observational network studies by generalizing the propensity score to
+  a joint individual-plus-neighborhood propensity, under a
+  network-unconfoundedness assumption.
+  \textcite{papadogeorgou2019causal} handle observational
+  treatment-allocation programs with interfering units. These are the
+  natural identification backbone when there is no experiment --- the
+  setting of §7.
+\item
+  \textbf{Representation-learning deconfounding.} When confounders are
+  latent in the network, GNN/embedding methods estimate effects under
+  network confounding: the network deconfounder
+  (\textcite{guo2020learning}), embedding-based confounding correction
+  (\textcite{veitch2019using}), representation-learning estimators
+  (\textcite{jiang2022estimating}), and adversarial variants
+  (\textcite{chu2021graph}). These connect the hypergraph-ML stack
+  (§6.1) to the causal estimand and underpin portfolio \textbf{P9}.
+\item
+  \textbf{GOTCHA:} observational network-unconfoundedness is strong and
+  untestable; pair these estimators with the homophily--contagion
+  cautions of §2 and sensitivity analysis (§3,
+  \textcite{vanderweele2013social}). Never report a network effect
+  without a homophily robustness check.
+\end{itemize}
+
+\subsection{Table 7 --- Observational-network causal works at a
+glance}\label{table-7-observational-network-causal-works-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-observational-gnn}Key works on observational network confounding and graph representation learning}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{forastiere2021identification} & Observational networks & Joint individual + neighborhood propensity identifies direct \& spillover effects \\
+    \cite{papadogeorgou2019causal} & Treatment-allocation programs & Causal effects with interfering units at cluster/population level \\
+    \cite{guo2020learning} & Networked observational data & GNN ``network deconfounder'' for individual treatment effects \\
+    \cite{veitch2019using} & Networked observational data & Node embeddings correct for latent network confounding \\
+    \cite{jiang2022estimating} & Networked observational data & Representation learning for effects under interference \\
+    \cite{chu2021graph} & Networked observational data & Graph-infomax adversarial estimation of treatment effects \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\section{6. The two frontiers}\label{the-two-frontiers}
+
+\emph{Through-line.} Both frontiers extend the shared object: hypergraph
+interference enlarges the exposure mapping to higher-order sets, and
+endogenous formation makes the network \(G\) itself a target of causal
+discovery --- the graphical tradition now learning the very structure
+the potential-outcome estimand presupposes.
+
+Both frontiers are inherently \textbf{interdisciplinary}: they sit where
+network science (higher-order structure, contagion;
+\textcite{battiston2020networks}; \textcite{elliott2014financial}) and
+computer science (graph representation learning, GNN↔SCM links;
+\textcite{zecevic2021relating}) meet the causal-ML turn in economics
+(\textcite{kaddour2022causal}; \textcite{scholkopf2021towards}). This
+survey treats those fields as \emph{tooling} for an identification-first
+program --- a bridge to acknowledge, not a dilution of the econometric
+question.
+
+\subsection{6.1 Higher-order interference:
+hypergraphs}\label{higher-order-interference-hypergraphs}
+
+Pairwise graphs cannot represent group interactions without loss: three
+insiders on one board is not three dyads. \textbf{Hypergraphs} connect
+arbitrary node sets via hyperedges and are the natural object for
+many-to-many interactions (\textcite{battiston2020networks};
+\textcite{bretto2013hypergraph}; \textcite{lee2025survey};
+\textcite{kim2024survey}; \textcite{antelmi2023survey}), encoded by an
+incidence rather than adjacency matrix. Higher-order structure is
+detected via motifs and cliques (\textcite{benson2016higher};
+\textcite{lotito2022higher}), with structural \textbf{hypergraph motifs}
+(\textcite{lee2020hypergraph}) the direct analogue of Yuan's
+\emph{causal} motifs below and HGNN/HyperGCN
+(\textcite{feng2019hypergraph}) the neural backbone. Higher-order
+contagion --- adoption needing \emph{multiple} simultaneous exposures,
+matching the §4 threshold mapping --- is formalized by
+simplicial/hypergraph models (\textcite{iacopini2019simplicial};
+\textcite{de2020social}).
+
+Causal inference on hypergraphs is nascent and complementary: -
+\textcite{ma2022learning} --- causal-effect estimation on hypergraphs
+(the \textbf{data structure} for high-order interference);
+\textcite{ma2021causal} --- networked interference + intervention
+policy. - \textcite{yuan2021causal} --- \textbf{causal network motifs}:
+exposure conditions defined by recurring treated/untreated subgraph
+patterns, estimated with a tree-partition + Hájek IPW (the
+\textbf{features}). - \textcite{athey2018exact} --- randomization
+inference provides the \textbf{rigorous test} of motif-defined
+hypotheses.
+
+Together these form a pipeline --- hypergraph representation (Ma) →
+motif exposure conditions (Yuan) → exact tests (Athey) --- that is the
+methodological core of portfolio \textbf{P9} (GNN diffusion) and the
+hypergraph construction in §7. \emph{(Deep dives: Appendices B--C.)}
+
+\subsection{6.2 Endogenous network
+formation}\label{endogenous-network-formation}
+
+Fixed-network assumptions are unrealistic when treatment reshapes ties:
+microcredit dissolves links (\textcite{banerjee2024changes}), savings
+accounts alter financial ties (\textcite{prina2015banking}), engineered
+peer groups backfire (\textcite{carrell2013natural}). Modeling tie
+formation (covariates / opportunities / endogenous
+reciprocity-transitivity, via ERGMs) is prerequisite to causal analysis
+(\textcite{an2022causal}; \textcite{an2018causal};
+\textcite{an2015multilevel}; \textcite{vanderweele2013social}).
+Network-design policy questions --- targeting agents vs links
+(\textcite{dasaratha2026networkinterventionstargetingagents}, building
+on \textcite{ballester2006s}), R\&D subsidy targeting by network
+position (\textcite{konig2019rnetworks}), optimal targeting
+(\textcite{galeotti2020targeting}) --- sit here. Treatment-induced tie
+change is the central threat and contribution of portfolio \textbf{P12}.
+
+The graphical school offers a complementary route: \textbf{causal
+structure discovery} learns the tie-formation DAG from data
+(constraint-based PC/FCI, \textcite{spirtes2000causation}; score-based /
+continuous \texttt{NOTEARS}, \textcite{zheng2018dags}; DAG-GNN,
+\textcite{yu2019dag}; surveyed by \textcite{vowels2022dya}), and maps
+discovered structure to intervention effects via adjustment/IDA
+(\textcite{maathuis2009estimating}; \textcite{perkovic2018complete}).
+Where ERGM \emph{posits} the formation model, discovery \emph{learns} it
+--- a DAG complement to the potential-outcomes estimands used elsewhere
+(§0.1), and a natural tool for P12.
+
+\subsection{Table 8 --- Frontier works at a glance (hypergraphs \&
+endogenous
+networks)}\label{table-8-frontier-works-at-a-glance-hypergraphs-endogenous-networks}
+
+\begin{table}
+
+\caption{\label{tbl-higher-order-endogenous}Key works on higher-order networks, endogenous tie formation, and network-policy targeting}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{battiston2020networks} & Complex systems (review) & Higher-order (beyond-pairwise) structure changes dynamics \\
+    \cite{benson2016higher,lotito2022higher} & Network science & Higher-order organization / motifs are first-class structure \\
+    \cite{lee2020hypergraph,lee2025survey} & Hypergraph mining & Structural hypergraph motifs/patterns, tools, and generators \\
+    \cite{feng2019hypergraph,kim2024survey,antelmi2023survey} & Hypergraph ML & HGNN and the hypergraph-representation-learning toolkit \\
+    \cite{yuan2021causal} & A/B tests & \emph{Causal} network motifs identify heterogeneous spillovers \\
+    \cite{ma2022learning,ma2021causal} & Networked/hypergraph data & Causal-effect estimation under higher-order interference \\
+    \cite{iacopini2019simplicial,de2020social} & Social contagion & Higher-order contagion needs multiple simultaneous exposures \\
+    \cite{an2022causal,an2018causal} & Sociology & Treatment diffuses through networks; model it explicitly \\
+    \cite{banerjee2024changes,prina2015banking,carrell2013natural} & Development / education & Treatment reshapes ties $\rightarrow$ endogenous networks \\
+    \cite{mele2017structural} & Network-formation econometrics & Structural model of dense network formation \\
+    \cite{dasaratha2026networkinterventionstargetingagents,konig2019rnetworks,galeotti2020targeting} & Network-policy design & Target agents vs.\ links; subsidize by network position \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+\section{7. Application: causal exposure mapping on insider-trading
+hypergraphs}\label{application-causal-exposure-mapping-on-insider-trading-hypergraphs}
+
+\emph{Through-line.} Insider-director networks are where the thesis
+becomes binding rather than rhetorical: one cannot \emph{state} the
+estimand without the board-interlock exposure (potential outcomes need
+\(G\)) nor \emph{identify} it without the tip-network structure (the
+diagram needs the exposure), so exposure mapping is forced as the
+estimand.
+
+\emph{This section is the original contribution the survey motivates ---
+not a review of others.}
+
+\textbf{Question.} Does exposure to a connected peer's transaction (the
+treatment), defined by network position and insider traits \(\theta_i\),
+create a \textbf{spillover} in subsequent trading (the outcome) --- and
+can the magnitude be read as evidence of information asymmetry, adverse
+selection, and moral hazard, i.e.~breakdowns of the First/Second Welfare
+Theorems?
+
+\textbf{Why a hypergraph.} Co-board / co-tenure membership is a genuine
+group interaction; a hyperedge over \{directors, firm, period\}
+preserves it where dyads would not (cf.~§6.1). Nodes = insiders (and
+optionally firms / role events); hyperedges carry attributes (role, org
+type, overlap window). The incidence matrix stores insider × group
+membership.
+
+\textbf{Time-varying edges \& slicing.} A static adjacency matrix
+mis-specifies the interference set at event time and invites look-ahead
+bias. A time-sliced \(\mathbf{A}_t\) computes \(D_{i,t}\) using
+\textbf{only edges active at \(t\)}. Recommended \textbf{event-driven
+slicing} (a new slice only when an edge forms/dissolves) minimizes the
+number of slices \(K\) and, with sparse (\(L \ll N^2\)) structure, keeps
+exposure computation at \(O(K\cdot L)\) via compressed-sparse storage.
+Distinguish \textbf{time slicing} (defines the active interference set /
+\(\theta_i\)) from \textbf{time windowing} (defines treatment
+\(Z_{i,t}\) and lagged outcome \(Y_{i,t'}\), and secures the causal time
+lag).
+
+\textbf{Exposure, estimands, estimation.} Weighted neighborhood exposure
+\[ D_{i,t} = \Big( Z_{i,t},\ \textstyle\sum_{j \in N_i} \mathbf{A}_{ij,t}\, Z_{j,t} \Big), \]
+with refinements \(D^{\text{Profit}}\), \(D^{\text{HighRisk}}\) to
+isolate adverse selection / moral hazard. Estimate average potential
+outcomes with Horvitz--Thompson and the lower-variance \textbf{Hájek}
+estimator,
+\[ \hat{\bar y}_{\text{Hájek}}(d) = \frac{\sum_{i:D_i=d} y_i/\pi_i(d)}{\sum_{i:D_i=d} 1/\pi_i(d)}, \]
+with inclusion probabilities \(\pi_i(d)\) approximated by Monte-Carlo
+re-randomization (\textcite{aronow2017estimating};
+\textcite{yuan2021causal}). Network construction leans on the
+foreknowledge-vs-mispricing distinction of
+\textcite{contrerasharold2025insidersinformation}.
+
+\textbf{Identification \& estimation: joint propensity on the board
+hypergraph.} Because the insider data is observational, we adopt the
+Forastiere--Airoldi--Mealli joint-propensity framework
+(\textcite{forastiere2021identification}), ported from graphs to the
+time-sliced hypergraph. Let \(H_t\) be the incidence matrix at time
+\(t\); insider \(i\)'s neighborhood
+\(\mathcal{N}_{i,t}=\{j\neq i : \exists\, e,\, H_{ie,t}=H_{je,t}=1\}\)
+is the set of co-members of any shared hyperedge (board/firm-period).
+Write the \textbf{effective treatment} as the pair
+\((Z_{i,t},\,G_{i,t})\) with own treatment \(Z_{i,t}\in\{0,1\}\) and
+neighborhood exposure
+\[ G_{i,t}=g\!\left(\mathbf{Z}_{\mathcal{N}_{i,t}}\right)=\frac{1}{\sum_{j}\mathbf{A}_{ij,t}}\sum_{j\in\mathcal{N}_{i,t}} \mathbf{A}_{ij,t}\,Z_{j,t}\ \in[0,1], \]
+the weighted treated-neighbor fraction (the \(D_{i,t}\) above). Traits
+\(\theta_i\) (centrality, tenure, role, sector) serve as covariates
+\(X_i\).
+
+\emph{Assumptions.} (A1) \textbf{Hypergraph exposure mapping} ---
+potential outcomes depend on \(\mathbf{Z}\) only through
+\((Z_{i,t},G_{i,t})\):
+\(Y_{i,t'}(\mathbf{Z})=Y_{i,t'}(Z_{i,t},G_{i,t})\) (the §4 restriction,
+here a hyperedge-neighborhood reduction). (A2) \textbf{Network
+unconfoundedness} ---
+\((Z_{i,t},G_{i,t})\perp\!\!\!\perp Y_{i,t'}(z,g)\mid X_i,\,d_{i,t}\),
+where \(d_{i,t}=\sum_j \mathbf{A}_{ij,t}\) is weighted degree. (A3)
+\textbf{Joint overlap} --- \(0<\psi_i(z,g\mid x)<1\) on the support of
+interest.
+
+\emph{Joint propensity.} Factor the generalized propensity into an
+\textbf{individual} and a \textbf{neighborhood} component,
+\[ \psi_i(z,g\mid x)=\underbrace{\Pr(G_{i,t}=g\mid Z_{i,t}=z,X_i=x,d_{i,t})}_{\text{neighborhood propensity}}\;\underbrace{\Pr(Z_{i,t}=z\mid X_i=x)}_{\text{individual propensity}}. \]
+Estimate the individual propensity by logit on \(X_i\); estimate the
+neighborhood propensity with a mixed-effects model for \(G_{i,t}\) given
+\((Z_{i,t},X_i,d_{i,t})\) (a random hyperedge effect captures
+within-board correlation), or by binning \(G_{i,t}\) and fitting an
+ordered model.
+
+\emph{Estimands.} With \(\bar y(z,g)=\mathbb{E}[Y_{i,t'}(z,g)]\): direct
+effect \(\mathrm{DE}(g)=\bar y(1,g)-\bar y(0,g)\) (own trade, exposure
+held fixed); spillover effect
+\(\mathrm{SE}(z;g,g')=\bar y(z,g)-\bar y(z,g')\) (peer exposure varied,
+own status fixed --- the information-diffusion channel); total effect
+\(\mathrm{TE}=\bar y(1,g_{\text{hi}})-\bar y(0,g_{\text{lo}})\).
+
+\emph{Estimator.} A Hájek IPW estimator per effective-treatment cell,
+\[ \hat{\bar y}(z,g)=\frac{\sum_{i}\mathbf{1}\{Z_{i,t}=z,\,G_{i,t}\in b(g)\}\,Y_{i,t'}/\hat\psi_i(z,g\mid X_i)}{\sum_{i}\mathbf{1}\{Z_{i,t}=z,\,G_{i,t}\in b(g)\}/\hat\psi_i(z,g\mid X_i)}, \]
+with \(b(g)\) an exposure bin; or an augmented (AIPW/DML) version
+plugging ML outcome and propensity models
+(\textcite{chernozhukov2018generic}) for double robustness. Nuisance
+exposure probabilities \(\hat\psi_i\) can be approximated by Monte-Carlo
+re-randomization of \(\mathbf{Z}\) on the fixed \(H_t\) when an
+assignment model is posited.
+
+\emph{Inference.} Exposures are dependent across co-members, so use
+network-HAC / hyperedge cluster-robust standard errors
+(\textcite{leung2022causal}; \textcite{leung2023network}); do not use
+i.i.d. SEs.
+
+\emph{Referee defense.} (A2) is strong and untestable --- report a
+sensitivity analysis bounding an unmeasured confounder
+(\textcite{vanderweele2013social}) and a homophily robustness check that
+separates contagion from selection (§2; portfolio \textbf{P1}). Guard
+(A3): high-degree insiders may lack control-exposure support --- trim or
+report the overlap-restricted estimand. Time-slice \(H_t\) (above) so
+exposure uses only edges live at \(t\), foreclosing look-ahead bias.
+
+\textbf{Welfare mapping.} A positive causal effect of \(D_i\) on
+profitability is a rent from \textbf{information asymmetry} →
+First-Welfare-Theorem (efficiency) violation; heterogeneity of that
+effect by trait/position evidences \textbf{adverse selection / moral
+hazard} → Second-Welfare-Theorem (equity) violation.
+
+\textbf{Links to the portfolio.} This application is the shared
+empirical engine behind \textbf{P1} (separate contagion from homophily
+on the director network), \textbf{P7/P8} (a priced, diffusing network
+signal), \textbf{P9} (GNN + motifs), and \textbf{P12} (structural
+strategic sharing). Related network/insider evidence:
+\textcite{ahern2017information}; \textcite{goergen2019insider};
+\textcite{kulkarni2017network}; \textcite{tamersoy2014large};
+\textcite{rayes2019exploring}.
+
+\subsection{Table 9 --- Insider / financial-network works at a
+glance}\label{table-9-insider-financial-network-works-at-a-glance}
+
+\begin{table}
+
+\caption{\label{tbl-insider-networks}Key works on insider trading networks, information flow, and detection}
+
+\centering{
+
+  \centering
+  
+  
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.45\textwidth} @{}}
+    \toprule
+    Work & Application area & Main claim \\
+    \midrule
+    \cite{ahern2017information} & Illegal insider tips & Inside information flows through strong social ties; centrality $\rightarrow$ profits \\
+    \cite{goergen2019insider} & Director networks & Networked directors' trades are more informative/profitable \\
+    \cite{contrerasharold2025insidersinformation} & Insider vs.\ short sellers & Post-SOX insider sales ride short-term mispricing, not foreknowledge \\
+    \cite{kulkarni2017network,tamersoy2014large} & Insider-trading detection & Network/graph structure flags anomalous insider activity at scale \\
+    \cite{rayes2019exploring} & Insider hypernetworks & Group (hyperedge) co-membership structures insider information flow \\
+    \cite{wilkins2024model} & Partial network data & Model-based inference \& design for interference with partial networks \\
+    \cite{jaffe1974special,finnerty1976insiders,givoly1985insider} & Insiders \& market efficiency & Insiders earn abnormal returns, challenging the efficient-market hypothesis \\
+    \cite{damodaran1993insider,augustin2019informed} & Informed trading & Insider/option trades signal private information ahead of news \\
+    \cite{priyadarshi2024comprehensive,nicholls2021financial} & Detection (survey) & ML/DL detects insider/manipulation but lacks standardized data and causal grounding \\
+    \cite{gupta2011towards,lundblad2022detecting} & ML/network detection & Social-network and big-data ML surface suspicious insider activity \\
+    \bottomrule
+  \end{tabular}
+
+}
+
+\end{table}%
+
+The detection literature surveyed by
+\textcite{priyadarshi2024comprehensive} is \textbf{complementary} to
+this survey's angle: it asks \emph{``is this trade suspicious?''} (a
+prediction/anomaly task), while the exposure-mapping program here asks
+\emph{``did a peer's trade causally change this insider's behavior?''}
+(an identification task). Our contribution is to bring the design-based
+and observational-network causal machinery (§4--§5.6) to a domain so far
+dominated by predictive ML --- a gap the review itself flags (no
+standardized data, no causal framing).
+
+\section{8. Conclusion}\label{conclusion}
+
+The arc is from \textbf{bug to feature}: interference became the
+estimand, and exposure mapping the shared language linking the
+econometrics of peer effects to design-based causal inference. The open
+frontiers --- misspecification-robust estimation, endogenous networks,
+higher-order (hypergraph) interference, and dynamics in panels --- are
+exactly where the insider-network application lives. The enduring
+caution (\textcite{holland1986statistics}): no computational method
+solves the fundamental problem of causal inference --- counterfactuals
+are never observed. \textbf{Good design is primary; ML is a powerful
+secondary tool.} Future directions: mechanism discovery (imitation vs
+norms), optimal policy learning under network constraints,
+multiplex/temporal/text networks, and nonparametric identification at
+scale.
+
+\subsection{8.1 Why this matters --- the thesis
+restated}\label{why-this-matters-the-thesis-restated}
+
+Beyond cataloguing a literature, this survey makes one claim worth
+isolating. \textbf{Under no-interference, potential outcomes and causal
+graphs are two dialects of one language; under interference, they become
+two halves of one object, and exposure mapping is that object.} Neither
+framework is self-sufficient once units interfere: a potential-outcome
+estimand cannot be written without an exposure function that already
+presupposes the network (\textcite{aronow2017estimating}), and a causal
+diagram cannot identify an effect without encoding the same
+who-affects-whom structure (\textcite{ogburn2014causal}). Single-World
+Intervention Graphs reconciled the two frameworks under no-interference
+(\textcite{richardson2013single}; \textcite{imbens2020potential});
+exposure mapping extends that reconciliation to the interference regime.
+Network interference is therefore not merely a complication to be
+handled --- it is the lens that reveals the deep unity of causal
+inference's two founding frameworks. The corporate-insider application
+is the sharpest test of the claim: one can neither state the estimand
+without the board-interlock exposure nor identify it without the
+tip-network structure, so the methodological synthesis and the empirical
+program are the same move.
+
+\section{Appendix A --- Athey--Eckles--Imbens: exact p-values for
+network
+interference}\label{appendix-a-atheyecklesimbens-exact-p-values-for-network-interference}
+
+\emph{Deep dive supporting §4.} Setup: population \(\mathcal{P}\) of
+\(N\) units, binary assignment vector \(\mathbf{W}\in\{0,1\}^N\),
+potential outcomes \(Y_i(\mathbf{w})\) depending on the \emph{full}
+vector, known assignment mechanism \(p(\mathbf{w})\), fixed symmetric
+network \(\mathbf{G}\) with shortest-path distance \(d(i,j)\), fixed
+attributes \(\mathbf{X}\). A null \(H_0\) is a set of restrictions on
+\(Y(\cdot)\); it is \textbf{sharp} if observing
+\((\mathbf{w}, Y(\mathbf{w}))\) for one \(\mathbf{w}\) determines
+\(Y(\mathbf{w}')\) for all \(\mathbf{w}'\). The exact p-value is
+\(\Pr[\,|T(\mathbf{W})| \ge |T(\mathbf{W}_{obs})|\,]\), estimated by
+Monte-Carlo re-randomization. \textbf{Level sets}
+\(V(i,\mathbf{w},H_0)=\{\mathbf{w}': Y_i(\mathbf{w}')=Y_i(\mathbf{w})\}\)
+extend the construction to non-sharp nulls.
+
+Null-hypothesis taxonomy (reusable for ``what kind of interference?''):
+(1) no treatment effects; (2) no spillovers = SUTVA; (3) no
+2nd-and-higher-order spillovers (only \(d(i,j)=1\) matters); (4) no
+\(k\)-th-and-higher-order spillovers (generalizes 2--3); (5) no direct
+effects (only neighbors matter); (6) sparsification / competing networks
+\(\mathbf{G}_1\) vs \(\mathbf{G}_2\); (7) no peer-effect heterogeneity
+(only the \emph{count} of treated neighbors matters); (8) threshold peer
+effects (only \emph{having} a treated neighbor matters).
+
+\section{Appendix B --- Yuan et al.: causal network
+motifs}\label{appendix-b-yuan-et-al.-causal-network-motifs}
+
+\emph{Deep dive supporting §6.1.} Replaces the no-interference outcome
+\(Y_i=y_i(Z_i)\) with
+\(Y_i=\sum_{d\in\mathcal{D}} y_i(d)\,\mathbf{1}[D_i=d]\) over exposure
+conditions \(\mathcal{D}\). \textbf{Causal network motifs} extend
+classic motifs by including treatment assignments within \(n\)-hop ego
+networks, normalized to an interference vector \(X_i\in[0,1]^m\) (so
+each coordinate is intervenable → positivity). A tree-partition of
+\((Z_i, X_i)\) with \textbf{honest} splitting, a \textbf{positivity}
+split constraint, and a Hájek-weighted SSE criterion discovers
+\(\mathcal{D}\); leaves are exposure conditions. Yields GATE
+(\(\hat{\bar y}(X_1)-\hat{\bar y}(X_0)\)) and heterogeneous direct
+effects with indirect exposure fixed.
+
+\section{Appendix C --- Ma et al.: learning causal effects on
+hypergraphs}\label{appendix-c-ma-et-al.-learning-causal-effects-on-hypergraphs}
+
+\emph{Deep dive supporting §6.1.} Models high-order interference
+directly on a hypergraph; the observed outcome is a function of ego
+treatment plus hyperedge-mediated neighbor treatments, with confounders
+carried as node/hyperedge attributes and balanced via propensity
+weighting (Hájek-type ATE). Provides the representation layer beneath
+Yuan's motifs and Athey's tests.
+
+\section{Appendix D --- DAGs for interference: colliders, adjustment,
+and
+SWIGs}\label{appendix-d-dags-for-interference-colliders-adjustment-and-swigs}
+
+\emph{Deep dive supporting §0.1, §2, §6.2.} The graphical school makes
+three things in this survey precise that potential-outcomes notation
+leaves implicit.
+
+\textbf{(1) Homophily vs contagion as a graphical distinction (ties §2,
+P1).} Let \(L_i\) be a latent trait (unobserved homophily), \(A_i\) past
+behavior, \(Y_i\) outcome, and \(G\) the tie. Contagion is the path
+\(A_j \to Y_i\) along an edge; homophily is the common cause
+\(L_i \to A_i\), \(L_j \to A_j\) \emph{and} \(L\)-driven link formation
+\(L \to G\). Conditioning on a shared outcome or on the tie \(G\) ---
+which link formation makes a \textbf{collider} --- opens a non-causal
+path and manufactures spurious ``contagion.''
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{graph LR}
+\NormalTok{  Li["L\_i (latent trait)"] {-}{-}\textgreater{} Ai["A\_i (own past)"]}
+\NormalTok{  Lj["L\_j (peer trait)"] {-}{-}\textgreater{} Aj["A\_j (peer past)"]}
+\NormalTok{  Li {-}{-}\textgreater{} G(("G\_ij (tie)")); Lj {-}{-}\textgreater{} G}
+\NormalTok{  Aj {-}{-}\textgreater{}|contagion?| Yi["Y\_i (outcome)"]}
+\NormalTok{  Ai {-}{-}\textgreater{} Yi}
+\NormalTok{  \%\% conditioning on G (a collider on Li {-}\textgreater{} G \textless{}{-} Lj) opens Li \textasciitilde{} Lj, biasing peer{-}effect estimates}
+\end{Highlighting}
+\end{Shaded}
+
+The estimand is the contagion edge \(A_j\to Y_i\); the identification
+task is to block \(L_i\!\to\!A_i\) and the \(L\)-induced association
+without conditioning on the collider \(G\). This is exactly the
+homophily-confounding problem of §2 (\textcite{shalizi2011homophily}),
+and why P1 adjusts for a latent-position proxy rather than the realized
+network.
+
+\textbf{(2) Adjustment under network exposure.} With exposure
+\(E_i=g_i(\mathbf{Z},G)\), a valid back-door set must block all
+non-causal paths from \(E_i\) to \(Y_i\) given the network. The
+generalized / joint propensity of §5.6
+(\textcite{forastiere2021identification}) is the
+network-unconfoundedness analogue of a back-door adjustment set; the
+graphical adjustment criterion and its Markov-equivalence generalization
+(\textcite{perkovic2018complete}) say \emph{which} covariate sets are
+admissible, and IDA (\textcite{maathuis2009estimating}) estimates
+effects when the DAG is only known up to equivalence.
+
+\textbf{(3) SWIGs operationalize the PO↔DAG bridge.} A Single-World
+Intervention Graph splits each intervened node to read potential
+outcomes \(Y_i(e)\) directly off a DAG
+(\textcite{richardson2013single}), so the exposure-mapping estimands of
+§4 and the graphical identification of this appendix are two views of
+one object (\textcite{imbens2020potential}). \textbf{Practical rule
+(restating §0.1):} draw the DAG to decide \emph{what to condition on};
+write the estimand and interference assumption in potential outcomes;
+when the tie-formation graph is itself unknown, learn it by structure
+discovery (\textcite{spirtes2000causation}; \textcite{zheng2018dags})
+--- the P12 route.
+
+\section{Appendix E --- Glossary of key
+terms}\label{appendix-e-glossary-of-key-terms}
+
+\emph{Quick definitions of the recurring technical terms, for readers
+entering from an adjacent field.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{SUTVA (Stable Unit Treatment Value Assumption).} The classical
+  assumption that a unit's outcome depends only on its own treatment ---
+  no interference, no hidden versions of treatment. Relaxing its
+  no-interference clause is the entire subject of this survey.
+\item
+  \textbf{Interference (spillover).} One unit's treatment affects
+  another unit's outcome. The object the field reframed from nuisance to
+  estimand.
+\item
+  \textbf{Potential outcomes (Neyman--Rubin).} Causal effects defined as
+  contrasts of a unit's outcome under alternative (counterfactual)
+  assignments, \(Y_i(1)-Y_i(0)\).
+\item
+  \textbf{DAG / SCM (Pearl).} A directed acyclic graph encoding causal
+  structure; identification via \(d\)-separation, back-door/front-door
+  criteria, and the do-calculus.
+\item
+  \textbf{do-operator and intervention (Pearl).} \(\mathrm{do}(X=x)\)
+  represents \emph{setting} \(X\) by external intervention --- fixing
+  its value and severing the arrows into it --- as distinct from merely
+  \emph{observing} \(X=x\). Intervening on a cause changes its effects;
+  intervening on an effect leaves its causes unchanged (no
+  ``backtracking''). This asymmetry is what separates
+  \(P(Y \mid \mathrm{do}(x))\) from the observational \(P(Y \mid x)\)
+  (\textcite{pearl2009causality}).
+\item
+  \textbf{Counterfactual.} The outcome a unit \emph{would} have had
+  under an assignment it did not receive --- formally an intervention on
+  a (possibly hypothetical) world with background factors held fixed.
+  Potential outcomes \(Y_i(z)\) are counterfactuals; SWIGs render them
+  as nodes on a graph, which is why the two frameworks coincide here
+  (§0.1).
+\item
+  \textbf{Exposure mapping.} A function \(E_i = g_i(\mathbf{Z}, G)\)
+  that reduces the full assignment vector \(\mathbf{Z}\) and network
+  \(G\) to the effective treatment a unit experiences --- the construct
+  unifying the two frameworks under interference.
+\item
+  \textbf{Partial interference.} Interference permitted only
+  \emph{within} disjoint groups/clusters and ruled out across them;
+  enables two-stage randomization and direct/indirect/total/overall
+  effects.
+\item
+  \textbf{ANI (Approximate Neighborhood Interference).} A relaxation
+  allowing a unit's outcome to depend mostly on nearby units, with
+  distant interference vanishing --- supports estimation without an
+  exactly specified exposure map.
+\item
+  \textbf{SWIG (Single-World Intervention Graph).} A graphical object
+  that attaches potential outcomes to the nodes of a DAG, formally
+  reconciling the potential-outcomes and graphical frameworks
+  (Richardson--Robins).
+\item
+  \textbf{Reflection problem (Manski).} The identification failure that
+  makes endogenous (contagion) peer effects hard to separate from
+  correlated/contextual effects in linear-in-means models.
+\item
+  \textbf{Homophily vs.~contagion.} The confound between ``similar units
+  connect'' (homophily) and ``connected units influence each other''
+  (contagion) --- a core identification hazard (§2).
+\item
+  \textbf{Hypergraph / higher-order interference.} Interference
+  transmitted through group memberships (hyperedges) rather than only
+  pairwise ties --- a frontier (§6.1).
+\item
+  \textbf{Endogenous network formation.} Ties form in response to, or
+  jointly with, treatment and outcomes, so the network \(G\) is itself
+  an object of causal inference (§6.2).
+\end{itemize}
+
+\subsection{\texorpdfstring{Table 1 --- Evolution of the interference
+paradigm
+(\texttt{tbl-evolution})}{Table 1 --- Evolution of the interference paradigm (tbl-evolution)}}\label{table-1-evolution-of-the-interference-paradigm-tbl-evolution-1}
+
+\subsection{Figures 1--3 --- the corpus as a citation
+graph}\label{figures-13-the-corpus-as-a-citation-graph-1}
+
+\section{3. Method}\label{method}
+
+\section{4. Data and network
+construction}\label{data-and-network-construction}
+
+\textbf{Figure 1.}
+
+\pandocbounded{\includegraphics[keepaspectratio]{graph.png}}
+
+\textbf{Figure 2.}
+
+\pandocbounded{\includegraphics[keepaspectratio]{graph_dendrogram.png}}
+
+\textbf{Figure 3}
+
+\pandocbounded{\includegraphics[keepaspectratio]{graph_stats.png}}
+
+\section{7. Conclusion}\label{conclusion-1}
+
+\section{Appendex A.}\label{appendex-a.}
+
+\section{Appendix B. Data
+construction}\label{appendix-b.-data-construction}
+
+\section{Data and code availability}\label{data-and-code-availability}
+
+\section{Declarations}\label{declarations}
+
+Funding:
+
+Competing interests:
+
+Author contributions:
+
+Use of AI tools in preparation:
+
+\section{Appendix --- Variables}\label{appendix-variables}
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\printbibliography[heading=none]
+
+
+
+
+
+\end{document}

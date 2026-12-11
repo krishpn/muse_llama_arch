@@ -1,0 +1,1341 @@
+{
+ "_comment": "Citation knowledge graph for the network-interference survey. Nodes = key works (era = survey era bucket; method = methodological family). Edges = citation/conceptual relations (rel). Load with networkx: json_graph, or import to Gephi. Companion to survey-network-interference.md and knowledge-graph.md.",
+ "relations_legend": {
+  "founds": "A originates an idea B develops",
+  "extends": "B generalizes/builds directly on A",
+  "builds_on": "B builds on A (foundational dependency)",
+  "generalizes": "B subsumes A as a special case",
+  "parallel_def": "A and B independently define the same construct",
+  "surveys": "A reviews/synthesizes B",
+  "critiques": "A relaxes/questions an assumption of B",
+  "applies": "A uses B's method",
+  "instruments": "A provides an identification device used by B",
+  "component_of": "A is a building block in pipeline B"
+ },
+ "nodes": [
+  {
+   "id": "neyman1923selection",
+   "era": "pre-1990",
+   "method": "potential-outcomes",
+   "title": "Neyman potential outcomes"
+  },
+  {
+   "id": "rubin1974estimating",
+   "era": "pre-1990",
+   "method": "potential-outcomes",
+   "title": "Rubin causal model / SUTVA"
+  },
+  {
+   "id": "cox1958planning",
+   "era": "pre-1990",
+   "method": "potential-outcomes",
+   "title": "Cox no-interference"
+  },
+  {
+   "id": "holland1986statistics",
+   "era": "pre-1990",
+   "method": "potential-outcomes",
+   "title": "Fundamental problem of causal inference"
+  },
+  {
+   "id": "manski1993identificationendogenous",
+   "era": "1990-2005",
+   "method": "peer-effects-econometrics",
+   "title": "Reflection problem"
+  },
+  {
+   "id": "manski1993identification",
+   "era": "1990-2005",
+   "method": "peer-effects-econometrics",
+   "title": "Identification in social sciences"
+  },
+  {
+   "id": "manski2000economic",
+   "era": "1990-2005",
+   "method": "peer-effects-econometrics",
+   "title": "Economic analysis of social interactions"
+  },
+  {
+   "id": "sacerdote2001peer",
+   "era": "1990-2005",
+   "method": "design-exogeneity",
+   "title": "Random roommates"
+  },
+  {
+   "id": "miguel2004worms",
+   "era": "1990-2005",
+   "method": "design-exogeneity",
+   "title": "Deworming cluster RCT"
+  },
+  {
+   "id": "graham2008identifying",
+   "era": "1990-2005",
+   "method": "peer-effects-econometrics",
+   "title": "Conditional-variance identification"
+  },
+  {
+   "id": "shalizi2011homophily",
+   "era": "1990-2005",
+   "method": "homophily-confound",
+   "title": "Homophily/contagion confounded"
+  },
+  {
+   "id": "aral2011creating",
+   "era": "1990-2005",
+   "method": "homophily-confound",
+   "title": "Homophily >50% of similarity"
+  },
+  {
+   "id": "mcfowland2023estimating",
+   "era": "2018-",
+   "method": "homophily-confound",
+   "title": "Latent-location peer influence"
+  },
+  {
+   "id": "liu2022regression",
+   "era": "2018-",
+   "method": "homophily-confound",
+   "title": "Negative-control homophily"
+  },
+  {
+   "id": "goldsmith2013social",
+   "era": "2006-12",
+   "method": "homophily-confound",
+   "title": "Network peer-effect identification"
+  },
+  {
+   "id": "halloran1995causal",
+   "era": "1990-2005",
+   "method": "partial-interference",
+   "title": "Exposure precursor (infectious disease)"
+  },
+  {
+   "id": "struchiner1990behaviour",
+   "era": "pre-1990",
+   "method": "partial-interference",
+   "title": "Direct/indirect/total/overall effects"
+  },
+  {
+   "id": "sobel2006randomized",
+   "era": "2006-12",
+   "method": "partial-interference",
+   "title": "MTO interference critique"
+  },
+  {
+   "id": "hudgens2008toward",
+   "era": "2006-12",
+   "method": "partial-interference",
+   "title": "Two-stage cluster randomization"
+  },
+  {
+   "id": "tchetgen2012causal",
+   "era": "2006-12",
+   "method": "partial-interference",
+   "title": "Inference under interference"
+  },
+  {
+   "id": "vanderweele2013social",
+   "era": "2006-12",
+   "method": "partial-interference",
+   "title": "Infectiousness + sensitivity"
+  },
+  {
+   "id": "vanderweele2015interference",
+   "era": "2013-17",
+   "method": "partial-interference",
+   "title": "Interference & sensitivity analysis"
+  },
+  {
+   "id": "basse2018analyzing",
+   "era": "2013-17",
+   "method": "partial-interference",
+   "title": "Two-stage with noncompliance"
+  },
+  {
+   "id": "imai2021causal",
+   "era": "2018-",
+   "method": "partial-interference",
+   "title": "Interference + noncompliance"
+  },
+  {
+   "id": "manski2013identification",
+   "era": "2013-17",
+   "method": "exposure-mapping",
+   "title": "CTR / effective treatment"
+  },
+  {
+   "id": "aronow2017estimating",
+   "era": "2013-17",
+   "method": "exposure-mapping",
+   "title": "General interference, HT/IPW"
+  },
+  {
+   "id": "aronow2021spillover",
+   "era": "2018-",
+   "method": "exposure-mapping",
+   "title": "Spillover effects in experiments"
+  },
+  {
+   "id": "athey2018exact",
+   "era": "2013-17",
+   "method": "randomization-inference",
+   "title": "Exact p-values, null taxonomy"
+  },
+  {
+   "id": "basse2019randomization",
+   "era": "2018-",
+   "method": "randomization-inference",
+   "title": "Randomization tests under interference"
+  },
+  {
+   "id": "rosenbaum2007interference",
+   "era": "2006-12",
+   "method": "randomization-inference",
+   "title": "Interference between units"
+  },
+  {
+   "id": "bramoulle2020peer",
+   "era": "2018-",
+   "method": "peer-effects-econometrics",
+   "title": "Peer effects in networks (survey)"
+  },
+  {
+   "id": "blume2015linear",
+   "era": "2013-17",
+   "method": "peer-effects-econometrics",
+   "title": "Linear social interactions"
+  },
+  {
+   "id": "ballester2006s",
+   "era": "2006-12",
+   "method": "networks-policy",
+   "title": "Key player / linear-quadratic"
+  },
+  {
+   "id": "de2010identification",
+   "era": "2006-12",
+   "method": "peer-effects-econometrics",
+   "title": "Overlapping peer groups"
+  },
+  {
+   "id": "savje2024causal",
+   "era": "2018-",
+   "method": "neighborhood-ANI",
+   "title": "Misspecified exposure mappings"
+  },
+  {
+   "id": "savje2021average",
+   "era": "2018-",
+   "method": "neighborhood-ANI",
+   "title": "Unknown interference"
+  },
+  {
+   "id": "leung2022causal",
+   "era": "2018-",
+   "method": "neighborhood-ANI",
+   "title": "Approximate neighborhood interference"
+  },
+  {
+   "id": "leung2020treatment",
+   "era": "2018-",
+   "method": "neighborhood-ANI",
+   "title": "Treatment & spillover under interference"
+  },
+  {
+   "id": "auerbach2021local",
+   "era": "2018-",
+   "method": "neighborhood-ANI",
+   "title": "Local approach"
+  },
+  {
+   "id": "ogburn2024causal",
+   "era": "2018-",
+   "method": "endogenous-network",
+   "title": "Observational network data"
+  },
+  {
+   "id": "van2014causal",
+   "era": "2013-17",
+   "method": "endogenous-network",
+   "title": "Causally connected units"
+  },
+  {
+   "id": "wager2024causal",
+   "era": "2018-",
+   "method": "reviews",
+   "title": "Causal inference (textbook)"
+  },
+  {
+   "id": "chernozhukov2018generic",
+   "era": "2018-",
+   "method": "ML-heterogeneity",
+   "title": "Double ML"
+  },
+  {
+   "id": "athey2016recursive",
+   "era": "2013-17",
+   "method": "ML-heterogeneity",
+   "title": "Causal trees"
+  },
+  {
+   "id": "athey2019generalized",
+   "era": "2018-",
+   "method": "ML-heterogeneity",
+   "title": "Generalized random forests"
+  },
+  {
+   "id": "gao2023causal",
+   "era": "2018-",
+   "method": "ML-heterogeneity",
+   "title": "Regression-based network experiments"
+  },
+  {
+   "id": "chernozhukov2024applied",
+   "era": "2018-",
+   "method": "reviews",
+   "title": "Applied causal inference w/ ML"
+  },
+  {
+   "id": "imbens2024causal",
+   "era": "2018-",
+   "method": "reviews",
+   "title": "Causal inference in social sciences"
+  },
+  {
+   "id": "brand2023recent",
+   "era": "2018-",
+   "method": "reviews",
+   "title": "Recent causal inference + ML (pipeline)"
+  },
+  {
+   "id": "arkhangelsky2024causal",
+   "era": "2018-",
+   "method": "dynamics-panels",
+   "title": "Causal panel survey / SDID"
+  },
+  {
+   "id": "crepon2013labor",
+   "era": "2013-17",
+   "method": "design-marketplace",
+   "title": "Two-stage labor-market RCT"
+  },
+  {
+   "id": "pouget2019testing",
+   "era": "2018-",
+   "method": "design-marketplace",
+   "title": "Testing arbitrary interference / bipartite"
+  },
+  {
+   "id": "johari2022experimental",
+   "era": "2018-",
+   "method": "design-marketplace",
+   "title": "Two-sided platform bias"
+  },
+  {
+   "id": "bajari2023experimental",
+   "era": "2018-",
+   "method": "design-marketplace",
+   "title": "Marketplace experiments"
+  },
+  {
+   "id": "ugander2013graph",
+   "era": "2013-17",
+   "method": "design-marketplace",
+   "title": "Graph cluster randomization"
+  },
+  {
+   "id": "agarwal2024mutli",
+   "era": "2018-",
+   "method": "design-marketplace",
+   "title": "Bandits w/ network interference"
+  },
+  {
+   "id": "yuan2021causal",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Causal network motifs"
+  },
+  {
+   "id": "ma2022learning",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Causal effects on hypergraphs"
+  },
+  {
+   "id": "ma2021causal",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Networked interference + policy"
+  },
+  {
+   "id": "battiston2020networks",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Beyond pairwise (review)"
+  },
+  {
+   "id": "lee2025survey",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Hypergraph mining survey"
+  },
+  {
+   "id": "kim2024survey",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Hypergraph NN survey"
+  },
+  {
+   "id": "benson2016higher",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Higher-order organization"
+  },
+  {
+   "id": "an2022causal",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Causal network analysis"
+  },
+  {
+   "id": "an2018causal",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Networked treatment diffusion"
+  },
+  {
+   "id": "an2015multilevel",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Network intervention dynamics"
+  },
+  {
+   "id": "banerjee2024changes",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Microcredit changes ties"
+  },
+  {
+   "id": "carrell2013natural",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Endogenous peer-group formation"
+  },
+  {
+   "id": "prina2015banking",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Savings accounts alter ties"
+  },
+  {
+   "id": "dasaratha2026networkinterventionstargetingagents",
+   "era": "frontier",
+   "method": "networks-policy",
+   "title": "Target agents vs links"
+  },
+  {
+   "id": "konig2019rnetworks",
+   "era": "frontier",
+   "method": "networks-policy",
+   "title": "R&D subsidy network targeting"
+  },
+  {
+   "id": "galeotti2020targeting",
+   "era": "2018-",
+   "method": "networks-policy",
+   "title": "Targeting interventions in networks"
+  },
+  {
+   "id": "wasserman1996logit",
+   "era": "1990-2005",
+   "method": "network-models",
+   "title": "ERGM / p* models"
+  },
+  {
+   "id": "contrerasharold2025insidersinformation",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Insiders' information advantage"
+  },
+  {
+   "id": "ahern2017information",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Illegal insider info networks"
+  },
+  {
+   "id": "goergen2019insider",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Insider trading & networked directors"
+  },
+  {
+   "id": "kulkarni2017network",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Network-based insider detection"
+  },
+  {
+   "id": "tamersoy2014large",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Large-scale insider analysis"
+  },
+  {
+   "id": "rayes2019exploring",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Insider trading in hypernetworks"
+  },
+  {
+   "id": "wilkins2024model",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Partial network data design"
+  },
+  {
+   "id": "forastiere2021identification",
+   "era": "2018-",
+   "method": "observational-network",
+   "title": "Obs. network treatment+interference"
+  },
+  {
+   "id": "papadogeorgou2019causal",
+   "era": "2018-",
+   "method": "observational-network",
+   "title": "Interfering units, allocation programs"
+  },
+  {
+   "id": "guo2020learning",
+   "era": "2018-",
+   "method": "gnn-causal",
+   "title": "Network deconfounder"
+  },
+  {
+   "id": "veitch2019using",
+   "era": "2018-",
+   "method": "gnn-causal",
+   "title": "Embeddings for network confounding"
+  },
+  {
+   "id": "jiang2022estimating",
+   "era": "2018-",
+   "method": "gnn-causal",
+   "title": "Rep-learning causal on networks"
+  },
+  {
+   "id": "chu2021graph",
+   "era": "2018-",
+   "method": "gnn-causal",
+   "title": "Graph infomax adversarial TE"
+  },
+  {
+   "id": "iacopini2019simplicial",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Simplicial social contagion"
+  },
+  {
+   "id": "de2020social",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Social contagion on hypergraphs"
+  },
+  {
+   "id": "mele2017structural",
+   "era": "frontier",
+   "method": "endogenous-network",
+   "title": "Dense network formation"
+  },
+  {
+   "id": "lee2020hypergraph",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "Hypergraph motifs (structural)"
+  },
+  {
+   "id": "feng2019hypergraph",
+   "era": "frontier",
+   "method": "higher-order-hypergraph",
+   "title": "HGNN"
+  },
+  {
+   "id": "kaddour2022causal",
+   "era": "frontier",
+   "method": "causal-ml-bridge",
+   "title": "Causal ML survey (econ->ML)"
+  },
+  {
+   "id": "scholkopf2021towards",
+   "era": "frontier",
+   "method": "causal-ml-bridge",
+   "title": "Causal representation learning"
+  },
+  {
+   "id": "zecevic2021relating",
+   "era": "frontier",
+   "method": "gnn-causal",
+   "title": "GNNs <-> SCMs"
+  },
+  {
+   "id": "elliott2014financial",
+   "era": "frontier",
+   "method": "financial-networks",
+   "title": "Financial networks & contagion"
+  },
+  {
+   "id": "pearl1995causal",
+   "era": "1990-2005",
+   "method": "foundations-graphical",
+   "title": "Causal diagrams / do-calculus (SCM school)"
+  },
+  {
+   "id": "maathuis2009estimating",
+   "era": "2006-12",
+   "method": "structure-discovery",
+   "title": "IDA: discovery -> intervention effects (ETH)"
+  },
+  {
+   "id": "aalen2012causality",
+   "era": "2006-12",
+   "method": "dynamic-causal",
+   "title": "Continuous-time causal inference (Oslo)"
+  },
+  {
+   "id": "spirtes2000causation",
+   "era": "1990-2005",
+   "method": "structure-discovery",
+   "title": "Causation, Prediction & Search (PC/FCI)"
+  },
+  {
+   "id": "bareinboim2022pearl",
+   "era": "2018-",
+   "method": "foundations-graphical",
+   "title": "Ladder of causation / Pearl hierarchy"
+  },
+  {
+   "id": "richardson2013single",
+   "era": "2013-17",
+   "method": "foundations-bridge",
+   "title": "SWIGs: PO <-> DAG unification"
+  },
+  {
+   "id": "imbens2020potential",
+   "era": "2018-",
+   "method": "foundations-bridge",
+   "title": "PO vs DAG for economics"
+  },
+  {
+   "id": "neupane2026random",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Neupane-Griva 2026: RF detection of unlawful insider trading",
+   "label": "neupane26a"
+  },
+  {
+   "id": "neupane2026explaining",
+   "era": "application",
+   "method": "application-insider",
+   "title": "Neupane+ 2026: SHAP + Causal Forest explaining UIT (CATE/HTE)",
+   "label": "neupane26b"
+  },
+  {
+   "id": "ogburn2014causal",
+   "era": "2013-17",
+   "method": "foundations-graphical",
+   "title": "Ogburn-VanderWeele 2014: causal diagrams for interference"
+  }
+ ],
+ "edges": [
+  {
+   "source": "rubin1974estimating",
+   "target": "neyman1923selection",
+   "rel": "extends"
+  },
+  {
+   "source": "rubin1974estimating",
+   "target": "cox1958planning",
+   "rel": "extends"
+  },
+  {
+   "source": "manski1993identificationendogenous",
+   "target": "manski1993identification",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "sacerdote2001peer",
+   "target": "manski1993identificationendogenous",
+   "rel": "critiques"
+  },
+  {
+   "source": "miguel2004worms",
+   "target": "cox1958planning",
+   "rel": "critiques"
+  },
+  {
+   "source": "bramoulle2020peer",
+   "target": "manski1993identificationendogenous",
+   "rel": "surveys"
+  },
+  {
+   "source": "bramoulle2020peer",
+   "target": "ballester2006s",
+   "rel": "surveys"
+  },
+  {
+   "source": "bramoulle2020peer",
+   "target": "de2010identification",
+   "rel": "surveys"
+  },
+  {
+   "source": "blume2015linear",
+   "target": "manski1993identificationendogenous",
+   "rel": "extends"
+  },
+  {
+   "source": "graham2008identifying",
+   "target": "manski1993identificationendogenous",
+   "rel": "extends"
+  },
+  {
+   "source": "shalizi2011homophily",
+   "target": "aral2011creating",
+   "rel": "critiques"
+  },
+  {
+   "source": "mcfowland2023estimating",
+   "target": "shalizi2011homophily",
+   "rel": "extends"
+  },
+  {
+   "source": "liu2022regression",
+   "target": "shalizi2011homophily",
+   "rel": "extends"
+  },
+  {
+   "source": "goldsmith2013social",
+   "target": "manski1993identificationendogenous",
+   "rel": "extends"
+  },
+  {
+   "source": "sobel2006randomized",
+   "target": "halloran1995causal",
+   "rel": "extends"
+  },
+  {
+   "source": "hudgens2008toward",
+   "target": "sobel2006randomized",
+   "rel": "extends"
+  },
+  {
+   "source": "hudgens2008toward",
+   "target": "struchiner1990behaviour",
+   "rel": "extends"
+  },
+  {
+   "source": "tchetgen2012causal",
+   "target": "hudgens2008toward",
+   "rel": "extends"
+  },
+  {
+   "source": "vanderweele2013social",
+   "target": "tchetgen2012causal",
+   "rel": "extends"
+  },
+  {
+   "source": "vanderweele2015interference",
+   "target": "vanderweele2013social",
+   "rel": "extends"
+  },
+  {
+   "source": "basse2018analyzing",
+   "target": "hudgens2008toward",
+   "rel": "extends"
+  },
+  {
+   "source": "imai2021causal",
+   "target": "basse2018analyzing",
+   "rel": "extends"
+  },
+  {
+   "source": "manski2013identification",
+   "target": "manski1993identification",
+   "rel": "extends"
+  },
+  {
+   "source": "aronow2017estimating",
+   "target": "hudgens2008toward",
+   "rel": "generalizes"
+  },
+  {
+   "source": "aronow2017estimating",
+   "target": "manski2013identification",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "manski2013identification",
+   "target": "halloran1995causal",
+   "rel": "extends"
+  },
+  {
+   "source": "savje2024causal",
+   "target": "halloran1995causal",
+   "rel": "surveys"
+  },
+  {
+   "source": "savje2024causal",
+   "target": "sobel2006randomized",
+   "rel": "surveys"
+  },
+  {
+   "source": "savje2024causal",
+   "target": "hudgens2008toward",
+   "rel": "surveys"
+  },
+  {
+   "source": "savje2024causal",
+   "target": "aronow2017estimating",
+   "rel": "critiques"
+  },
+  {
+   "source": "savje2024causal",
+   "target": "manski2013identification",
+   "rel": "surveys"
+  },
+  {
+   "source": "savje2021average",
+   "target": "aronow2017estimating",
+   "rel": "extends"
+  },
+  {
+   "source": "athey2018exact",
+   "target": "rosenbaum2007interference",
+   "rel": "extends"
+  },
+  {
+   "source": "basse2019randomization",
+   "target": "athey2018exact",
+   "rel": "extends"
+  },
+  {
+   "source": "pouget2019testing",
+   "target": "athey2018exact",
+   "rel": "applies"
+  },
+  {
+   "source": "leung2022causal",
+   "target": "aronow2017estimating",
+   "rel": "extends"
+  },
+  {
+   "source": "leung2020treatment",
+   "target": "aronow2017estimating",
+   "rel": "extends"
+  },
+  {
+   "source": "gao2023causal",
+   "target": "leung2022causal",
+   "rel": "extends"
+  },
+  {
+   "source": "ogburn2024causal",
+   "target": "van2014causal",
+   "rel": "extends"
+  },
+  {
+   "source": "wager2024causal",
+   "target": "ogburn2024causal",
+   "rel": "surveys"
+  },
+  {
+   "source": "wager2024causal",
+   "target": "savje2024causal",
+   "rel": "surveys"
+  },
+  {
+   "source": "gao2023causal",
+   "target": "chernozhukov2018generic",
+   "rel": "applies"
+  },
+  {
+   "source": "brand2023recent",
+   "target": "chernozhukov2018generic",
+   "rel": "component_of"
+  },
+  {
+   "source": "brand2023recent",
+   "target": "athey2016recursive",
+   "rel": "component_of"
+  },
+  {
+   "source": "brand2023recent",
+   "target": "leung2022causal",
+   "rel": "component_of"
+  },
+  {
+   "source": "brand2023recent",
+   "target": "aronow2017estimating",
+   "rel": "component_of"
+  },
+  {
+   "source": "brand2023recent",
+   "target": "wasserman1996logit",
+   "rel": "component_of"
+  },
+  {
+   "source": "athey2019generalized",
+   "target": "athey2016recursive",
+   "rel": "extends"
+  },
+  {
+   "source": "imbens2024causal",
+   "target": "aronow2017estimating",
+   "rel": "surveys"
+  },
+  {
+   "source": "imbens2024causal",
+   "target": "crepon2013labor",
+   "rel": "surveys"
+  },
+  {
+   "source": "imbens2024causal",
+   "target": "bajari2023experimental",
+   "rel": "surveys"
+  },
+  {
+   "source": "crepon2013labor",
+   "target": "hudgens2008toward",
+   "rel": "applies"
+  },
+  {
+   "source": "bajari2023experimental",
+   "target": "aronow2017estimating",
+   "rel": "applies"
+  },
+  {
+   "source": "agarwal2024mutli",
+   "target": "bajari2023experimental",
+   "rel": "extends"
+  },
+  {
+   "source": "agarwal2024mutli",
+   "target": "ugander2013graph",
+   "rel": "applies"
+  },
+  {
+   "source": "yuan2021causal",
+   "target": "aronow2017estimating",
+   "rel": "extends"
+  },
+  {
+   "source": "yuan2021causal",
+   "target": "athey2016recursive",
+   "rel": "applies"
+  },
+  {
+   "source": "ma2022learning",
+   "target": "ma2021causal",
+   "rel": "extends"
+  },
+  {
+   "source": "yuan2021causal",
+   "target": "ma2022learning",
+   "rel": "component_of"
+  },
+  {
+   "source": "athey2018exact",
+   "target": "yuan2021causal",
+   "rel": "component_of"
+  },
+  {
+   "source": "ma2022learning",
+   "target": "battiston2020networks",
+   "rel": "applies"
+  },
+  {
+   "source": "lee2025survey",
+   "target": "battiston2020networks",
+   "rel": "surveys"
+  },
+  {
+   "source": "kim2024survey",
+   "target": "battiston2020networks",
+   "rel": "surveys"
+  },
+  {
+   "source": "battiston2020networks",
+   "target": "benson2016higher",
+   "rel": "surveys"
+  },
+  {
+   "source": "an2022causal",
+   "target": "an2018causal",
+   "rel": "extends"
+  },
+  {
+   "source": "an2018causal",
+   "target": "an2015multilevel",
+   "rel": "extends"
+  },
+  {
+   "source": "an2022causal",
+   "target": "vanderweele2013social",
+   "rel": "surveys"
+  },
+  {
+   "source": "banerjee2024changes",
+   "target": "an2022causal",
+   "rel": "applies"
+  },
+  {
+   "source": "carrell2013natural",
+   "target": "sacerdote2001peer",
+   "rel": "critiques"
+  },
+  {
+   "source": "dasaratha2026networkinterventionstargetingagents",
+   "target": "ballester2006s",
+   "rel": "extends"
+  },
+  {
+   "source": "konig2019rnetworks",
+   "target": "ballester2006s",
+   "rel": "extends"
+  },
+  {
+   "source": "galeotti2020targeting",
+   "target": "ballester2006s",
+   "rel": "extends"
+  },
+  {
+   "source": "arkhangelsky2024causal",
+   "target": "aronow2017estimating",
+   "rel": "surveys"
+  },
+  {
+   "source": "wilkins2024model",
+   "target": "aronow2017estimating",
+   "rel": "applies"
+  },
+  {
+   "source": "contrerasharold2025insidersinformation",
+   "target": "ahern2017information",
+   "rel": "extends"
+  },
+  {
+   "source": "rayes2019exploring",
+   "target": "ma2022learning",
+   "rel": "applies"
+  },
+  {
+   "source": "kulkarni2017network",
+   "target": "tamersoy2014large",
+   "rel": "extends"
+  },
+  {
+   "source": "goergen2019insider",
+   "target": "ahern2017information",
+   "rel": "extends"
+  },
+  {
+   "source": "forastiere2021identification",
+   "target": "aronow2017estimating",
+   "rel": "extends"
+  },
+  {
+   "source": "forastiere2021identification",
+   "target": "hudgens2008toward",
+   "rel": "extends"
+  },
+  {
+   "source": "papadogeorgou2019causal",
+   "target": "hudgens2008toward",
+   "rel": "extends"
+  },
+  {
+   "source": "ogburn2024causal",
+   "target": "forastiere2021identification",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "guo2020learning",
+   "target": "forastiere2021identification",
+   "rel": "applies"
+  },
+  {
+   "source": "veitch2019using",
+   "target": "guo2020learning",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "jiang2022estimating",
+   "target": "guo2020learning",
+   "rel": "extends"
+  },
+  {
+   "source": "chu2021graph",
+   "target": "guo2020learning",
+   "rel": "extends"
+  },
+  {
+   "source": "guo2020learning",
+   "target": "athey2016recursive",
+   "rel": "applies"
+  },
+  {
+   "source": "ma2021causal",
+   "target": "forastiere2021identification",
+   "rel": "extends"
+  },
+  {
+   "source": "iacopini2019simplicial",
+   "target": "de2020social",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "ma2022learning",
+   "target": "iacopini2019simplicial",
+   "rel": "applies"
+  },
+  {
+   "source": "mele2017structural",
+   "target": "an2022causal",
+   "rel": "component_of"
+  },
+  {
+   "source": "lee2020hypergraph",
+   "target": "yuan2021causal",
+   "rel": "component_of"
+  },
+  {
+   "source": "feng2019hypergraph",
+   "target": "ma2022learning",
+   "rel": "component_of"
+  },
+  {
+   "source": "kaddour2022causal",
+   "target": "scholkopf2021towards",
+   "rel": "surveys"
+  },
+  {
+   "source": "kaddour2022causal",
+   "target": "athey2016recursive",
+   "rel": "surveys"
+  },
+  {
+   "source": "kaddour2022causal",
+   "target": "guo2020learning",
+   "rel": "surveys"
+  },
+  {
+   "source": "zecevic2021relating",
+   "target": "ma2022learning",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "zecevic2021relating",
+   "target": "guo2020learning",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "elliott2014financial",
+   "target": "battiston2020networks",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "elliott2014financial",
+   "target": "galeotti2020targeting",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "elliott2014financial",
+   "target": "iacopini2019simplicial",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "pearl1995causal",
+   "target": "rubin1974estimating",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "scholkopf2021towards",
+   "target": "pearl1995causal",
+   "rel": "builds_on"
+  },
+  {
+   "source": "maathuis2009estimating",
+   "target": "pearl1995causal",
+   "rel": "builds_on"
+  },
+  {
+   "source": "maathuis2009estimating",
+   "target": "kaddour2022causal",
+   "rel": "component_of"
+  },
+  {
+   "source": "aalen2012causality",
+   "target": "arkhangelsky2024causal",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "aalen2012causality",
+   "target": "vanderweele2013social",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "richardson2013single",
+   "target": "rubin1974estimating",
+   "rel": "builds_on"
+  },
+  {
+   "source": "richardson2013single",
+   "target": "pearl1995causal",
+   "rel": "builds_on"
+  },
+  {
+   "source": "imbens2020potential",
+   "target": "richardson2013single",
+   "rel": "surveys"
+  },
+  {
+   "source": "imbens2020potential",
+   "target": "rubin1974estimating",
+   "rel": "surveys"
+  },
+  {
+   "source": "imbens2020potential",
+   "target": "pearl1995causal",
+   "rel": "surveys"
+  },
+  {
+   "source": "spirtes2000causation",
+   "target": "pearl1995causal",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "maathuis2009estimating",
+   "target": "spirtes2000causation",
+   "rel": "builds_on"
+  },
+  {
+   "source": "bareinboim2022pearl",
+   "target": "pearl1995causal",
+   "rel": "builds_on"
+  },
+  {
+   "source": "holland1986statistics",
+   "target": "rubin1974estimating",
+   "rel": "builds_on"
+  },
+  {
+   "source": "holland1986statistics",
+   "target": "neyman1923selection",
+   "rel": "builds_on"
+  },
+  {
+   "source": "manski2000economic",
+   "target": "manski1993identification",
+   "rel": "builds_on"
+  },
+  {
+   "source": "bramoulle2020peer",
+   "target": "manski2000economic",
+   "rel": "builds_on"
+  },
+  {
+   "source": "aronow2021spillover",
+   "target": "aronow2017estimating",
+   "rel": "builds_on"
+  },
+  {
+   "source": "leung2022causal",
+   "target": "aronow2021spillover",
+   "rel": "builds_on"
+  },
+  {
+   "source": "auerbach2021local",
+   "target": "aronow2017estimating",
+   "rel": "builds_on"
+  },
+  {
+   "source": "leung2022causal",
+   "target": "auerbach2021local",
+   "rel": "builds_on"
+  },
+  {
+   "source": "johari2022experimental",
+   "target": "ugander2013graph",
+   "rel": "builds_on"
+  },
+  {
+   "source": "bajari2023experimental",
+   "target": "johari2022experimental",
+   "rel": "builds_on"
+  },
+  {
+   "source": "chernozhukov2024applied",
+   "target": "chernozhukov2018generic",
+   "rel": "builds_on"
+  },
+  {
+   "source": "chernozhukov2024applied",
+   "target": "athey2019generalized",
+   "rel": "surveys"
+  },
+  {
+   "source": "carrell2013natural",
+   "target": "prina2015banking",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "banerjee2024changes",
+   "target": "prina2015banking",
+   "rel": "builds_on"
+  },
+  {
+   "source": "neupane2026explaining",
+   "target": "neupane2026random",
+   "rel": "builds_on"
+  },
+  {
+   "source": "neupane2026random",
+   "target": "tamersoy2014large",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "neupane2026random",
+   "target": "kulkarni2017network",
+   "rel": "parallel_def"
+  },
+  {
+   "source": "neupane2026explaining",
+   "target": "athey2019generalized",
+   "rel": "applies"
+  },
+  {
+   "source": "neupane2026explaining",
+   "target": "athey2016recursive",
+   "rel": "applies"
+  },
+  {
+   "source": "neupane2026explaining",
+   "target": "ahern2017information",
+   "rel": "builds_on"
+  },
+  {
+   "source": "ogburn2014causal",
+   "target": "pearl1995causal",
+   "rel": "builds_on"
+  },
+  {
+   "source": "ogburn2014causal",
+   "target": "hudgens2008toward",
+   "rel": "applies"
+  },
+  {
+   "source": "ogburn2024causal",
+   "target": "ogburn2014causal",
+   "rel": "builds_on"
+  }
+ ]
+}

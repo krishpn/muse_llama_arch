@@ -1,0 +1,487 @@
+---
+title: "Who Lends to Whom? Reconstructing Interbank Exposures from Public Balance Sheets"
+author:
+  - name: Krishna Neupane
+    orcid: 0000-0003-1689-0557
+    url: https://krishpn.github.io/
+abstract: "Bilateral interbank exposures are rarely published, so studies of contagion and spillovers reconstruct them from each bank's total interbank lending and borrowing. This study proposes a reconstruction method that combines a covariate-informed stochastic blockmodel, an amortized recurrent inference network, and a differentiable projection onto the published totals and a per-pair regulatory exposure cap, solved via Dykstra's alternating projections. On synthetic blockmodel networks with known ground truth (24 banks, 16 periods, 5 seeds), reconstruction error is lower than that of the classical RAS method in every seed (paired $t$-test $p = 0.0101$), while latent block labels are not recovered better than a majority guess ($p = 0.1136$). The analysis then applies the method to a monthly panel of 16 Nepali commercial banks extracted over 133 months. On these empirical data, published totals rather than the model govern the output. In 43 of 45 months of the clean window, total lending and total borrowing within the 16 banks differ by more than 1 percent (median relative gap 0.32), so no non-negative matrix matches both totals; the projection returns its least-violation compromise, and its miss tracks the gap (Spearman correlation 0.926). Two model fits whose latent posteriors end at opposite degenerate states produce matrices within a relative difference of $1.5 \times 10^{-5}$. The cap binds for 1.9 percent of entries in the clean window. The findings indicate that the method performs well when inputs are consistent, whereas Nepal's two published marginals do not identify bilateral exposures; answering 'who is exposed to whom' requires bilateral or large-exposure reporting."
+
+
+keywords: "Interbank networks, network reconstruction, maximum entropy, RAS, stochastic blockmodel, capped matrix balancing, Dykstra's algorithm, emerging markets, Nepal"
+ 
+date: last-modified
+bibliography: book.bib
+linestretch: "1.5"
+toc: false
+
+format:
+  pdf:
+    pdf-engine: xelatex
+    number-sections: true
+    colorlinks: true
+    documentclass: article
+    # --- BIBLATEX CONFIGURATION  ---
+    citation-package: biblatex
+    biblatexoptions:
+      - backend=biber
+      - style=numeric # Defines the style for ALL citations
+    # --- END BIBLATEX CONFIGURATION ---
+
+    papersize: a4
+    keep-tex: true
+    formatting: preprint
+    callout-appearance: simple
+
+    include-in-header:
+      - file: preamble.tex
+---
+
+\noindent\textbf{Keywords:} Interbank networks; network reconstruction; maximum entropy; RAS; stochastic blockmodel; capped matrix balancing; Dykstra's algorithm; emerging markets; Nepal. \vspace{1.5em}
+
+
+# Introduction {#sec-introduction-network-reconstruction}
+
+Confidentiality rules and reporting standards prevent banks from publicly disclosing bilateral exposures across counterparties. In the absence of direct peer-level data, monitoring, assessing, and forecasting systemic risk become difficult tasks [@upper2011simulation]. To bridge this gap, public balance sheets report each bank's aggregate lending and borrowing totals, providing marginal constraints used to reconstruct bilateral exposure matrices for contagion analysis. Prior studies also examine statistical properties of network topology, such as degree distributions, when direct link data are incomplete [@squartini2018reconstruction].
+
+In Nepal, public monthly balance-sheet bulletins report bank-level lending and borrowing totals without bilateral counterparty links, while Section 4 of the Nepal Rastra Bank Act, 2058 sets financial-sector stability and public confidence as core central-bank mandates. Without direct bilateral data, earlier analyses often study shock propagation across narrow or stylized interbank structures that offer limited guidance on actual contagion risk [@upper2011simulation]. Classical reconstruction methods such as RAS and maximum entropy spread marginal totals evenly across counterparties [@deming1940least]. Empirical comparisons against observed bilateral networks show that these methods produce overly dense graphs, miss bilateral concentration, and understate contagion risk [@mistrulli2011assessing; @anand2018filling].
+
+This study makes three contributions to network reconstruction.
+
+First, the study introduces a capped, covariate-informed reconstruction method. The model specifies a stochastic blockmodel with bank covariates that shape edge intensities, uses an amortized recurrent network for inference, and applies a differentiable Dykstra projection to enforce published totals and a per-pair exposure cap. The cap applies to each bilateral entry rather than each row total; an earlier capped-Sinkhorn variant that capped row totals appears as a cautionary case in Section~3.4.
+
+Second, the study evaluates the method in a controlled synthetic test. When true exposures are known, the reconstruction error of the method is lower than the error of RAS across every random seed. Block-label recovery does not exceed a majority guess, so the study makes no claim of recovering core and periphery groups.
+
+Third, the study documents a concrete data limit on real balance sheets. In Nepal's monthly bulletins, lending and borrowing totals across the observed banks do not balance in almost every month. Under this imbalance, the projection governs the resulting matrix, the data set the residual misfit, and the latent structure produces no detectable effect on the output. Two mechanisms can produce this imbalance: the sixteen panel banks form an open system with external counterparties, or the published line items follow inconsistent definitions. Aggregate figures alone cannot separate these two causes, and bilateral reconstruction within the closed panel lacks identification from those totals.
+
+This third result serves as an empirical finding rather than a modeling failure. Missing bilateral matrices are common across central banks [@upper2011simulation], and reporting discrepancies occur even within large institutions. Documenting what aggregate disclosures can and cannot identify helps emerging-market regulators that publish similar summaries. A companion paper [@paper2companion] uses the reconstructed exposure matrix as a weight to study Nepal's paid-up capital mandate; causal policy analysis remains outside this study.
+
+Section~\ref{sec:related-literature} reviews related literature. Section~3 presents the model and the projection algorithm. Section~4 describes the data. Section~5 reports synthetic experiments, and Section~6 reports real-data results. Section~7 discusses limitations, and Section~8 concludes.
+
+# Related Literature {#sec:related-literature}
+
+\subsection{Matrix Balancing, Maximum Entropy, and Latent Block Models}\label{subsec:balancing-and-blocks}
+
+When direct bilateral exposure data are absent, researchers often use maximum-entropy principles to distribute exposures across counterparties subject to marginal constraints [@sheldon1998interbank; @upper2011simulation]. Iterative proportional fitting [@deming1940least] rescales an initial matrix until row and column margins match, forming the RAS baseline used in interbank network studies [@upper2011simulation]. Maximum-entropy ensemble formulations formalize this class of models [@squartini2017maximum; @squartini2018reconstruction]. Studies comparing reconstructed and observed networks show that maximum-entropy allocations create excessive links and can understate contagion relative to true bilateral exposures [@anand2018filling; @mistrulli2011assessing].
+
+Interbank markets frequently display tiered or core--periphery structure [@craig2014interbank], which motivates stochastic blockmodels [@holland1983stochastic; @nowicki2001estimation]. Amortized variational inference over graphs [@kipf2018neural] and differentiable relaxations of discrete assignments [@mena2018learning] allow gradient-based training of structured network models. In this study, bank covariates act as a continuous activity or fitness factor alongside block structure, similar in spirit to degree- or fitness-corrected network formulations [@peixoto2020latent].
+
+\subsection{Partial Observation, Bayesian Reconstruction, and Model Selection}\label{subsec:reconstruction-and-selection}
+
+Another strand of literature treats network reconstruction as Bayesian inference from noisy or partial observations of edges [@guimera2009missing; @martin2016structural; @peixoto2018reconstructing; @peixoto2019reconstruction]. The present setting provides no edge-level observations at all and relies solely on row and column sums. Edge-observation models therefore address a related problem rather than serving as direct baselines without modification for margin-only inputs.
+
+Prior work also shows that model-selection criteria and link-recovery accuracy do not always agree [@vallescatala2018modelselection]. A similar tension arises in the real-data stability analysis in Section~6.5 because the training objective includes a temporal smoothness term.
+
+# Methodology {#sec-methodology-exposure-reconstruction}
+
+Section~\ref{sec-methodology-exposure-reconstruction} outlines the framework that reconstructs bilateral interbank exposures from each bank's publicly reported aggregate lending and borrowing totals. As discussed in Section~\ref{sec-introduction-network-reconstruction}, maximum-entropy and RAS balancing methods tend to produce dense networks that overlook bilateral concentration and misstate contagion risk, whereas latent-structure models without direct edge observations face identification limits. To address both issues, this study combines a covariate-informed stochastic blockmodel, an amortized recurrent inference network, and a differentiable projection onto the published marginals and a per-pair regulatory exposure cap. The remainder of this section introduces the notation, specifies the generative model and balance-sheet identities, defines the constrained projection operator, and presents the recurrent inference network and training objective.
+
+## Notations {#sec-methodology-notations}
+
+Consider a financial system of $N$ commercial banks indexed by $i, j \in \{1,\dots,N\}$ that operate over $T$ months indexed by $t \in \{1,\dots,T\}$. For each month $t$, public balance sheets report bank $i$'s total interbank lending $r_{i,t}$, total interbank borrowing $c_{i,t}$, capital fund $K_{i,t}$, and covariate vector $X_{i,t} \in \mathbb{R}^d$. Bilateral exposures at month $t$ form an unobserved matrix $W_t \in \mathbb{R}^{N\times N}_{\ge 0}$, where $W_{ij,t}$ denotes bank $i$'s exposure to bank $j$ and diagonal entries equal zero ($W_{ii,t} = 0$ for all $i$).
+
+## Generative model and marginal identities {#sec-methodology-generative-model-marginal-identities}
+
+The generative framework links bank-level covariates and latent structural roles to pairwise exposure magnitudes and observed balance-sheet totals. Equations \ref{eq:latent_z}--\ref{eq:zero_inflated_lognormal} specify the structural data-generating process used in the synthetic benchmark; the trained model retains the latent block structure in Equation \ref{eq:latent_z} and replaces Equations \ref{eq:expected_flows}--\ref{eq:zero_inflated_lognormal} with a learned neural decoder.
+
+Each bank $i$ belongs to an unobserved structural block $z_i \in \{1,\dots,K\}$ drawn from a categorical prior probability vector $\pi$ over $K$ roles:
+
+\begin{flalign}
+    z_i &\sim \text{Categorical}(\pi) && \label{eq:latent_z}
+\end{flalign}
+
+While $z_i$ in Equation \ref{eq:latent_z} captures discrete group membership, bank $i$'s covariate vector $X_{i,t} \in \mathbb{R}^d$ and weight vector $w \in \mathbb{R}^d$ generate a strictly positive activity factor $\phi_{i,t} > 0$ at month $t$:
+
+\begin{flalign}
+    \phi_{i,t} &= \exp(w^\top X_{i,t}) && \label{eq:latent_phi} 
+\end{flalign}
+
+Following @peixoto2020latent, $\phi_{i,t}$ acts as a covariate-based scale term that allows balance-sheet covariates to scale expected exposures smoothly alongside discrete block structure.
+
+For an ordered bank pair $(i, j)$ at month $t$, the positive scale parameter $\lambda_{ij,t}$ combines the structural and covariate channels. Specifically, $\lambda_{ij,t}$ multiplies the block-to-block affinity $\Lambda_{z_i z_j} > 0$ by the lender activity factor $\phi_{i,t}$ and the borrower activity factor $\phi_{j,t}$:
+
+\begin{flalign}
+    \lambda_{ij,t} &= \Lambda_{z_i z_j}\,\phi_{i,t}\,\phi_{j,t} && \label{eq:expected_flows}
+\end{flalign}
+
+Interbank networks are sparse and skewed: most bank pairs hold zero exposure in a given month, whereas active exposures concentrate in a small share of pairs [@mistrulli2011assessing; @anand2018filling]. To capture both features, the model separates link existence from positive exposure size. Using the logistic sigmoid $\sigma(u) = (1 + e^{-u})^{-1}$, a pairwise logit $\eta_{ij,t}$ determines the zero-exposure probability $\sigma(-\eta_{ij,t})$. Conditional on $\tilde W_{ij,t} > 0$, the raw exposure follows a log-normal distribution with log-scale $\log \lambda_{ij,t}$ from Equation \ref{eq:expected_flows} and log-variance $\sigma^2$, with $\tilde W_{ii,t} = 0$ ruling out self-lending:
+
+\begin{flalign}
+    \Pr(\tilde W_{ij,t} = 0) &= \sigma(-\eta_{ij,t}), \quad \tilde W_{ij,t} \mid \tilde W_{ij,t} > 0 
+    \sim \text{LogNormal}(\log \lambda_{ij,t}, \sigma^2) && \label{eq:zero_inflated_lognormal}
+\end{flalign}
+
+In the synthetic generator, the global parameters $(\pi, w, \Lambda, \eta, \sigma^2)$ produce raw matrices $\tilde W_t$, whereas in the learned model, a neural decoder outputs the pairwise parameters directly.
+
+Finally, accounting identities link the bilateral exposures $W_{ij,t}$ to observed lending totals $r_{i,t}$ (row sums) and borrowing totals $c_{j,t}$ (column sums):
+
+\begin{flalign}
+    r_{i,t} &= \sum_j W_{ij,t}, \quad c_{j,t} = \sum_i W_{ij,t} && \label{eq:marginal_sums}
+\end{flalign}
+
+Because Equation \ref{eq:marginal_sums} states deterministic balance-sheet identities rather than noisy observations, the architecture enforces these marginal constraints through a projection operator instead of placing them inside the likelihood. The next subsections connect proposed matrices to regulatory exposure limits, amortized inference over bank histories, and the training objective.
+
+## Constrained projection, inference, and training objective {#sec-methodology-projection-inference}
+
+**Generative model and projection.** The generative model produces raw matrices $\tilde W_t$ that follow the zero-inflated log-normal distribution in Equation \ref{eq:zero_inflated_lognormal} without satisfying the observed row and column sums in Equation \ref{eq:marginal_sums}. To enforce those accounting identities alongside prudential limits, a projection operator maps each raw matrix $\tilde W_t$ onto the intersection of three convex sets: the row-sum set $\mathcal{R}$, the column-sum set $\mathcal{C}$, and a box $\mathcal{B}$ that caps each off-diagonal bilateral exposure at a fraction $\kappa$ of the lender's capital fund $K_{i,t}$ while holding diagonal entries at zero ($W_{ii,t} = 0$):
+
+\begin{flalign}
+    W_t = \text{Proj}_{\mathcal{R}\cap\mathcal{C}\cap\mathcal{B}}(\tilde W_t), \quad
+    \mathcal{B} = \{W : 0 \le W_{ij} \le \kappa K_{i,t}\ \forall j\} &&  \label{eq:capped_projection}
+\end{flalign}
+
+The box constraint mirrors a single-obligor exposure limit with $\kappa = 0.05$ on off-diagonal pairs and a zero upper bound on the diagonal. Dykstra's alternating projections [@boyle1986method] (Algorithm \ref{alg:capacitated_projection})[^1] evaluate Equation \ref{eq:capped_projection} using three closed-form updates: a uniform shift of each row, a uniform shift of each column, and an entrywise clip. The iteration converges to the exact Euclidean projection whenever the intersection $\mathcal{R}\cap\mathcal{C}\cap\mathcal{B}$ is non-empty, and automatic differentiation passes gradients through the updates using standard subgradients for the clip step. When the intersection is empty, the iteration returns a least-violation point that satisfies the box constraint while minimizing marginal error; this study treats such infeasibility as an empirical property of the inputs rather than a modeling failure.
+
+[^1]: For details refer to @boyle1986method and @tibshirani2017dykstra.
+
+\begin{algorithm}[htbp]
+  \caption{Capacitated Projection}
+  \label{alg:capacitated_projection}
+    \begin{algorithmic}[1]
+      \Require $\tilde{W}$ (initial matrix), $r$ (target row sums), $c$ (target column sums), $\text{cap}$ (capacity limits), $n_{\text{iters}}$, $\text{tol}$
+      \Ensure $W$ (projected matrix)
+      \State $W \leftarrow \tilde{W}$; \quad $I_{\text{row}}, I_{\text{col}}, I_{\text{box}} \leftarrow 0$
+      \For{$\text{iter} = 1, \dots, n_{\text{iters}}$}
+          \State $W_{\text{prev}} \leftarrow W$
+          \State $Y \leftarrow W + I_{\text{row}}; \quad W \leftarrow Y + \frac{r - \text{rowsums}(Y)}{N}; \quad I_{\text{row}} \leftarrow Y - W$
+          \State $Y \leftarrow W + I_{\text{col}}; \quad W \leftarrow Y + \frac{c - \text{colsums}(Y)}{N}; \quad I_{\text{col}} \leftarrow Y - W$
+          \State $Y \leftarrow W + I_{\text{box}}; \quad W \leftarrow \text{clip}(Y, 0, \text{cap}_i) \text{ for every entry of row } i; \quad I_{\text{box}} \leftarrow Y - W$
+          \If{$\|W - W_{\text{prev}}\| < \text{tol}$} 
+              \State \textbf{break}
+          \EndIf
+      \EndFor
+      \State \textbf{return} $W$
+  \end{algorithmic}
+\end{algorithm}
+
+**Recurrent state encoder and inference network.** To amortize inference across banks and months without overfitting a small panel, the architecture follows @kipf2018neural and @mena2018learning by implementing a Gated Recurrent Unit (GRU). At month $t$, the GRU updates bank $i$'s hidden state $h_{i,t}$ from its covariates $X_{i,t}$, observed marginals $(r_{i,t}, c_{i,t})$, and previous hidden state $h_{i,t-1}$:
+
+\begin{flalign}
+  h_{i,t} = \text{GRU}_\theta([X_{i,t}; r_{i,t}; c_{i,t}], h_{i,t-1})\label{eq:recurrent_state_encoder}
+\end{flalign}
+
+The marginals enter Equation \ref{eq:recurrent_state_encoder} because Equations \ref{eq:latent_z} and \ref{eq:latent_phi} draw the latent block $z_i$ independently of covariates $X_{i,t}$; covariates alone carry no signal about $z_i$, whereas the marginals carry block information through $\Lambda$. A multilayer perceptron maps $h_{i,t}$ to approximate posterior block probabilities:
+
+\begin{flalign}
+  q_\psi(z_i) = \text{softmax}(\text{MLP}_\psi(h_{i,t})) \label{eq:posterior_z}
+\end{flalign}
+
+A pairwise decoder then maps $(h_{i,t}, h_{j,t}, z_i, z_j)$ to the edge-existence logit $\eta_{ij,t}$ and scale parameter $\lambda_{ij,t}$. Training draws samples via Gumbel-softmax, Gumbel-sigmoid, and log-normal reparameterizations, whereas evaluation computes point estimates $\hat W_t$ from posterior expectations ($q_\psi(z)$, $\sigma(\eta)$, and $\lambda e^{\sigma^2/2}$) prior to projection in Algorithm \ref{alg:capacitated_projection} to remove sampling noise. The architecture adopts a GRU rather than a temporal graph network to avoid overparameterization on the 16-bank panel.
+
+**Training objective.** {#sec-methodology-objective} Training minimizes the composite objective $\mathcal{L}$ in Equation \ref{eq:loss_function}, which combines three terms: a supervised log-likelihood over true bilateral exposures $W_t^{\text{true}}$ (active only in synthetic experiments where ground truth is observed), a KL divergence penalty regularizing $q_\psi(z)$ toward the prior $p(z)$, and a temporal smoothness penalty on consecutive projected matrices:
+
+\begin{flalign}
+    \mathcal{L} &= \underbrace{-\mathbb{E}_q[\log p(W_t^{\text{true}})]}_{\text{synthetic only}} +
+    \beta_t\,\text{KL}\big(q_\psi(z)\,\|\,p(z)\big) + \lambda_{\text{smooth}} \sum_t \|W_t -
+    W_{t-1}\|_F^2 && \tag{9} \label{eq:loss_function}
+\end{flalign}
+
+The KL weight $\beta_t$ increases linearly to $\beta_{\max} = 0.15$ over 300 epochs with a free-bits floor of 0.05 per bank-period, and the smoothness weight equals $\lambda_{\text{smooth}} = 0.05$. An optional mutual-information clustering term is also implemented; a sweep over its weight (Table~\ref{tab:experiment-configs} and Appendix C) shows no gain in block recovery, so baseline empirical runs set it to zero.
+
+On empirical balance sheets, the first term of Equation \ref{eq:loss_function} is identically zero because bilateral ground truth is unobserved. Because the KL term depends only on $q_\psi(z)$ and passes no gradient to the decoder, only the temporal smoothness penalty on projected matrices updates the decoder during empirical training. This gradient structure explains why projection constraints and smoothness regularization govern $\hat W_t$ when edge-level data are absent [@vallescatala2018modelselection; @peixoto2018reconstructing].
+
+# Data {#sec-data}
+
+Nepal Rastra Bank (NRB) publishes monthly *Banking and Financial Statistics* bulletins in PDF format. A custom Python parser extracts bank-level balance sheets from these monthly bulletins, producing 330,878 rows across 9 columns in the full extracted dataset and 301,429 rows across 9 columns for commercial banks spanning fiscal years BS 2070 through 2083 across 33 raw institution labels (with highest row counts for RBB at 12,882, NABIL at 12,837, EBL at 12,777, HBL at 12,770, and NMB at 12,767). Across the commercial-bank extract, `value_mn_npr` has 301,068 non-null observations with a mean of NPR 12,082.20 million, a median of NPR 509.53 million, a standard deviation of NPR 43,677.46 million, skewness of 7.03, a minimum of NPR -18,839.29 million, and a maximum of NPR 852,869.26 million, reflecting substantial size dispersion and right-skewness across line items.
+
+For each commercial bank, the two primary marginal series are `a. Interbank Lending` under `3 SHARE & OTHER INVESTMENT` on the asset side ($r_{i,t}$) and `b. Interbank Borrowing` under `2 BORROWINGS` on the liability side ($c_{i,t}$). Capital fund $K_{i,t}$ comes from `1 CAPITAL FUND`, alongside five balance-sheet covariates: bank size (sum of top-level asset rows), capital ratio, liquidity ratio, loans-to-deposits ratio, and NRB borrowing over total borrowing (see Section~\ref{sec-appendix-b-variables}). Across 3,746 commercial-bank-period cells evaluated by the data loader, `1 CAPITAL FUND` (capital fund), `1 LIQUID FUNDS` (liquid funds), `4 LOANS & ADVANCES` (loans and advances), and `3 DEPOSITS` (deposits) appear in all 3,746 cells with zero missing entries. When the explicit `2 BORROWINGS` subtotal row is absent---occurring in 312 of 3,746 cells (8.33 percent)---the loader sums the corresponding borrowing sub-items to construct the borrowing total.
+
+Parsing across reporting eras presents four structural hazards: item numbers shift over time, lettered sub-items repeat under different parent headings, early bulletins omit a total liabilities row, and table rows interleave across banks. In the commercial-bank extract, 361 rows contain missing values (`null_count = 361`, `nan_count = 0`), led by `f. Retained Earning` (273 rows), `6 Reconcillation A/c` (22 rows), `a. Interbank Lending` (16 rows), and `10 Reconcillation Account` (13 rows). To prevent extraction errors and data loss, the parser matches normalized label text within each parent section, tracks the balance-sheet side by institution, and sets an absent optional sub-item to zero only when it enters a verified component sum.
+
+To avoid imputation bias, a bank enters the estimation panel only if every required field is present in every month of the modeling window. Across reporting eras, shifting line numbering and missing bank pages occur non-randomly, so imputing missing entries would introduce bias tied to reporting breaks [@little2019statistical]. Applying this complete-case filter yields $N = 16$ of 33 commercial-bank labels over $T = 133$ months from Asar 2072 through Shrawan 2083, excluding one missing calendar month (Kartik 2078). Within this span, the 45-month subperiod through Falgun 2075 exhibits 96--100 percent balance-sheet identity compliance before reporting breaks appear in Chaitra 2075, and serves as the clean diagnostic window in Section~\ref{sec-real-data-results}.
+
+![Annual distribution and raw skewness of commercial-bank interbank lending ($r > 0$, red) and borrowing ($c > 0$, blue) across Bikram Sambat (BS) fiscal years 2070 through 2083. Side-by-side boxplots (left axis) summarize bank-level annual mean exposures on a $\log_{10}(\text{amount} \mid \text{amount} > 0)$ scale (NPR millions), showing medians, interquartile ranges, whiskers, and outliers; dashed lines (right axis) track cross-sectional raw skewness computed on the untransformed positive values.](src/open_nrb/results/eda/interbank_log_distribution_by_year.png){#fig-interbank-log-dist fig-alt="Side-by-side annual boxplots of positive interbank lending and borrowing on a log10 scale overlaid with raw cross-sectional skewness from BS 2070 to 2083" width="100%"}
+
+Across all commercial banks in the extracted dataset, @fig-interbank-log-dist presents the annual distribution of bank-level mean interbank lending ($r > 0$, red) and interbank borrowing ($c > 0$, blue) on a $\log_{10}(\text{amount} \mid \text{amount} > 0)$ scale (NPR millions, left axis) alongside cross-sectional raw skewness computed on the untransformed positive values (right axis) from BS 2070 through BS 2083. In the opening years of the sample (BS 2070--2072), median positive lending rises from roughly $2.3$ to $2.6$ on the $\log_{10}$ scale while median positive borrowing sits near $2.4$--$2.7$, and raw borrowing skewness climbs sharply above lending skewness in BS 2071--2072, pointing to concentrated borrowing demand early in the sample. Across BS 2073 through BS 2080, annual $\log_{10}$ medians for both positive lending and positive borrowing remain tightly clustered near $2.7$--$3.0$ (approximately NPR 500 million to NPR 1,000 million), indicating a relatively stable typical ticket size for active liquidity reallocation, with interquartile ranges generally spanning $2.2$--$3.3$ and occasional small or residual observations below $0$ ($\text{NPR } 1\text{ million}$). Over this mid-sample window, raw skewness stays positive for both series (roughly $0.3$ to $1.8$)---consistent with tiered, right-skewed interbank exposures---and alternates across sides, with lending skewness peaking in BS 2074 and BS 2078 while borrowing skewness spikes higher in BS 2075 and BS 2080 as liquidity surpluses and funding pressures shift across institutions. Dispersion widens markedly in BS 2081---with lower whiskers for both series dropping toward $-1.0$ ($\text{NPR } 0.1\text{ million}$)---before narrowing in BS 2082 and diverging sharply in BS 2083, where positive lending holds a $\log_{10}$ median near $2.6$ ($\approx \text{NPR } 400\text{ million}$) while positive borrowing drops to a median near $1.3$ ($\approx \text{NPR } 20\text{ million}$). Even after conditioning on strictly positive bank-year averages, persistent differences in $\log_{10}$ medians, spread, and raw right-skewness between $r > 0$ and $c > 0$ highlight structural asymmetry in interbank participation and reinforce the within-panel lending--borrowing imbalances examined in Section~\ref{sec-real-data-imbalance}.
+
+# Experimental Settings {#sec-experimental-settings}
+Table~\ref{tab:experiment-configs} summarizes the ten experimental configurations evaluated across synthetic benchmarks (Panels A and B) and the empirical Nepal Rastra Bank (NRB) commercial-bank panel (Panel C). Across all runs, the model is optimized using learning rate $0.01$, KL warmup over $300$ epochs ($50$ epochs in \texttt{synthetic\_smoke}), KL free bits of $0.05$, temporal smoothness weight $\lambda_{\text{smooth}} = 0.05$, and hidden and decoder dimensions of $16$.
+
+In Panel A, the controlled synthetic benchmark (\texttt{synthetic\_baseline}) uses the data-generating process in Section~\ref{sec-appendix-a-algorithms-2-3} (Algorithms 2 and 3) to simulate $N = 24$ banks over $T = 16$ periods with $K = 2$ latent blocks, block prior $\pi = (0.3, 0.7)$, block affinity $\Lambda = ([2.5, 0.6], [0.6, 0.2])$, block existence logits $\eta = ([2.0, 0.0], [0.0, -2.0])$, five bank-level covariates with weights $w = (0.05, 0.8, 0.5, -0.3, 0.4)$, log-variance $\sigma^2 = 0.15$, and a uniform per-pair exposure cap of $6.0$. Because simulated ground-truth networks pass through Algorithm~\ref{alg:capacitated_projection}, they obey the bilateral cap, whereas standard RAS ignores capacity limits; the capped-RAS diagnostic in Section~\ref{sec-synthetic-diagnostics} isolates this structural asymmetry. Benchmark training runs for $3{,}000$ epochs across random seeds $0$--$4$ with $\beta_{\text{KL}}^{\max} = 0.15$ and $\lambda_{\text{MI}} = 0.05$, with evaluation checkpoints every $200$ epochs. To quantify sensitivity to mutual-information regularization between latent block assignments and observed covariates/margins, Panel A also sweeps $\lambda_{\text{MI}} \in \{0.00, 0.15, 0.30\}$ (\texttt{sweep\_lambda\_mi\_0}, \texttt{sweep\_lambda\_mi\_015}, and \texttt{sweep\_lambda\_mi\_03}) under identical data-generating parameters and seeds.
+
+Panel B isolates modeling assumptions through four diagnostic runs. First, \texttt{synthetic\_single\_block} restricts the encoder to $K = 1$ block ($\lambda_{\text{MI}} = 0.00$) on two-block ground-truth data to measure reconstruction loss when latent community structure is suppressed. Second, \texttt{synthetic\_non\_sbm} tests robustness under stochastic-block-model misspecification by generating homogeneous networks with $\pi = (0.5, 0.5)$, $\Lambda = ([0.6, 0.6], [0.6, 0.6])$, and $\eta = ([-0.63, -0.63], [-0.63, -0.63])$, where no true block separation exists. Third, \texttt{synthetic\_ablation\_no\_kl\_pressure} sets $\beta_{\text{KL}}^{\max} = 0.00$ (seed $0$) to evaluate posterior regularization when KL divergence pressure is removed. Fourth, \texttt{synthetic\_smoke} provides a fast $150$-epoch verification run ($N = 16$, $T = 16$, evaluated every $50$ epochs) matching the empirical panel dimension.
+
+Panel C transitions to the balanced NRB commercial-bank panel ($N = 16$ banks) described in Section~\ref{sec-data}, replacing the uniform synthetic cap with a regulatory capital-linked bilateral cap $\kappa = 0.05$ (5 percent of capital fund $K_{i,t}$). Both empirical runs train for $500$ epochs on seed $0$ with $\lambda_{\text{MI}} = 0.00$ and checkpoints every $25$ epochs, comparing the regularized empirical model (\texttt{baseline}, $\beta_{\text{KL}}^{\max} = 0.15$) against an unregularized KL ablation (\texttt{ablation\_no\_kl\_pressure}, $\beta_{\text{KL}}^{\max} = 0.00$). Across synthetic experiments, performance is evaluated by (i) relative Frobenius error against baseline RAS on identical marginals and (ii) latent block recovery accuracy relative to the majority-class baseline ($0.70$).
+
+\begin{table}[htbp]
+\centering
+\caption{Experiment Configurations Across Synthetic and Empirical Runs}\label{tab:experiment-configs}
+\begin{tabular}{lccccccc}
+\hline
+Configuration & Epochs & $\beta_{\text{KL}}^{\max}$ & $\lambda_{\text{MI}}$ & Blocks & Panel / Cap & Seeds \\
+\hline
+\multicolumn{7}{l}{\textit{Panel A: Synthetic benchmark and mutual-information sweep ($N=24, T=16$, cap $6.0$)}} \\
+\texttt{synthetic\_baseline} & 3000 & 0.15 & 0.05 & 2 & 24 / 6.0 & 0--4 \\
+\texttt{sweep\_lambda\_mi\_0} & 3000 & 0.15 & 0.00 & 2 & 24 / 6.0 & 0--4 \\
+\texttt{sweep\_lambda\_mi\_015} & 3000 & 0.15 & 0.15 & 2 & 24 / 6.0 & 0--4 \\
+\texttt{sweep\_lambda\_mi\_03} & 3000 & 0.15 & 0.30 & 2 & 24 / 6.0 & 0--4 \\
+\hline
+\multicolumn{7}{l}{\textit{Panel B: Synthetic ablations, misspecification, and smoke check}} \\
+\texttt{synthetic\_single\_block} & 3000 & 0.15 & 0.00 & 1 & 24 / 6.0 & 0--4 \\
+\texttt{synthetic\_non\_sbm} & 3000 & 0.15 & 0.00 & 2 & 24 / 6.0 & 0--4 \\
+\texttt{synthetic\_ablation\_no\_kl\_pressure} & 3000 & 0.00 & 0.00 & 2 & 24 / 6.0 & 0 \\
+\texttt{synthetic\_smoke} & 150 & 0.15 & 0.00 & 2 & 16 / 6.0 & 0 \\
+\hline
+\multicolumn{7}{l}{\textit{Panel C: Empirical panel runs and KL ablation ($\kappa = 0.05$)}} \\
+\texttt{baseline} & 500 & 0.15 & 0.00 & 2 & 16 / $\kappa{=}0.05$ & 0 \\
+\texttt{ablation\_no\_kl\_pressure} & 500 & 0.00 & 0.00 & 2 & 16 / $\kappa{=}0.05$ & 0 \\
+\hline
+\end{tabular}
+\vspace{0.25em}
+
+\footnotesize\raggedright
+\textit{Note:} All runs use learning rate $0.01$, KL warmup of $300$ epochs ($50$ in \texttt{synthetic\_smoke}), KL free bits of $0.05$, smoothness weight $\lambda_{\text{smooth}} = 0.05$, and hidden/decoder dimensions of $16$. Evaluation occurs every $200$ epochs for $3000$-epoch runs, every $50$ epochs for \texttt{synthetic\_smoke}, and every $25$ epochs for $500$-epoch runs. Standard synthetic configurations set five covariates with weights $w = [0.05, 0.8, 0.5, -0.3, 0.4]$, log-variance $\sigma^2 = 0.15$, block prior $\pi = [0.3, 0.7]$, block affinity $\Lambda = [[2.5, 0.6], [0.6, 0.2]]$, and block logits $\eta = [[2.0, 0.0], [0.0, -2.0]]$. Configuration \texttt{synthetic\_non\_sbm} sets $\pi = [0.5, 0.5]$, $\Lambda = [[0.6, 0.6], [0.6, 0.6]]$, and $\eta = [[-0.63, -0.63], [-0.63, -0.63]]$.
+\end{table}
+
+# Results {#sec-results}
+
+## Synthetic results {#sec-synthetic-results}
+
+Because prior studies lack a comparable ground truth, this section evaluates the method on a controlled synthetic benchmark (Table~\ref{tab:experiment-configs} and Table~\ref{tab:main-results}). The generator draws a sequence of raw matrices $\tilde W_t$ from the stochastic blockmodel in Equations~\ref{eq:latent_z}--\ref{eq:zero_inflated_lognormal} and projects them through Algorithm~\ref{alg:capacitated_projection} to produce the observed row and column sums $r_{i,t}$ and $c_{j,t}$. Its parameters generate realistic sparsity and skew, and the projected matrices $W_t$ satisfy the same per-pair cap that the model enforces. The model trains on these synthetic marginals, and the evaluation compares the reconstructed matrix $\hat W_t$ against the true $W_t$ and against RAS.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Synthetic Reconstruction, Block Recovery, and Empirical Stability Metrics}\label{tab:main-results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{3.4cm} c}
+\hline
+Setting & Metric / Comparison & Estimator & Baseline / Floor & $p$-value \\
+\hline
+Synthetic (5 seeds) & Relative Frobenius error & $0.430 \pm 0.043$ & $0.566 \pm 0.026$ (RAS) & $0.0101$ \\
+Synthetic (5 seeds) & Capped-RAS error & $0.430 \pm 0.043$ & $0.465 \pm 0.041$ (Capped RAS) & $0.0011$ \\
+Synthetic (5 seeds) & Block recovery accuracy & $0.770 \pm 0.071$ & $0.692 \pm 0.024$ (Majority) & $0.1136$ \\
+Real panel (133 mo) & Mean monthly change (stability) & $1.161$ & $2.320$ (RAS) & --- \\
+Real panel (132 trans.) & Departure from persistence & $0.132$ & $1.113$ (Persistence floor) & --- \\
+Real panel (KL check) & Matrix rel. diff ($\beta_{\text{KL}}^{\max}$ $0.15$ vs. $0.00$) & $1.5 \times 10^{-5}$ & $0.000$ (Density / cap $\Delta$) & --- \\
+\hline
+\end{tabularx}
+\vspace{0.25em}
+
+\begingroup
+\footnotesize\raggedright
+\textit{Note:} Synthetic rows report \texttt{sweep\_lambda\_mi\_0} ($\lambda_{\text{MI}} = 0.00$) across five seeds ($N=24, T=16$, cap $6.0$), with $p$-values from paired two-sided $t$-tests. Real-panel stability and KL comparisons reflect the 16-bank panel over 133 months ($132$ monthly transitions, seed 0, $\kappa = 0.05$).
+\endgroup
+\end{table}
+
+### Reconstruction {#sec-synthetic-reconstruction}
+
+The model achieves lower mean relative Frobenius error than RAS in all five seeds ($0.430 \pm 0.043$ versus $0.566 \pm 0.026$; paired $t$-test $p = 0.0101$). With five seeds, the smallest attainable two-sided Wilcoxon $p$-value is $0.0625$, so the analysis reports the paired $t$-test. A capped-RAS baseline---plain Sinkhorn given the same per-pair cap (Section~\ref{sec-synthetic-diagnostics})---splits the total gain of $0.136$ into two components. The per-pair cap accounts for $0.101$ (reducing error from $0.566$ under RAS to $0.465$ under capped RAS; paired $p = 0.028$), and the covariate-informed learned prior supplies the remaining $0.036$ (reducing error from $0.465$ to $0.430$; paired $p = 0.0011$). Because components derive from unrounded seed means, they differ slightly from differences of rounded three-digit figures. Roughly three-quarters of the improvement comes from the regulatory cap and one-quarter from the learned prior.
+
+### Block recovery {#sec-synthetic-block-recovery}
+
+Block accuracy exceeds the majority-class guess by $0.0781$ on average (standard deviation $0.0774$), outperforming the majority-class guess in three of five seeds (paired $t$-test $p = 0.1136$). Because the average gain is smaller than its dispersion across seeds, the study makes no claim that the model identifies core and periphery banks. Two failure modes recur across runs: collapse toward a uniform posterior and confident but incorrect block assignments. Table~C1 and the mutual-information sweep in Panel A of Table~\ref{tab:experiment-configs} ($\lambda_{\text{MI}} \in \{0.00, 0.15, 0.30\}$) confirm that varying the mutual-information penalty does not resolve block recovery.
+
+### Attribution and misspecification diagnostics {#sec-synthetic-diagnostics}
+
+Because the synthetic ground truth comes from the same blockmodel assumed by the estimator, three diagnostic checks in Panel B of Table~\ref{tab:experiment-configs} separate structural recovery from mechanical constraints. First, the capped-RAS check in Section~\ref{sec-synthetic-reconstruction} shows that the per-pair cap supplies roughly three-quarters of the gain over RAS. Second, the single-block ablation (\texttt{synthetic\_single\_block}, $K = 1$) removes the community channel altogether. Cutting blocks from two to one leaves relative Frobenius error statistically unchanged ($0.420$ at $K = 1$ versus $0.430$ at $K = 2$; paired $t$-test $p = 0.36$), still below capped RAS ($0.465$), while block assignments collapse mechanically to one group. Together with Section~\ref{sec-synthetic-block-recovery}, this result indicates that the learned-prior quarter of the gain comes from bank covariates, the temporal encoder, the smoothness penalty, and the learned decoder rather than discrete block communities.
+
+Third, a misspecification check (\texttt{synthetic\_non\_sbm}) tests a homogeneous generator with no block structure ($\pi = (0.5, 0.5)$, uniform $\Lambda_{ab} = 0.6$, and uniform $\eta_{ab} = -0.63$), reducing the data-generating process to a pure covariate-fitness model. Under misspecification, the model still beats RAS in all five seeds, but the mean error gap narrows from $0.136$ to $0.029$ ($0.730$ versus $0.759$). Block accuracy sits at the trivial majority guess ($0.524$ versus $0.522$; difference $0.002$), showing that the estimator does not invent spurious communities when none exist. Imposing the blockmodel therefore causes no harm under misspecification: the error advantage shrinks toward the cap-only margin and the latent block channel remains inactive.
+
+Finally, a persistence baseline appears on the real panel in Section~\ref{sec-real-data-stability} but is uninformative on synthetic data because the generator draws blocks and covariates independently across periods, leaving no serial dependence in $W_t$.
+
+## Real-data results {#sec-real-data-results}
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical Panel Diagnostics: Survivorship, Marginal Fit, and Network Properties}\label{tab:real-data-diagnostics}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.1cm}}
+\toprule
+Diagnostic Domain & Metric / Finding & Proposed Model & Baseline / Comparison \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Panel A: Sample Coverage \& Survivorship (\texttt{eda\_survivorship\_metrics.json}, 156 Periods)}} \\
+Survivorship buckets & Complete / late-entry / early-exit / gap & $16$ / $2$ / $7$ / $8$ & Included: $16$, Excluded: $17$ \\
+Mean size (assets) & Complete / late-entry / early-exit / gap & $147{,}314$ / $242{,}909$ / $73{,}985$ / $82{,}289$ & Incl.\ $162{,}210$ vs.\ Excl.\ $104{,}967$ \\
+Mean interbank activity & Complete / late-entry / early-exit / gap & $1{,}071.2$ / $943.7$ / $808.2$ / $751.4$ & --- \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Panel B: Empirical Network \& Contagion Metrics (\texttt{eda\_model\_checks\_metrics.json}, $N=16, T=133$)}} \\
+Density \& reciprocity & Mean density / weighted reciprocity & $0.280$ / $0.085$ & RAS: $0.150$ / $0.024$ \\
+Persistence \& cap share & Lag-1 autocorr.\ / cap-binding share & $0.342$ / $0.070$ & RAS lag-1: $0.146$ \\
+Rank agreement & Centrality rank correlation ($T=133$) & $0.858 \pm 0.154$ & --- \\
+DebtRank shock impact & Mean / worst shock impact & $7.001$ / $13.128$ & RAS: $2.867$ / $6.358$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Panel C: KL Ablation Check (\texttt{compare\_configs\_real\_metrics.json}, $\beta_{\text{KL}}^{\max}$ $0.15$ vs.\ $0.00$)}} \\
+Structural invariants & Density $\Delta$ / cap-binding $\Delta$ & $0.000$ / $0.000$ & Col.\ marginal err.\ $\Delta$: $1{,}024.0$ \\
+\bottomrule
+\end{tabularx}
+\vspace{0.25em}
+
+{\footnotesize\raggedright
+\textit{Note:} Panel A reports bank counts and means from \texttt{eda\_survivorship\_metrics.json} and \texttt{discard\_bias.by\_covariate} (complete-case baseline uses $T=133$ months, $N=16$, $2{,}128$ bank-months, $2{,}133$ parameters). Panel B reports \texttt{section\_b} and \texttt{section\_c\_real} for \texttt{baseline} ($\beta_{\text{KL}}^{\max}=0.15$, seed 0, $\kappa=0.05$) versus baseline RAS. Panel C compares \texttt{baseline} ($\beta_{\text{KL}}^{\max}=0.15$) and \texttt{ablation\_no\_kl\_pressure} ($\beta_{\text{KL}}^{\max}=0.00$).
+\par}
+\end{table}
+
+The empirical panel comprises 16 commercial banks: ADBNL, EBL, Global, HBL, Kumari, Laxmi, MBL, NABIL, NBL, NIC, NMB, NSBI, Prime, RBB, SBL, and SCBNL. Four facts limit what this panel represents:
+
+- **Open system boundary.** Exposures to excluded commercial banks, development banks, Nepal Rastra Bank (NRB), and foreign institutions lie outside the $16 \times 16$ matrix.
+- **Size-selective sample filter.** Excluded banks are smaller than included banks (pre-window median assets of NPR 64,910 million for included banks versus NPR 44,510 million for excluded banks; Mann--Whitney $p = 0.005$).
+- **Late-sample attrition.** Across the 45-month clean window alone, 21 bank labels have complete records. Five banks---BOK (first incomplete month Poush 2079), NCC (Poush 2079), NIBL (Magh 2079), Sunrise (Asar 2080), and Mega (Asar 2076)---drop out only because the complete-case filter spans all 133 months. The underlying causes of those series terminations remain unverified.
+- **Unverified institution relabels.** Four pairs---Citizens to Citizen, NBB to NBBL, PRABHU to Prabhu, and Civil to CBL---switch labels at Poush/Magh 2075 with zero temporal overlap and pre-to-post size and capital ratios between 0.969 and 1.042. Each separate half fails the 133-month complete-case rule. Because these transitions remain unverified against NRB records, the total count of 33 refers to raw labels and corresponds to at most 29 distinct banks if all four pairs reflect relabels.
+
+
+
+
+### Published marginals do not balance {#sec-real-data-imbalance}
+
+Consistent with the annual conditional distributions and right-skewness documented in @fig-interbank-log-dist, published lending and borrowing marginals fail to clear within the balanced commercial-bank panel. In the 45-month clean window (720 bank-months), reported interbank lending equals zero in 398 bank-months and reported borrowing equals zero in 465 bank-months, indicating both extensive-margin sparsity and asymmetric participation across sides of the market. Within the 16-bank panel, aggregate lending and aggregate borrowing differ by more than 1 percent in 43 of 45 months and by more than 10 percent in 37 months. The median relative gap is 0.32, and the maximum reaches 0.93 in Mangsir 2072 (lending of NPR 10,322 million versus borrowing of NPR 743 million). Furthermore, in 16 bank-months a single bank reports more lending than the combined borrowing of all other 15 banks, and in 2 bank-months a single bank reports more borrowing than the combined lending of all other 15 banks. Because a non-negative matrix with zero diagonal must have equal row and column sums and cannot allow any single row or column to exceed the sum of the remaining margins, no feasible matrix matches both published margins in 43 of 45 months even before imposing the regulatory cap.
+
+Within-panel imbalance arises naturally whenever the 16 commercial banks form an open subsystem of Nepal's broader financial sector. In NRB's regulatory framework, Class A commercial banks also transact with Class B development banks, Class C finance companies, and commercial banks excluded by the complete-case filter; any loan or placement extended to an out-of-panel institution appears in a panel bank's reported asset margin ($r_{i,t}$) without a matching entry in the panel's liability margin ($c_{j,t}$). Open-system leakage across institutional boundaries therefore provides the primary structural explanation for why panel row and column sums diverge even when every underlying balance-sheet entry is accurately reported. Balance-sheet classification asymmetry between `a. Interbank Lending` (reported under `3 SHARE & OTHER INVESTMENT`) and `b. Interbank Borrowing` (reported under `2 BORROWINGS` alongside NRB and foreign-bank lines) may further contribute, though aggregate bulletin figures alone cannot separate cross-institution leakage from line-item classification differences without transaction-level counterparty records from NRB.
+
+
+### Projection behavior under infeasible margins {#sec-real-data-projection}
+
+When the constraint sets have an empty intersection, Algorithm~\ref{alg:capacitated_projection} returns its minimum-violation point, which forms the reported estimate $\hat W_t$. Its worst monthly marginal miss tracks the aggregate imbalance closely (Spearman correlation 0.93): the median worst miss equals NPR 200.8 million across the 43 infeasible months and NPR 22.28 million across the 2 feasible months, with peak misses of NPR 2,311 million on lending and NPR 437.8 million on borrowing. Because projection distributes residuals across entries, $\hat W_t$ does not preserve exact zeros: it assigns more than NPR 1 million of borrowing to all 465 bank-months that report zero borrowing (16 of 16 banks; median NPR 100.9 million, maximum NPR 437.8 million) and more than NPR 1 million of lending to 249 of the 398 bank-months that report zero lending (13 of 16 banks; median NPR 27.1 million, maximum NPR 833.4 million).
+
+RAS handles the same infeasible margins differently. Because multiplicative rescaling preserves zeros, RAS matches lending totals within NPR 41 million and places almost the entire discrepancy on borrowing totals (deviations up to NPR 8,290 million). Worst monthly misses under both methods track the aggregate marginal gap identically (Spearman correlation 0.93 for each; companion study, Section 8). Consequently, the magnitude of marginal misfit is a property of the published data, whereas its allocation between lending and borrowing is a property of the balancing algorithm. Moreover, the two reconstructed networks are not independent estimates: they target the same marginals, and a downstream exposure index built from them correlates at 0.968 across post-mandate cells in the companion study [@paper2companion].
+
+The regulatory cap ($\kappa = 0.05$) rarely binds on the empirical panel, constraining only 7.0 percent of entries across all 133 months and 1.9 percent in the clean window. On real data, the cap therefore adds little information beyond the marginals; its empirical value rests on the synthetic benchmark results in Section~\ref{sec-synthetic-results}.
+
+
+
+### Insensitivity of outputs to latent block structure {#sec-real-data-latent}
+
+Panel C of Table~\ref{tab:experiment-configs} compares two empirical fits (`baseline` and `ablation_no_kl_pressure`, trained for 500 epochs on the 16-bank panel with $\kappa = 0.05$) that differ only in the KL penalty weight $\beta_{\text{KL}}^{\max}$. Under `baseline` ($\beta_{\text{KL}}^{\max} = 0.15$), every bank's posterior block probability remains near uniform (approximately $0.45 / 0.55$). Under `ablation_no_kl_pressure` ($\beta_{\text{KL}}^{\max} = 0.00$), the KL term saturates at $0.691$ ($\approx \ln 2$) and all 16 banks collapse onto the same block with posterior probability at least $0.999$. Despite sitting at opposite extremes of the latent simplex, the two fits produce nearly identical exposure matrices $\hat W_t$, differing by a relative Frobenius norm of $1.5 \times 10^{-5}$ and a maximum absolute entry difference of NPR 0.18 million. By contrast, on a matched synthetic pair where the ground-truth reconstruction loss is active (`synthetic_baseline` versus `synthetic_ablation_no_kl_pressure` in Table~\ref{tab:experiment-configs}), a much smaller posterior shift (mean absolute difference 0.044) shifts $\hat W_t$ by a relative Frobenius difference of 0.285.
+
+This insensitivity follows directly from Section~\ref{sec-methodology-objective}. Without observed bilateral ground truth, no likelihood term favors one feasible matrix over another near the marginals, so the decoder receives gradients only through the temporal smoothness penalty. On empirical data, $\hat W_t$ represents the projection of a smooth, largely unconstrained raw matrix onto inconsistent marginals, and neither the blockmodel nor the bank covariates detectably shape the output.
+
+### Temporal stability {#sec-real-data-stability}
+
+The reconstructed matrix $\hat W_t$ exhibits smaller month-to-month variation than RAS: across the 16 banks and 133 months (seed 0), the mean monthly change in $\hat W_t$ is 1.16 compared with 2.32 for RAS (lower values indicate higher stability). However, lower variation does not establish that the model recovers persistent network structure. A simple persistence benchmark---carrying the previous month's matrix $\hat W_{t-1}$ forward and projecting it onto the current month's margins and cap via Algorithm~\ref{alg:capacitated_projection}---yields a mean monthly change of 1.11, virtually identical to the model's 1.16. The model departs from that projected persistence matrix by only 13 percent, adding little beyond persistence combined with marginal projection. The stability gap relative to RAS therefore shows that multiplicative RAS amplifies month-to-month noise in published marginals, rather than showing that the smoothness prior or latent blockmodel identifies stable bilateral relationships [@vallescatala2018modelselection]. Consistent with Section~\ref{sec-real-data-latent}, the decoder on real data is guided solely by the temporal smoothness penalty.
+
+
+
+![Monthly matrix stability and departure from projected persistence across 132 transitions on the 16-bank NRB panel (seed 0, $\kappa = 0.05$). Top panel shows the persistence time series (blue markers and line) alongside benchmark means for the proposed model ($1.16$), RAS ($2.32$, red dashed), and the persistence floor ($1.11$, gray dotted); bottom panel tracks transition-level departure from projected persistence (red markers and line) and its mean ($0.132$, blue dashed).](src/open_nrb/results/figures/fig_real_panel_stability.png){#fig-real-panel-stability fig-alt="Two-panel time series of monthly matrix change and departure from projected persistence across 132 transitions on the 16-bank NRB panel" width="100%"}
+
+# Discussion and limitations {#sec-discussion}
+
+**What the method offers.** Where balance-sheet margins are consistent, the capacitated projection operator yields the closest feasible matrix that matches aggregate totals while respecting a per-counterparty exposure limit. Synthetic experiments demonstrate that the learned prior reduces reconstruction error below RAS when bilateral ground truth provides a training signal. Because the projection step is a standalone differentiable layer, other network reconstruction architectures can incorporate it directly.
+
+**What Nepal's bulletins allow.** Four empirical findings bound any bilateral reconstruction from these disclosures, regardless of estimator. First, published interbank lending and borrowing totals do not balance within the 16-bank panel in 43 of 45 clean-window months, leaving an irreducible marginal misfit driven by open-system leakage and potential line-item discrepancies. Second, without observed edge-level ground truth, the latent blockmodel and covariate channel pass no detectable signal to the projected matrix $\hat{W}_t$, which instead reflects a temporally smoothed matrix projected onto inconsistent margins. Third, the single-obligor cap ($\kappa = 0.05$) binds on only 1.9 percent of entries in the clean window (7.0 percent across all 133 months), adding minimal identifying restriction beyond the aggregate totals themselves. Fourth, restricting the panel to institutions with complete 133-month records retains 16 of 33 raw bank labels (at most 29 distinct banks accounting for unverified relabels) and excludes smaller institutions, so reconstructed exposures describe the core surviving commercial-bank subnetwork rather than the full banking system.
+
+# Conclusion {#sec-conclusions}
+
+This study introduces a differentiable, capped projection for interbank network reconstruction within a covariate-informed blockmodel. On synthetic data, the method achieves lower reconstruction error than RAS when bilateral ground truth is available, though latent block recovery remains limited outside strongly separated regimes. On Nepal's monthly bulletins, published lending and borrowing totals do not balance within the observed panel in most months; projection residuals track that imbalance, while the latent structure leaves the reconstructed matrix unchanged. These results establish a concrete data limit: aggregate balance-sheet totals alone cannot identify bilateral exposures, so identifying who lends to whom requires reporting bilateral exposures or separating within-panel from external counterparties under consistent line definitions.
+
+
+## Data and code availability {.unnumbered}
+
+The bulletins are public on NRB's website. The extraction, model, synthetic generator, all configurations and the evaluation scripts are released at \[TO FILL: repository URL\]. Every number in Sections 5–6 is produced by a named script: synthetic results by `run_synthetic_experiment` and `seed_significance`; real-data fits by `run_real_experiment` (`baseline.yaml`, `ablation_no_kl_pressure.yaml`); margin balance, zero-cell fit, cap binding, panel window and survivorship checks by the companion paper's `reviewer_checks`, `check_paper1_interface`, `panel_window_checks` and `survivorship` scripts, which read the saved reconstruction without retraining.
+
+## Declarations {.unnumbered}
+
+Funding:
+
+Competing interests:
+
+Author contributions:
+
+Use of AI tools in preparation:
+
+## Appendix A — Algorithms 2 and 3 {#sec-appendix-a-algorithms-2-3}
+
+\begin{algorithm}[htbp]
+\caption{Sample Synthetic Network}
+  \begin{algorithmic}[1]
+  \Require $N, K, \pi, \Lambda, H, w, \sigma^2, X, \kappa, K_{\text{cap}}$
+  \Ensure $W_{\text{true}}, \text{rowsums}(W_{\text{true}}), \text{colsums}(W_{\text{true}})$
+  \For{$i = 1, \dots, N$}
+      \State $z_i \sim \text{Categorical}(\pi); \quad \phi_i \leftarrow \exp(w^\top X_i)$
+  \EndFor
+  \For{$i \neq j$}
+      \State $\lambda_{ij} \leftarrow \Lambda_{z_i, z_j} \, \phi_i \, \phi_j$
+      \State $e_{ij} \sim \text{Bernoulli}(\sigma(H_{z_i, z_j}))$
+      \State $\tilde{W}_{ij} \leftarrow e_{ij} \cdot \text{LogNormal}(\log \lambda_{ij}, \sigma^2)$
+  \EndFor
+  \State $W_{\text{true}} \leftarrow \text{CapacitatedProjection}\big(\tilde{W}, \text{rowsums}(\tilde{W}), \text{colsums}(\tilde{W}), \kappa \cdot K_{\text{cap}}\big)$
+  \State \textbf{return} $W_{\text{true}}, \text{rowsums}(W_{\text{true}}), \text{colsums}(W_{\text{true}})$
+  \end{algorithmic}
+\end{algorithm}
+\begin{algorithm}[htbp]
+\caption{Training Step}
+  \begin{algorithmic}[1]
+  \Require Batch $\{X_t, r_t, c_t, K_t\}$, optional $W_{\text{true}, t}$
+  \For{$t$ in temporal order}
+      \State $h_{i,t} \leftarrow \text{GRU}\left([X_{i,t}; r_{i,t}; c_{i,t}], \, h_{i,t-1}\right)$
+      \State $q_i \leftarrow \text{softmax}\big(\text{MLP}(h_{i,t})\big)$
+      \State $z_i \leftarrow \text{GumbelSoftmax}(q_i)$
+      \State $(\eta_{ij,t}, \lambda_{ij,t}) \leftarrow \text{Decoder}(h_{i,t}, h_{j,t}, z_i, z_j)$
+      \State $\tilde{W}_{ij,t} \leftarrow \text{GumbelSigmoid}(\eta_{ij,t}) \cdot \text{LogNormal}(\log \lambda_{ij,t}, \sigma^2)$
+      \State $W_t \leftarrow \text{CapacitatedProjection}(\tilde{W}_t, r_t, c_t, \kappa \cdot K_t)$
+      \If{$W_{\text{true}, t}$ is given}
+          \State $L_{\text{recon}, t} \leftarrow -\log p(W_{\text{true}, t} \mid \lambda_t, \eta_t, \sigma^2)$
+      \Else
+          \State $L_{\text{recon}, t} \leftarrow 0$
+      \EndIf
+      \State $L_{\text{KL}, t} \leftarrow \text{KL}\big(q(z_t) \,\|\, p(z)\big)$
+  \EndFor
+  \State $L \leftarrow \sum_t \left(L_{\text{recon}, t} + \beta \cdot L_{\text{KL}, t}\right) + \lambda_{\text{smooth}} \sum_t \|W_t - W_{t-1}\|_F^2$
+  \State backpropagate through Algorithm  \ref{alg:capacitated_projection}; optimizer step
+  \end{algorithmic}
+\end{algorithm}
+
+\pagebreak
+
+# Appendix B - Variables {#sec-appendix-b-variables}
+
+```{=html}
+<!-- 
+| Symbol | Bulletin line | Side | Transformation |
+|---|---|---|---|
+| $r_{i,t}$ | `a. Interbank Lending` (under `3 SHARE & OTHER INVESTMENT`) | Assets | as reported |
+| $c_{i,t}$ | `b. Interbank Borrowing` (under `2 BORROWINGS`) | Liabilities | as reported |
+| $K_{i,t}$ | `1 CAPITAL FUND` | Liabilities | as reported; cap = $\kappa K_{i,t}$ |
+| $X^{(1)}$ size | sum of the ten top-level asset rows (`1 LIQUID FUNDS` … `10 NON BANKING ASSETS`) | Assets | sum; $r_{i,t}$ not added (already inside item 3) |
+| $X^{(2)}$ | `1 CAPITAL FUND` | Liabilities | ÷ size |
+| $X^{(3)}$ | `1 LIQUID FUNDS` | Assets | ÷ size |
+| $X^{(4)}$ | `4 LOANS & ADVANCES` ÷ `3 DEPOSITS` | both | ratio |
+| $X^{(5)}$ | `a. NRB` ÷ `2 BORROWINGS` | Liabilities | ratio; denominator = sum of sub-items a.–e. when the subtotal is not printed |
+ -->
+```
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variables and bulletin mappings}
+  \label{tab:variables}
+  \begin{tabular}{ll p{4.5cm} p{4.5cm}}
+    \toprule
+    Symbol & Side & Bulletin line & Transformation \\
+    \midrule
+    $r_{i,t}$ & Assets & \texttt{a. Interbank Lending} (under \texttt{3 SHARE \& OTHER INVESTMENT}) & as reported \\
+    $c_{i,t}$ & Liabilities & \texttt{b. Interbank Borrowing} (under \texttt{2 BORROWINGS}) & as reported \\
+    $K_{i,t}$ & Liabilities & \texttt{1 CAPITAL FUND} & as reported; cap = $\kappa K_{i,t}$ \\
+    $X^{(1)}$ size & Assets & sum of ten top-level asset rows (\texttt{1 LIQUID FUNDS} $\dots$ \texttt{10 NON BANKING ASSETS}) & sum; $r_{i,t}$ not added (already inside item 3) \\
+    $X^{(2)}$ & Liabilities & \texttt{1 CAPITAL FUND} & $\div$ size \\
+    $X^{(3)}$ & Assets & \texttt{1 LIQUID FUNDS} & $\div$ size \\
+    $X^{(4)}$ & both & \texttt{4 LOANS \& ADVANCES} $\div$ \texttt{3 DEPOSITS} & ratio \\
+    $X^{(5)}$ & Liabilities & \texttt{a. NRB} $\div$ \texttt{2 BORROWINGS} & ratio; denominator = sum of sub-items a.–e. when subtotal not printed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+## Appendix C — Mutual-information term sweep (synthetic, 5 seeds each) {.unnumbered}
+
+\begin{table}[htbp]
+\centering
+\caption{Mutual-information term sweep (synthetic, 5 seeds each)}
+\label{tab:mi_sweep}
+\begin{tabular}{cccc}
+\toprule
+$\lambda_{\text{MI}}$ & Block-accuracy gap (mean) & SD & Seeds beating majority guess \\
+\midrule
+0.00 & 0.0781 & 0.0774 & 3/5 \\
+0.05 & 0.0688 & 0.0823 & 3/5 \\
+0.15 & 0.0682 & 0.0790 & 3/5 \\
+0.30 & 0.0656 & 0.0814 & 3/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired tests of $\lambda_{\text{MI}} = 0$ against each nonzero weight yield model error $p = 0.3945, 0.2101, 0.3251$, and block accuracy $p = 0.4047, 0.1722, 0.0441$ (the last favoring $0$, mean paired difference $0.0125$, unadjusted for three comparisons). We set $\lambda_{\text{MI}} = 0$.
+
+\pagebreak
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

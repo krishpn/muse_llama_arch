@@ -1,0 +1,1 @@
+Synthetic error: model 0.430 vs RAS 0.566 (p=0.0101); total gain 0.136 = cap 0.101 (p=0.0283) + learned prior 0.036 (p=0.0011). Block accuracy: 0.770 vs majority 0.692 (p=0.1136). Real panel (133 mo, seed 0): stability model 1.161 vs RAS 2.320, persistence floor 1.113, departure 0.132; density 0.280, lag-1 autocorr 0.342, cap binding 0.070.

@@ -1,0 +1,3428 @@
+% survey-refs.bib — consolidated bibliography (references.bib + master.bib + p09-detection.bib)
+% Auto-generated: compile the survey/P-papers against THIS single file.
+
+% references.bib — NEW entries for the network-interference survey
+% ---------------------------------------------------------------------------
+% Provenance: transcribed 2026-11-25 from the "Literature Cited" sections of four
+% anchor surveys discussed in chat:
+%   [I24]  Imbens (2024) Causal inference in the social sciences, Annu Rev Stat
+%   [AI24] Arkhangelsky & Imbens (2024) Causal panel data models, Econometrics J
+%   [BZX23] Brand, Zhou & Xie (2023) Recent developments in causal inference & ML, Annu Rev Sociol
+%   [BDF20] Bramoulle, Djebbari & Fortin (2020) Peer effects in networks, Annu Rev Econ
+%
+% SCOPE: only entries NOT already in the master .bib, and only on-theme ones
+% (interference/spillover, peer-effects networks, mediation, heterogeneity/causal-ML,
+% causal panel, canonical foundations). Keys chosen to avoid collision with the master
+% so this file can be concatenated with it.
+%
+% CAVEAT: transcribed from Annual-Review prose (no DOIs in source). Spot-check
+% volume/page/year before submission; arXiv-only items are flagged in notes.
+% ---------------------------------------------------------------------------
+
+% ===== Foundations / design / IV =====
+
+@book{fisher1935design,
+  title={The Design of Experiments},
+  author={Fisher, Ronald A.},
+  year={1935},
+  publisher={Oliver \& Boyd},
+  address={Edinburgh}
+}
+
+@article{rubin1978bayesian,
+  title={Bayesian inference for causal effects: the role of randomization},
+  author={Rubin, Donald B.},
+  journal={The Annals of Statistics},
+  volume={6},
+  number={1},
+  pages={34--58},
+  year={1978}
+}
+
+@article{horvitz1952generalization,
+  title={A generalization of sampling without replacement from a finite universe},
+  author={Horvitz, Daniel G. and Thompson, Donovan J.},
+  journal={Journal of the American Statistical Association},
+  volume={47},
+  number={260},
+  pages={663--685},
+  year={1952}
+}
+
+@article{imbens1994identification,
+  title={Identification and estimation of local average treatment effects},
+  author={Imbens, Guido W. and Angrist, Joshua D.},
+  journal={Econometrica},
+  volume={62},
+  number={2},
+  pages={467--475},
+  year={1994}
+}
+
+@article{angrist1996identification,
+  title={Identification of causal effects using instrumental variables},
+  author={Angrist, Joshua D. and Imbens, Guido W. and Rubin, Donald B.},
+  journal={Journal of the American Statistical Association},
+  volume={91},
+  number={434},
+  pages={444--455},
+  year={1996}
+}
+
+@article{imbens2004nonparametric,
+  title={Nonparametric estimation of average treatment effects under exogeneity: a review},
+  author={Imbens, Guido W.},
+  journal={Review of Economics and Statistics},
+  volume={86},
+  number={1},
+  pages={4--29},
+  year={2004}
+}
+
+@article{imbens2009recent,
+  title={Recent developments in the econometrics of program evaluation},
+  author={Imbens, Guido W. and Wooldridge, Jeffrey M.},
+  journal={Journal of Economic Literature},
+  volume={47},
+  number={1},
+  pages={5--86},
+  year={2009}
+}
+
+@article{abadie2018econometric,
+  title={Econometric methods for program evaluation},
+  author={Abadie, Alberto and Cattaneo, Matias D.},
+  journal={Annual Review of Economics},
+  volume={10},
+  pages={465--503},
+  year={2018}
+}
+
+@article{athey2019machine,
+  title={Machine learning methods that economists should know about},
+  author={Athey, Susan and Imbens, Guido W.},
+  journal={Annual Review of Economics},
+  volume={11},
+  pages={685--725},
+  year={2019}
+}
+
+@book{pearl2009causality,
+  title={Causality: Models, Reasoning, and Inference},
+  author={Pearl, Judea},
+  edition={2nd},
+  year={2009},
+  publisher={Cambridge University Press},
+  address={Cambridge, UK}
+}
+
+@book{morgan2015counterfactuals,
+  title={Counterfactuals and Causal Inference: Methods and Principles for Social Research},
+  author={Morgan, Stephen L. and Winship, Christopher},
+  edition={2nd},
+  year={2015},
+  publisher={Cambridge University Press},
+  address={Cambridge, UK}
+}
+
+% ===== Interference / spillover / networks (causal) =====
+
+@article{basseairoldi2018limitations,
+  title={Limitations of design-based causal inference and A/B testing under arbitrary and network interference},
+  author={Basse, Guillaume W. and Airoldi, Edoardo M.},
+  journal={Sociological Methodology},
+  volume={48},
+  number={1},
+  pages={136--151},
+  year={2018}
+}
+
+@article{vazquezbare2017identification,
+  title={Identification and estimation of spillover effects in randomized experiments},
+  author={Vazquez-Bare, Gonzalo},
+  journal={arXiv preprint arXiv:1711.02745},
+  year={2017},
+  note={Later published in J. Econometrics}
+}
+
+@article{egami2021spillover,
+  title={Spillover effects in the presence of unobserved networks},
+  author={Egami, Naoki},
+  journal={Political Analysis},
+  volume={29},
+  number={3},
+  pages={287--316},
+  year={2021}
+}
+
+@article{anvanderweele2022opening,
+  title={Opening the blackbox of treatment interference: tracing treatment diffusion through network analysis},
+  author={An, Weihua and VanderWeele, Tyler J.},
+  journal={Sociological Methods \& Research},
+  volume={51},
+  number={1},
+  pages={141--164},
+  year={2022}
+}
+
+@article{lee2021network,
+  title={Network dependence can lead to spurious associations and invalid inference},
+  author={Lee, Youjin and Ogburn, Elizabeth L.},
+  journal={Journal of the American Statistical Association},
+  volume={116},
+  number={535},
+  pages={1060--1074},
+  year={2021}
+}
+
+@article{liu2019doubly,
+  title={Doubly robust estimation in observational studies with partial interference},
+  author={Liu, Lan and Hudgens, Michael G. and Saul, Bradley and Clemens, John D. and Ali, Mohammad and Emch, Michael E.},
+  journal={Stat},
+  volume={8},
+  number={1},
+  pages={e214},
+  year={2019}
+}
+
+@article{park2022efficient,
+  title={Efficient semiparametric estimation of network treatment effects under partial interference},
+  author={Park, Chan and Kang, Hyunseung},
+  journal={Biometrika},
+  volume={109},
+  number={4},
+  pages={1015--1031},
+  year={2022}
+}
+
+@article{imai2020identification,
+  title={Identification and sensitivity analysis of contagion effects in randomized placebo-controlled trials},
+  author={Imai, Kosuke and Jiang, Zhichao},
+  journal={Journal of the Royal Statistical Society: Series A},
+  volume={183},
+  number={4},
+  pages={1637--1657},
+  year={2020}
+}
+
+@article{leung2023network,
+  title={Network cluster-robust inference},
+  author={Leung, Michael P.},
+  journal={Econometrica},
+  volume={91},
+  number={2},
+  pages={641--667},
+  year={2023}
+}
+
+@article{auerbach2022identification,
+  title={Identification and estimation of a partially linear regression model using network data},
+  author={Auerbach, Eric},
+  journal={Econometrica},
+  volume={90},
+  number={1},
+  pages={347--365},
+  year={2022}
+}
+
+@article{bond2012million,
+  title={A 61-million-person experiment in social influence and political mobilization},
+  author={Bond, Robert M. and Fariss, Christopher J. and Jones, Jason J. and Kramer, Adam D. I. and Marlow, Cameron and Settle, Jaime E. and Fowler, James H.},
+  journal={Nature},
+  volume={489},
+  number={7415},
+  pages={295--298},
+  year={2012}
+}
+
+@inproceedings{pougetabadie2019variance,
+  title={Variance reduction in bipartite experiments through correlation clustering},
+  author={Pouget-Abadie, Jean and Aydin, Kevin and Schudy, Warren and Brodersen, Kay and Mirrokni, Vahab},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={32},
+  year={2019}
+}
+
+@article{bajari2021multiple,
+  title={Multiple randomization designs},
+  author={Bajari, Patrick and Burdick, Brian and Imbens, Guido W. and Masoero, Lorenzo and McQueen, James and Richardson, Thomas S. and Rosen, Ido M.},
+  journal={arXiv preprint arXiv:2112.13495},
+  year={2021}
+}
+
+@article{aronow2016does,
+  title={Does regression produce representative estimates of causal effects?},
+  author={Aronow, Peter M. and Samii, Cyrus},
+  journal={American Journal of Political Science},
+  volume={60},
+  number={1},
+  pages={250--267},
+  year={2016}
+}
+
+% ===== Peer effects / network econometrics (identification) =====
+
+@article{bramoulle2009identification,
+  title={Identification of peer effects through social networks},
+  author={Bramoull{\'e}, Yann and Djebbari, Habiba and Fortin, Bernard},
+  journal={Journal of Econometrics},
+  volume={150},
+  number={1},
+  pages={41--55},
+  year={2009}
+}
+
+@article{lee2007identification,
+  title={Identification and estimation of econometric models with group interactions, contextual factors and fixed effects},
+  author={Lee, Lung-fei},
+  journal={Journal of Econometrics},
+  volume={140},
+  number={2},
+  pages={333--374},
+  year={2007}
+}
+
+@article{lee2010specification,
+  title={Specification and estimation of social interaction models with network structures},
+  author={Lee, Lung-fei and Liu, Xiaodong and Lin, Xu},
+  journal={The Econometrics Journal},
+  volume={13},
+  number={2},
+  pages={145--176},
+  year={2010}
+}
+
+@article{liu2010gmm,
+  title={GMM estimation of social interaction models with centrality},
+  author={Liu, Xiaodong and Lee, Lung-fei},
+  journal={Journal of Econometrics},
+  volume={159},
+  number={1},
+  pages={99--115},
+  year={2010}
+}
+
+@article{liu2014endogenous,
+  title={Endogenous peer effects: local aggregate or local average?},
+  author={Liu, Xiaodong and Patacchini, Eleonora and Zenou, Yves},
+  journal={Journal of Economic Behavior \& Organization},
+  volume={103},
+  pages={39--59},
+  year={2014}
+}
+
+@article{graham2015methods,
+  title={Methods of identification in social networks},
+  author={Graham, Bryan S.},
+  journal={Annual Review of Economics},
+  volume={7},
+  pages={465--485},
+  year={2015}
+}
+
+@article{graham2017econometric,
+  title={An econometric model of network formation with degree heterogeneity},
+  author={Graham, Bryan S.},
+  journal={Econometrica},
+  volume={85},
+  number={4},
+  pages={1033--1063},
+  year={2017}
+}
+
+@article{graham2018identifying,
+  title={Identifying and estimating neighborhood effects},
+  author={Graham, Bryan S.},
+  journal={Journal of Economic Literature},
+  volume={56},
+  number={2},
+  pages={450--500},
+  year={2018}
+}
+
+@incollection{moffitt2001policy,
+  title={Policy intervention, low-level equilibria, and social interaction},
+  author={Moffitt, Robert A.},
+  booktitle={Social Dynamics},
+  editor={Durlauf, Steven N. and Young, H. Peyton},
+  pages={45--82},
+  year={2001},
+  publisher={MIT Press},
+  address={Cambridge, MA}
+}
+
+@article{mcpherson2001birds,
+  title={Birds of a feather: homophily in social networks},
+  author={McPherson, Miller and Smith-Lovin, Lynn and Cook, James M.},
+  journal={Annual Review of Sociology},
+  volume={27},
+  pages={415--444},
+  year={2001}
+}
+
+@article{hsieh2016social,
+  title={A social interactions model with endogenous friendship formation and selectivity},
+  author={Hsieh, Chih-Sheng and Lee, Lung-fei},
+  journal={Journal of Applied Econometrics},
+  volume={31},
+  number={2},
+  pages={301--319},
+  year={2016}
+}
+
+@article{johnsson2019estimation,
+  title={Estimation of peer effects in endogenous social networks: control function approach},
+  author={Johnsson, Ida and Moon, Hyungsik Roger},
+  journal={arXiv preprint arXiv:1709.10024},
+  year={2019}
+}
+
+@article{advani2018credibly,
+  title={Credibly identifying social effects: accounting for network formation and measurement error},
+  author={Advani, Arun and Malde, Bansi},
+  journal={Journal of Economic Surveys},
+  volume={32},
+  number={4},
+  pages={1016--1044},
+  year={2018}
+}
+
+@article{comola2019treatment,
+  title={Treatment effect accounting for network changes},
+  author={Comola, Margherita and Prina, Silvia},
+  journal={Review of Economics and Statistics},
+  year={2019},
+  note={In press}
+}
+
+@article{banerjee2013diffusion,
+  title={The diffusion of microfinance},
+  author={Banerjee, Abhijit and Chandrasekhar, Arun G. and Duflo, Esther and Jackson, Matthew O.},
+  journal={Science},
+  volume={341},
+  number={6144},
+  pages={1236498},
+  year={2013}
+}
+
+@article{breza2019social,
+  title={Social networks, reputation, and commitment: evidence from a savings monitors experiment},
+  author={Breza, Emily and Chandrasekhar, Arun G.},
+  journal={Econometrica},
+  volume={87},
+  number={1},
+  pages={175--216},
+  year={2019}
+}
+
+@article{mas2009peers,
+  title={Peers at work},
+  author={Mas, Alexandre and Moretti, Enrico},
+  journal={American Economic Review},
+  volume={99},
+  number={1},
+  pages={112--145},
+  year={2009}
+}
+
+@article{angelucci2009indirect,
+  title={Indirect effects of an aid program: How do cash transfers affect ineligibles' consumption?},
+  author={Angelucci, Manuela and De Giorgi, Giacomo},
+  journal={American Economic Review},
+  volume={99},
+  number={1},
+  pages={486--508},
+  year={2009}
+}
+
+@article{duflo2002participation,
+  title={Participation and investment decisions in a retirement plan: the influence of colleagues' choices},
+  author={Duflo, Esther and Saez, Emmanuel},
+  journal={Journal of Public Economics},
+  volume={85},
+  number={1},
+  pages={121--148},
+  year={2002}
+}
+
+@incollection{sacerdote2011peer,
+  title={Peer effects in education: How might they work, how big are they and how much do we know thus far?},
+  author={Sacerdote, Bruce},
+  booktitle={Handbook of the Economics of Education},
+  volume={3},
+  editor={Hanushek, Eric and Machin, Stephen and Woessmann, Ludger},
+  pages={249--277},
+  year={2011},
+  publisher={Elsevier},
+  address={Amsterdam}
+}
+
+@article{degiorgi2020consumption,
+  title={Consumption network effects},
+  author={De Giorgi, Giacomo and Frederiksen, Anders and Pistaferri, Luigi},
+  journal={Review of Economic Studies},
+  volume={87},
+  number={1},
+  pages={130--163},
+  year={2020}
+}
+
+% ===== Mediation / heterogeneity / causal machine learning =====
+
+@book{vanderweele2015explanation,
+  title={Explanation in Causal Inference: Methods for Mediation and Interaction},
+  author={VanderWeele, Tyler J.},
+  year={2015},
+  publisher={Oxford University Press},
+  address={Oxford, UK}
+}
+
+@article{vanderweele2016mediation,
+  title={Mediation analysis: a practitioner's guide},
+  author={VanderWeele, Tyler J.},
+  journal={Annual Review of Public Health},
+  volume={37},
+  pages={17--32},
+  year={2016}
+}
+
+@article{vanderweele2014effect,
+  title={Effect decomposition in the presence of an exposure-induced mediator-outcome confounder},
+  author={VanderWeele, Tyler J. and Vansteelandt, Stijn and Robins, James M.},
+  journal={Epidemiology},
+  volume={25},
+  number={2},
+  pages={300--306},
+  year={2014}
+}
+
+@article{imai2010identification,
+  title={Identification, inference and sensitivity analysis for causal mediation effects},
+  author={Imai, Kosuke and Keele, Luke and Yamamoto, Teppei},
+  journal={Statistical Science},
+  volume={25},
+  number={1},
+  pages={51--71},
+  year={2010}
+}
+
+@inproceedings{pearl2001direct,
+  title={Direct and indirect effects},
+  author={Pearl, Judea},
+  booktitle={Proceedings of the Seventeenth Conference on Uncertainty in Artificial Intelligence},
+  pages={411--420},
+  year={2001},
+  publisher={Morgan Kaufmann}
+}
+
+@article{robins1992identifiability,
+  title={Identifiability and exchangeability for direct and indirect effects},
+  author={Robins, James M. and Greenland, Sander},
+  journal={Epidemiology},
+  volume={3},
+  number={2},
+  pages={143--155},
+  year={1992}
+}
+
+@article{robins1986new,
+  title={A new approach to causal inference in mortality studies with a sustained exposure period---application to control of the healthy worker survivor effect},
+  author={Robins, James M.},
+  journal={Mathematical Modelling},
+  volume={7},
+  number={9--12},
+  pages={1393--1512},
+  year={1986}
+}
+
+@article{tchetgen2012semiparametric,
+  title={Semiparametric theory for causal mediation analysis: efficiency bounds, multiple robustness, and sensitivity analysis},
+  author={Tchetgen Tchetgen, Eric J. and Shpitser, Ilya},
+  journal={The Annals of Statistics},
+  volume={40},
+  number={3},
+  pages={1816--1845},
+  year={2012}
+}
+
+@article{zhou2019regression,
+  title={A regression-with-residuals method for estimating controlled direct effects},
+  author={Zhou, Xiang and Wodtke, Geoffrey T.},
+  journal={Political Analysis},
+  volume={27},
+  number={3},
+  pages={360--369},
+  year={2019}
+}
+
+@article{wodtke2020regression,
+  title={Effect decomposition in the presence of treatment-induced confounding: a regression-with-residuals approach},
+  author={Wodtke, Geoffrey T. and Zhou, Xiang},
+  journal={Epidemiology},
+  volume={31},
+  number={3},
+  pages={369--375},
+  year={2020}
+}
+
+@book{brand2023overcoming,
+  title={Overcoming the Odds: The Benefits for Unlikely College Graduates},
+  author={Brand, Jennie E.},
+  year={2023},
+  publisher={Russell Sage Foundation},
+  address={New York}
+}
+
+@article{brand2019parental,
+  title={Parental divorce is not uniformly disruptive to children's educational attainment},
+  author={Brand, Jennie E. and Moore, Ravaris and Song, Xi and Xie, Yu},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={116},
+  number={15},
+  pages={7266--7271},
+  year={2019}
+}
+
+@article{brand2021uncovering,
+  title={Uncovering sociological effect heterogeneity using machine learning},
+  author={Brand, Jennie E. and Xu, Jiahui and Koch, Bernard and Geraldo, Pablo},
+  journal={Sociological Methodology},
+  volume={51},
+  number={2},
+  pages={189--223},
+  year={2021}
+}
+
+@article{brand2010who,
+  title={Who benefits most from college? Evidence for negative selection in heterogeneous economic returns to higher education},
+  author={Brand, Jennie E. and Xie, Yu},
+  journal={American Sociological Review},
+  volume={75},
+  number={2},
+  pages={273--302},
+  year={2010}
+}
+
+@article{xie2012estimating,
+  title={Estimating heterogeneous treatment effects with observational data},
+  author={Xie, Yu and Brand, Jennie E. and Jann, Ben},
+  journal={Sociological Methodology},
+  volume={42},
+  number={1},
+  pages={314--347},
+  year={2012}
+}
+
+@article{xie2013population,
+  title={Population heterogeneity and causal inference},
+  author={Xie, Yu},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={110},
+  number={16},
+  pages={6262--6268},
+  year={2013}
+}
+
+@article{chernozhukov2018double,
+  title={Double/debiased machine learning for treatment and structural parameters},
+  author={Chernozhukov, Victor and Chetverikov, Denis and Demirer, Mert and Duflo, Esther and Hansen, Christian and Newey, Whitney and Robins, James},
+  journal={The Econometrics Journal},
+  volume={21},
+  number={1},
+  pages={C1--C68},
+  year={2018}
+}
+
+@article{belloni2014high,
+  title={High-dimensional methods and inference on structural and treatment effects},
+  author={Belloni, Alexandre and Chernozhukov, Victor and Hansen, Christian},
+  journal={Journal of Economic Perspectives},
+  volume={28},
+  number={2},
+  pages={29--50},
+  year={2014}
+}
+
+@article{semenova2021debiased,
+  title={Debiased machine learning of conditional average treatment effects and other causal functions},
+  author={Semenova, Vira and Chernozhukov, Victor},
+  journal={The Econometrics Journal},
+  volume={24},
+  number={2},
+  pages={264--289},
+  year={2021}
+}
+
+@article{hahn2020bayesian,
+  title={Bayesian regression tree models for causal inference: regularization, confounding, and heterogeneous effects},
+  author={Hahn, P. Richard and Murray, Jared S. and Carvalho, Carlos M.},
+  journal={Bayesian Analysis},
+  volume={15},
+  number={3},
+  pages={965--1056},
+  year={2020}
+}
+
+@article{imai2013estimating,
+  title={Estimating treatment effect heterogeneity in randomized program evaluation},
+  author={Imai, Kosuke and Ratkovic, Marc},
+  journal={The Annals of Applied Statistics},
+  volume={7},
+  number={1},
+  pages={443--470},
+  year={2013}
+}
+
+@article{lundberg2021what,
+  title={What is your estimand? Defining the target quantity connects statistical evidence to theory},
+  author={Lundberg, Ian and Johnson, Rebecca and Stewart, Brandon M.},
+  journal={American Sociological Review},
+  volume={86},
+  number={3},
+  pages={532--565},
+  year={2021}
+}
+
+@article{molina2019machine,
+  title={Machine learning for sociology},
+  author={Molina, Mario and Garip, Filiz},
+  journal={Annual Review of Sociology},
+  volume={45},
+  pages={27--45},
+  year={2019}
+}
+
+@article{grimmer2021machine,
+  title={Machine learning for social science: an agnostic approach},
+  author={Grimmer, Justin and Roberts, Margaret E. and Stewart, Brandon M.},
+  journal={Annual Review of Political Science},
+  volume={24},
+  pages={395--419},
+  year={2021}
+}
+
+% ===== Causal panel data / DiD / synthetic control =====
+
+@article{arkhangelsky2021synthetic,
+  title={Synthetic difference-in-differences},
+  author={Arkhangelsky, Dmitry and Athey, Susan and Hirshberg, David A. and Imbens, Guido W. and Wager, Stefan},
+  journal={American Economic Review},
+  volume={111},
+  number={12},
+  pages={4088--4118},
+  year={2021}
+}
+
+@article{abadie2010synthetic,
+  title={Synthetic control methods for comparative case studies: estimating the effect of California's tobacco control program},
+  author={Abadie, Alberto and Diamond, Alexis and Hainmueller, Jens},
+  journal={Journal of the American Statistical Association},
+  volume={105},
+  number={490},
+  pages={493--505},
+  year={2010}
+}
+
+@article{abadie2021using,
+  title={Using synthetic controls: feasibility, data requirements, and methodological aspects},
+  author={Abadie, Alberto},
+  journal={Journal of Economic Literature},
+  volume={59},
+  number={2},
+  pages={391--425},
+  year={2021}
+}
+
+@article{bai2009panel,
+  title={Panel data models with interactive fixed effects},
+  author={Bai, Jushan},
+  journal={Econometrica},
+  volume={77},
+  number={4},
+  pages={1229--1279},
+  year={2009}
+}
+
+@article{xu2017generalized,
+  title={Generalized synthetic control method: causal inference with interactive fixed effects models},
+  author={Xu, Yiqing},
+  journal={Political Analysis},
+  volume={25},
+  number={1},
+  pages={57--76},
+  year={2017}
+}
+
+@article{goodmanbacon2021difference,
+  title={Difference-in-differences with variation in treatment timing},
+  author={Goodman-Bacon, Andrew},
+  journal={Journal of Econometrics},
+  volume={225},
+  number={2},
+  pages={254--277},
+  year={2021}
+}
+
+@article{callaway2021difference,
+  title={Difference-in-differences with multiple time periods},
+  author={Callaway, Brantly and Sant'Anna, Pedro H. C.},
+  journal={Journal of Econometrics},
+  volume={225},
+  number={2},
+  pages={200--230},
+  year={2021}
+}
+
+@article{dechaisemartin2020twoway,
+  title={Two-way fixed effects estimators with heterogeneous treatment effects},
+  author={de Chaisemartin, Cl{\'e}ment and d'Haultf{\oe}uille, Xavier},
+  journal={American Economic Review},
+  volume={110},
+  number={9},
+  pages={2964--2996},
+  year={2020}
+}
+
+@article{sunabraham2021estimating,
+  title={Estimating dynamic treatment effects in event studies with heterogeneous treatment effects},
+  author={Sun, Liyang and Abraham, Sarah},
+  journal={Journal of Econometrics},
+  volume={225},
+  number={2},
+  pages={175--199},
+  year={2021}
+}
+
+@article{borusyak2021revisiting,
+  title={Revisiting event-study designs: robust and efficient estimation},
+  author={Borusyak, Kirill and Jaravel, Xavier and Spiess, Jann},
+  journal={arXiv preprint arXiv:2108.12419},
+  year={2021},
+  note={Later in Review of Economic Studies}
+}
+
+@article{roth2023whats,
+  title={What's trending in difference-in-differences? A synthesis of the recent econometrics literature},
+  author={Roth, Jonathan and Sant'Anna, Pedro H. C. and Bilinski, Alyssa and Poe, John},
+  journal={Journal of Econometrics},
+  volume={235},
+  number={2},
+  pages={2218--2244},
+  year={2023}
+}
+
+@article{athey2021matrix,
+  title={Matrix completion methods for causal panel data models},
+  author={Athey, Susan and Bayati, Mohsen and Doudchenko, Nikolay and Imbens, Guido W. and Khosravi, Khashayar},
+  journal={Journal of the American Statistical Association},
+  volume={116},
+  number={536},
+  pages={1716--1730},
+  year={2021}
+}
+
+@article{bojinov2021panel,
+  title={Panel experiments and dynamic causal effects: a finite population perspective},
+  author={Bojinov, Iavor and Rambachan, Ashesh and Shephard, Neil},
+  journal={Quantitative Economics},
+  volume={12},
+  number={4},
+  pages={1171--1196},
+  year={2021}
+}
+
+@article{bojinov2022design,
+  title={Design and analysis of switchback experiments},
+  author={Bojinov, Iavor and Simchi-Levi, David and Zhao, Jinglong},
+  journal={Management Science},
+  volume={69},
+  number={7},
+  pages={3759--3777},
+  year={2022}
+}
+
+@article{chernozhukov2021exact,
+  title={An exact and robust conformal inference method for counterfactual and synthetic controls},
+  author={Chernozhukov, Victor and W{\"u}thrich, Kaspar and Zhu, Yinchu},
+  journal={Journal of the American Statistical Association},
+  volume={116},
+  number={536},
+  pages={1849--1864},
+  year={2021}
+}
+
+@article{arkhangelsky2022doubly,
+  title={Doubly robust identification for causal panel data models},
+  author={Arkhangelsky, Dmitry and Imbens, Guido W.},
+  journal={The Econometrics Journal},
+  volume={25},
+  number={3},
+  pages={649--674},
+  year={2022}
+}
+
+@article{imbensxu2024lalonde,
+  title={LaLonde (1986) after nearly four decades: lessons learned},
+  author={Imbens, Guido W. and Xu, Yiqing},
+  journal={arXiv preprint arXiv:2406.00827},
+  year={2024}
+}
+
+% ===== Causal inference on networks/hypergraphs (observational, GNN, higher-order) =====
+% Gap-filling set (G1-G5 in coverage-gaps.md). Bridges design-based interference to the
+% observational, higher-order setting of the insider application. Verify venue/pages.
+
+@article{forastiere2021identification,
+  title={Identification and estimation of treatment and interference effects in observational studies on networks},
+  author={Forastiere, Laura and Airoldi, Edoardo M. and Mealli, Fabrizia},
+  journal={Journal of the American Statistical Association},
+  volume={116},
+  number={534},
+  pages={901--918},
+  year={2021}
+}
+
+@article{papadogeorgou2019causal,
+  title={Causal inference with interfering units for cluster and population level treatment allocation programs},
+  author={Papadogeorgou, Georgia and Mealli, Fabrizia and Zigler, Corwin M.},
+  journal={Biometrics},
+  volume={75},
+  number={3},
+  pages={778--787},
+  year={2019}
+}
+
+@inproceedings{guo2020learning,
+  title={Learning individual causal effects from networked observational data},
+  author={Guo, Ruocheng and Li, Jundong and Liu, Huan},
+  booktitle={Proceedings of the 13th International Conference on Web Search and Data Mining (WSDM)},
+  pages={232--240},
+  year={2020}
+}
+
+@inproceedings{veitch2019using,
+  title={Using embeddings to correct for unobserved confounding in networks},
+  author={Veitch, Victor and Wang, Yixin and Blei, David M.},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  volume={32},
+  year={2019}
+}
+
+@inproceedings{jiang2022estimating,
+  title={Estimating causal effects on networked observational data via representation learning},
+  author={Jiang, Song and Sun, Yizhou},
+  booktitle={Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM)},
+  pages={852--861},
+  year={2022}
+}
+
+@inproceedings{chu2021graph,
+  title={Graph infomax adversarial learning for treatment effect estimation with networked observational data},
+  author={Chu, Zhixuan and Rathbun, Stephen L. and Li, Sheng},
+  booktitle={Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+  pages={176--184},
+  year={2021}
+}
+
+@article{iacopini2019simplicial,
+  title={Simplicial models of social contagion},
+  author={Iacopini, Iacopo and Petri, Giovanni and Barrat, Alain and Latora, Vito},
+  journal={Nature Communications},
+  volume={10},
+  pages={2485},
+  year={2019}
+}
+
+@article{mele2017structural,
+  title={A structural model of dense network formation},
+  author={Mele, Angelo},
+  journal={Econometrica},
+  volume={85},
+  number={3},
+  pages={825--850},
+  year={2017}
+}
+
+@article{lee2020hypergraph,
+  title={Hypergraph motifs: concepts, algorithms, and discoveries},
+  author={Lee, Geon and Ko, Jihoon and Shin, Kijung},
+  journal={Proceedings of the VLDB Endowment},
+  volume={13},
+  number={12},
+  pages={2256--2269},
+  year={2020}
+}
+
+@inproceedings{feng2019hypergraph,
+  title={Hypergraph neural networks},
+  author={Feng, Yifan and You, Haoxuan and Zhang, Zizhao and Ji, Rongrong and Gao, Yue},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={33},
+  number={1},
+  pages={3558--3565},
+  year={2019}
+}
+
+% ===== Credibility revolution & science-of-economics (empirical anchor for the "bug to feature" thesis) =====
+% From Garg & Fetzer (2026) "Causal Claims in Economics". The entry below is the UPDATED
+% Feb 2026 version and keeps key `garg2025causal` so existing \cite{garg2025causal} resolve.
+% ON MERGE: drop the older 2025 stub from the master bib so this one wins (same key).
+
+@article{garg2025causal,
+  title={Causal claims in economics},
+  author={Garg, Prashant and Fetzer, Thiemo},
+  journal={arXiv preprint arXiv:2501.06873},
+  year={2026},
+  note={Revised February 2026. Claim graphs over 44,852 economics papers (1980--2023);
+        causal claim-edge share rises 7.7\% (1990) to 31.7\% (2020)}
+}
+
+@article{angristpischke2010credibility,
+  title={The credibility revolution in empirical economics: how better research design is taking the con out of econometrics},
+  author={Angrist, Joshua D. and Pischke, J{\"o}rn-Steffen},
+  journal={Journal of Economic Perspectives},
+  volume={24},
+  number={2},
+  pages={3--30},
+  year={2010}
+}
+
+@article{angrist2017economic,
+  title={Economic research evolves: fields and styles},
+  author={Angrist, Joshua and Azoulay, Pierre and Ellison, Glenn and Hill, Ryan and Lu, Susan Feng},
+  journal={American Economic Review: Papers and Proceedings},
+  volume={107},
+  number={5},
+  pages={293--297},
+  year={2017}
+}
+
+@article{goldsmithpinkham2024tracking,
+  title={Tracking the credibility revolution across fields},
+  author={Goldsmith-Pinkham, Paul},
+  journal={arXiv preprint arXiv:2405.20604},
+  year={2024}
+}
+
+@inproceedings{currie2020technology,
+  title={Technology and big data are changing economics: mining text to track methods},
+  author={Currie, Janet and Kleven, Henrik and Zwiers, Esm{\'e}e},
+  booktitle={AEA Papers and Proceedings},
+  volume={110},
+  pages={42--48},
+  year={2020}
+}
+
+@article{sims2010economics,
+  title={But economics is not an experimental science},
+  author={Sims, Christopher A.},
+  journal={Journal of Economic Perspectives},
+  volume={24},
+  number={2},
+  pages={59--68},
+  year={2010}
+}
+
+@article{deaton2010instruments,
+  title={Instruments, randomization, and learning about development},
+  author={Deaton, Angus},
+  journal={Journal of Economic Literature},
+  volume={48},
+  number={2},
+  pages={424--455},
+  year={2010}
+}
+
+@article{deatoncartwright2018understanding,
+  title={Understanding and misunderstanding randomized controlled trials},
+  author={Deaton, Angus and Cartwright, Nancy},
+  journal={Social Science \& Medicine},
+  volume={210},
+  pages={2--21},
+  year={2018}
+}
+
+@article{cartwright2007rcts,
+  title={Are RCTs the gold standard?},
+  author={Cartwright, Nancy},
+  journal={BioSocieties},
+  volume={2},
+  number={1},
+  pages={11--20},
+  year={2007}
+}
+
+@article{heckman2001micro,
+  title={Micro data, heterogeneity, and the evaluation of public policy: Nobel lecture},
+  author={Heckman, James J.},
+  journal={Journal of Political Economy},
+  volume={109},
+  number={4},
+  pages={673--748},
+  year={2001}
+}
+
+@article{backhouse2017age,
+  title={The age of the applied economist: the transformation of economics since the 1970s},
+  author={Backhouse, Roger E. and Cherrier, B{\'e}atrice},
+  journal={History of Political Economy},
+  volume={49},
+  number={Supplement},
+  pages={1--33},
+  year={2017}
+}
+
+@article{card2013nine,
+  title={Nine facts about top journals in economics},
+  author={Card, David and DellaVigna, Stefano},
+  journal={Journal of Economic Literature},
+  volume={51},
+  number={1},
+  pages={144--161},
+  year={2013}
+}
+
+@article{hamermesh2013six,
+  title={Six decades of top economics publishing: who and how?},
+  author={Hamermesh, Daniel S.},
+  journal={Journal of Economic Literature},
+  volume={51},
+  number={1},
+  pages={162--172},
+  year={2013}
+}
+
+% ===== Claim graphs / bibliometrics / LLMs for research (methodological precedent for graph.json) =====
+
+@article{buehler2024accelerating,
+  title={Accelerating scientific discovery with generative knowledge extraction, graph-based representation, and multimodal intelligent graph reasoning},
+  author={Buehler, Markus J.},
+  journal={Machine Learning: Science and Technology},
+  volume={5},
+  number={4},
+  pages={045005},
+  year={2024}
+}
+
+@incollection{vaneck2014visualizing,
+  title={Visualizing bibliometric networks},
+  author={Van Eck, Nees Jan and Waltman, Ludo},
+  booktitle={Measuring Scholarly Impact: Methods and Practice},
+  pages={285--320},
+  year={2014},
+  publisher={Springer}
+}
+
+@article{waltman2012new,
+  title={A new methodology for constructing a publication-level classification system of science},
+  author={Waltman, Ludo and Van Eck, Nees Jan},
+  journal={Journal of the American Society for Information Science and Technology},
+  volume={63},
+  number={12},
+  pages={2378--2392},
+  year={2012}
+}
+
+@article{small1973cocitation,
+  title={Co-citation in the scientific literature: a new measure of the relationship between two documents},
+  author={Small, Henry},
+  journal={Journal of the American Society for Information Science},
+  volume={24},
+  number={4},
+  pages={265--269},
+  year={1973}
+}
+
+@article{hidalgo2009building,
+  title={The building blocks of economic complexity},
+  author={Hidalgo, C{\'e}sar A. and Hausmann, Ricardo},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={106},
+  number={26},
+  pages={10570--10575},
+  year={2009}
+}
+
+@article{ashhansen2023text,
+  title={Text algorithms in economics},
+  author={Ash, Elliott and Hansen, Stephen},
+  journal={Annual Review of Economics},
+  volume={15},
+  pages={659--688},
+  year={2023}
+}
+
+@article{korinek2023generative,
+  title={Generative AI for economic research: use cases and implications for economists},
+  author={Korinek, Anton},
+  journal={Journal of Economic Literature},
+  volume={61},
+  number={4},
+  pages={1281--1317},
+  year={2023}
+}
+
+@techreport{ludwig2025large,
+  title={Large language models: an applied econometric framework},
+  author={Ludwig, Jens and Mullainathan, Sendhil and Rambachan, Ashesh},
+  institution={National Bureau of Economic Research},
+  year={2025}
+}
+
+@techreport{dell2024deep,
+  title={Deep learning for economists},
+  author={Dell, Melissa},
+  institution={National Bureau of Economic Research},
+  number={32768},
+  year={2024}
+}
+
+% ===== Insider-trading detection & informed trading (Priyadarshi-Kumar 2024 review cluster) =====
+% Adjacent to the causal survey: the ML/DL *detection* task + informed-trading finance classics.
+% Feeds §7 and portfolio P9. NOTE: some classics may already exist in the full master bib —
+% dedupe on merge. Deferred: the long tail of manipulation-detection method papers
+% (SVM/NB/KNN/LSTM/GAN variants) that belong in a detection paper, not a causal survey.
+
+@article{priyadarshi2024comprehensive,
+  title={A comprehensive review on insider trading detection using artificial intelligence},
+  author={Priyadarshi, Prashant and Kumar, Prabhat},
+  journal={Journal of Computational Social Science},
+  year={2024},
+  publisher={Springer},
+  doi={10.1007/s42001-024-00284-5}
+}
+
+@article{augustin2019informed,
+  title={Informed options trading before takeover announcements: insider trading?},
+  author={Augustin, Patrick and Brenner, Menachem and Subrahmanyam, Marti G},
+  journal={Management Science},
+  volume={65},
+  number={12},
+  pages={5697--5720},
+  year={2019},
+  publisher={INFORMS}
+}
+
+@article{jaffe1974special,
+  title={Special information and insider trading},
+  author={Jaffe, Jeffrey F},
+  journal={The Journal of Business},
+  volume={47},
+  number={3},
+  pages={410--428},
+  year={1974},
+  publisher={University of Chicago Press}
+}
+
+@article{finnerty1976insiders,
+  title={Insiders and market efficiency},
+  author={Finnerty, Joseph E},
+  journal={The Journal of Finance},
+  volume={31},
+  number={4},
+  pages={1141--1148},
+  year={1976},
+  publisher={Wiley Online Library}
+}
+
+@article{givoly1985insider,
+  title={Insider trading and the exploitation of inside information: Some empirical evidence},
+  author={Givoly, Dan and Palmon, Dan},
+  journal={The Journal of Business},
+  volume={58},
+  number={1},
+  pages={69--87},
+  year={1985},
+  publisher={University of Chicago Press}
+}
+
+@article{damodaran1993insider,
+  title={Insider trading as a signal of private information},
+  author={Damodaran, Aswath and Liu, Crocker H},
+  journal={The Review of Financial Studies},
+  volume={6},
+  number={1},
+  pages={79--119},
+  year={1993},
+  publisher={Oxford University Press}
+}
+
+@article{delbrio2002investigation,
+  title={An investigation of insider trading profits in the Spanish stock market},
+  author={Del Brio, Esther B and Miguel, Alberto and Perote, Javier},
+  journal={The Quarterly Review of Economics and Finance},
+  volume={42},
+  number={1},
+  pages={73--94},
+  year={2002},
+  publisher={Elsevier}
+}
+
+@article{hillier2002trading,
+  title={Are trading bans effective? Exchange regulation and corporate insider transactions around earnings announcements},
+  author={Hillier, David and Marshall, Andrew P},
+  journal={Journal of Corporate Finance},
+  volume={8},
+  number={4},
+  pages={393--410},
+  year={2002},
+  publisher={Elsevier}
+}
+
+@article{gupta2011towards,
+  title={Towards near-real-time detection of insider trading behavior through social networks},
+  author={Gupta, Saurabh and Hossain, Liaquat},
+  journal={Computer Fraud \& Security},
+  volume={2011},
+  number={1},
+  pages={7--16},
+  year={2011},
+  publisher={Elsevier}
+}
+
+@article{james2020machine,
+  title={A machine learning attack on illegal trading},
+  author={James, Robert and Leung, Henry and Prokhorov, Artem},
+  journal={SSRN Electronic Journal},
+  year={2020},
+  doi={10.2139/ssrn.3722391}
+}
+
+@article{lundblad2022detecting,
+  title={Detecting insider trading in the era of big data and machine learning},
+  author={Lundblad, Christian T and Yang, Zhongnan and Zhang, Qiang},
+  journal={SSRN Electronic Journal},
+  year={2022},
+  doi={10.2139/ssrn.4240205}
+}
+
+@article{nicholls2021financial,
+  title={Financial cybercrime: A comprehensive survey of deep learning approaches to tackle the evolving financial crime landscape},
+  author={Nicholls, Jack and Kuppa, Aditya and Le-Khac, Nhien-An},
+  journal={IEEE Access},
+  volume={9},
+  pages={163965--163986},
+  year={2021},
+  publisher={IEEE}
+}
+
+% ===== Causal machine learning (Kaddour et al. 2022 landscape) =====
+% The econometrics->ML shift in causal analysis. CURATED to the slice relevant to the
+% program: deep treatment-effect estimation (P1/P5/P9), the econ->ML framing surveys,
+% proxy/structure-discovery (P2/P12). Deferred: the CS-application tail (causal vision,
+% RL/bandits, recourse, fairness, causal NLP beyond estimation). Map: causal-ml-landscape.md.
+% NOTE: a few (e.g. shalit2017estimating) may be in the full master; dedupe on merge.
+
+@article{kaddour2022causal,
+  title={Causal machine learning: A survey and open problems},
+  author={Kaddour, Jean and Lynch, Aengus and Liu, Qi and Kusner, Matt J and Silva, Ricardo},
+  journal={arXiv preprint arXiv:2206.15475},
+  year={2022}
+}
+
+@article{scholkopf2021towards,
+  title={Toward causal representation learning},
+  author={Sch{\"o}lkopf, Bernhard and Locatello, Francesco and Bauer, Stefan and Ke, Nan Rosemary and Kalchbrenner, Nal and Goyal, Anirudh and Bengio, Yoshua},
+  journal={Proceedings of the IEEE},
+  volume={109},
+  number={5},
+  pages={612--634},
+  year={2021},
+  publisher={IEEE}
+}
+
+@article{scholkopf2019causality,
+  title={Causality for machine learning},
+  author={Sch{\"o}lkopf, Bernhard},
+  journal={arXiv preprint arXiv:1911.10500},
+  year={2019}
+}
+
+@article{pearl2019seven,
+  title={The seven tools of causal inference, with reflections on machine learning},
+  author={Pearl, Judea},
+  journal={Communications of the ACM},
+  volume={62},
+  number={3},
+  pages={54--60},
+  year={2019},
+  publisher={ACM}
+}
+
+@book{peters2017elements,
+  title={Elements of Causal Inference: Foundations and Learning Algorithms},
+  author={Peters, Jonas and Janzing, Dominik and Sch{\"o}lkopf, Bernhard},
+  year={2017},
+  publisher={MIT Press}
+}
+
+@inproceedings{shalit2017estimating,
+  title={Estimating individual treatment effect: generalization bounds and algorithms},
+  author={Shalit, Uri and Johansson, Fredrik D and Sontag, David},
+  booktitle={International Conference on Machine Learning},
+  pages={3076--3085},
+  year={2017},
+  organization={PMLR}
+}
+
+@inproceedings{shi2019adapting,
+  title={Adapting neural networks for the estimation of treatment effects},
+  author={Shi, Claudia and Blei, David and Veitch, Victor},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={32},
+  year={2019}
+}
+
+@inproceedings{louizos2017causal,
+  title={Causal effect inference with deep latent-variable models},
+  author={Louizos, Christos and Shalit, Uri and Mooij, Joris M and Sontag, David and Zemel, Richard and Welling, Max},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={30},
+  year={2017}
+}
+
+@inproceedings{curth2021nonparametric,
+  title={Nonparametric estimation of heterogeneous treatment effects: From theory to learning algorithms},
+  author={Curth, Alicia and van der Schaar, Mihaela},
+  booktitle={International Conference on Artificial Intelligence and Statistics},
+  volume={130},
+  pages={1810--1818},
+  year={2021},
+  organization={PMLR}
+}
+
+@article{kennedy2020optimal,
+  title={Optimal doubly robust estimation of heterogeneous causal effects},
+  author={Kennedy, Edward H},
+  journal={arXiv preprint arXiv:2004.14497},
+  year={2020}
+}
+
+@article{miao2018identifying,
+  title={Identifying causal effects with proxy variables of an unmeasured confounder},
+  author={Miao, Wang and Geng, Zhi and Tchetgen Tchetgen, Eric J},
+  journal={Biometrika},
+  volume={105},
+  number={4},
+  pages={987--993},
+  year={2018},
+  publisher={Oxford University Press}
+}
+
+@inproceedings{zheng2018dags,
+  title={DAGs with NO TEARS: Continuous optimization for structure learning},
+  author={Zheng, Xun and Aragam, Bryon and Ravikumar, Pradeep K and Xing, Eric P},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={31},
+  year={2018}
+}
+
+@inproceedings{yu2019dag,
+  title={DAG-GNN: DAG structure learning with graph neural networks},
+  author={Yu, Yue and Chen, Jie and Gao, Tian and Yu, Mo},
+  booktitle={International Conference on Machine Learning},
+  volume={97},
+  pages={7154--7163},
+  year={2019},
+  organization={PMLR}
+}
+
+@article{vowels2022dya,
+  title={D'ya like DAGs? A survey on structure learning and causal discovery},
+  author={Vowels, Matthew J and Camgoz, Necati Cihan and Bowden, Richard},
+  journal={ACM Computing Surveys},
+  volume={55},
+  number={4},
+  pages={1--36},
+  year={2022},
+  publisher={ACM}
+}
+
+@article{feder2022causal,
+  title={Causal inference in natural language processing: Estimation, prediction, interpretation and beyond},
+  author={Feder, Amir and Keith, Katherine A and Manzoor, Emaad and Pryzant, Reid and Sridhar, Dhanya and Wood-Doughty, Zach and Eisenstein, Jacob and Grimmer, Justin and Reichart, Roi and Roberts, Margaret E and Stewart, Brandon M and Veitch, Victor and Yang, Diyi},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={10},
+  pages={1138--1158},
+  year={2022}
+}
+
+@inproceedings{veitch2021counterfactual,
+  title={Counterfactual invariance to spurious correlations in text classification},
+  author={Veitch, Victor and D'Amour, Alexander and Yadlowsky, Steve and Eisenstein, Jacob},
+  booktitle={Advances in Neural Information Processing Systems},
+  volume={34},
+  year={2021}
+}
+
+@article{zecevic2021relating,
+  title={Relating graph neural networks to structural causal models},
+  author={Ze{\v{c}}evi{\'c}, Matej and Dhami, Devendra Singh and Veli{\v{c}}kovi{\'c}, Petar and Kersting, Kristian},
+  journal={arXiv preprint arXiv:2109.04173},
+  year={2021}
+}
+
+% ===== Financial networks & contagion (theory anchor for P8/P12) =====
+
+@article{elliott2014financial,
+  title={Financial networks and contagion},
+  author={Elliott, Matthew and Golub, Benjamin and Jackson, Matthew O},
+  journal={American Economic Review},
+  volume={104},
+  number={10},
+  pages={3115--3153},
+  year={2014},
+  publisher={American Economic Association}
+}
+
+% ===== Causal-inference foundations & schools (Pearl / ETH Zurich / Oslo-Norway) =====
+
+@article{pearl1995causal,
+  title={Causal diagrams for empirical research},
+  author={Pearl, Judea},
+  journal={Biometrika},
+  volume={82},
+  number={4},
+  pages={669--688},
+  year={1995},
+  publisher={Oxford University Press}
+}
+
+@article{maathuis2009estimating,
+  title={Estimating high-dimensional intervention effects from observational data},
+  author={Maathuis, Marloes H and Kalisch, Markus and B{\"u}hlmann, Peter},
+  journal={The Annals of Statistics},
+  volume={37},
+  number={6A},
+  pages={3133--3164},
+  year={2009},
+  publisher={Institute of Mathematical Statistics}
+}
+
+@article{mogstad2018identification,
+  title={Identification and extrapolation of causal effects with instrumental variables},
+  author={Mogstad, Magne and Torgovitsky, Alexander},
+  journal={Annual Review of Economics},
+  volume={10},
+  pages={577--613},
+  year={2018},
+  publisher={Annual Reviews}
+}
+
+@article{aalen2012causality,
+  title={Causality, mediation and time: a dynamic viewpoint},
+  author={Aalen, Odd O and R{\o}ysland, Kjetil and Gran, Jon Michael and Ledergerber, Bruno},
+  journal={Journal of the Royal Statistical Society Series A},
+  volume={175},
+  number={4},
+  pages={831--861},
+  year={2012},
+  publisher={Oxford University Press}
+}
+
+@article{roysland2011martingale,
+  title={A martingale approach to continuous-time marginal structural models},
+  author={R{\o}ysland, Kjetil},
+  journal={Bernoulli},
+  volume={17},
+  number={3},
+  pages={895--915},
+  year={2011},
+  publisher={Bernoulli Society for Mathematical Statistics and Probability}
+}
+
+@article{stensrud2022separable,
+  title={Separable effects for causal inference in the presence of competing events},
+  author={Stensrud, Mats J and Young, Jessica G and Didelez, Vanessa and Robins, James M and Hern{\'a}n, Miguel A},
+  journal={Journal of the American Statistical Association},
+  volume={117},
+  number={537},
+  pages={175--183},
+  year={2022},
+  publisher={Taylor \& Francis}
+}
+
+% ===== Foundations of BOTH frameworks: potential outcomes + DAG/SCM, and their unification =====
+% Added to cover the potential-outcomes AND graphical/structural-causal-model traditions
+% comprehensively, plus the works that bridge them. NOTE: a few (robins2000marginal,
+% rosenbaum2002observational, cinelli2022crash, elwert2013graphical) may be in the full master;
+% dedupe on merge.
+
+% -- DAG / structural-causal-model school --
+@book{spirtes2000causation,
+  title={Causation, Prediction, and Search},
+  author={Spirtes, Peter and Glymour, Clark and Scheines, Richard},
+  edition={2nd},
+  year={2000},
+  publisher={MIT Press}
+}
+
+@book{glymour2016causal,
+  title={Causal Inference in Statistics: A Primer},
+  author={Glymour, Madelyn and Pearl, Judea and Jewell, Nicholas P},
+  year={2016},
+  publisher={John Wiley \& Sons}
+}
+
+@book{koller2009probabilistic,
+  title={Probabilistic Graphical Models: Principles and Techniques},
+  author={Koller, Daphne and Friedman, Nir},
+  year={2009},
+  publisher={MIT Press}
+}
+
+@book{lauritzen1996graphical,
+  title={Graphical Models},
+  author={Lauritzen, Steffen L},
+  year={1996},
+  publisher={Oxford University Press}
+}
+
+@article{dawid2021decision,
+  title={Decision-theoretic foundations for statistical causality},
+  author={Dawid, Philip},
+  journal={Journal of Causal Inference},
+  volume={9},
+  number={1},
+  pages={39--77},
+  year={2021}
+}
+
+@incollection{bareinboim2022pearl,
+  title={On Pearl's hierarchy and the foundations of causal inference},
+  author={Bareinboim, Elias and Correa, Juan D and Ibeling, Duligur and Icard, Thomas},
+  booktitle={Probabilistic and Causal Inference: The Works of Judea Pearl},
+  pages={507--556},
+  year={2022},
+  publisher={Association for Computing Machinery}
+}
+
+@article{shpitser2008complete,
+  title={Complete identification methods for the causal hierarchy},
+  author={Shpitser, Ilya and Pearl, Judea},
+  journal={Journal of Machine Learning Research},
+  volume={9},
+  pages={1941--1979},
+  year={2008}
+}
+
+@article{perkovic2018complete,
+  title={Complete graphical characterization and construction of adjustment sets in Markov equivalence classes of ancestral graphs},
+  author={Perkovi{\'c}, Emilija and Textor, Johannes and Kalisch, Markus and Maathuis, Marloes H},
+  journal={Journal of Machine Learning Research},
+  volume={18},
+  number={220},
+  pages={1--62},
+  year={2018}
+}
+
+@article{cinelli2022crash,
+  title={A crash course in good and bad controls},
+  author={Cinelli, Carlos and Forney, Andrew and Pearl, Judea},
+  journal={Sociological Methods \& Research},
+  year={2022},
+  publisher={SAGE},
+  note={In press; doi:10.1177/00491241221099552}
+}
+
+@incollection{elwert2013graphical,
+  title={Graphical causal models},
+  author={Elwert, Felix},
+  booktitle={Handbook of Causal Analysis for Social Research},
+  pages={245--273},
+  year={2013},
+  publisher={Springer}
+}
+
+% -- Potential-outcomes completeness --
+@article{rubin2005causal,
+  title={Causal inference using potential outcomes: Design, modeling, decisions},
+  author={Rubin, Donald B},
+  journal={Journal of the American Statistical Association},
+  volume={100},
+  number={469},
+  pages={322--331},
+  year={2005},
+  publisher={Taylor \& Francis}
+}
+
+@book{rosenbaum2002observational,
+  title={Observational Studies},
+  author={Rosenbaum, Paul R},
+  edition={2nd},
+  year={2002},
+  publisher={Springer}
+}
+
+@article{robins2000marginal,
+  title={Marginal structural models and causal inference in epidemiology},
+  author={Robins, James M and Hern{\'a}n, Miguel {\'A} and Brumback, Babette},
+  journal={Epidemiology},
+  volume={11},
+  number={5},
+  pages={550--560},
+  year={2000}
+}
+
+% -- The unification (PO <-> DAG bridge) --
+@techreport{richardson2013single,
+  title={Single World Intervention Graphs (SWIGs): A unification of the counterfactual and graphical approaches to causality},
+  author={Richardson, Thomas S and Robins, James M},
+  institution={Center for Statistics and the Social Sciences, University of Washington},
+  number={128},
+  year={2013}
+}
+
+@article{imbens2020potential,
+  title={Potential outcome and directed acyclic graph approaches to causality: Relevance for empirical practice in economics},
+  author={Imbens, Guido W},
+  journal={Journal of Economic Literature},
+  volume={58},
+  number={4},
+  pages={1129--1179},
+  year={2020},
+  publisher={American Economic Association}
+}
+
+@book{hernan2020causal,
+  title={Causal Inference: What If},
+  author={Hern{\'a}n, Miguel A and Robins, James M},
+  year={2020},
+  publisher={Chapman \& Hall/CRC}
+}
+
+% ---------------------------------------------------------------------------
+% Author's foundational insider works (self-citations) — the empirical base of
+% the twelve-paper program. VERIFY vol/pages/DOI before submission.
+% ---------------------------------------------------------------------------
+@article{neupane2026random,
+  title={A Random Forest Approach to Detect and Identify Unlawful Insider Trading},
+  author={Neupane, Krishna and Griva, Igor},
+  journal={Computational Economics},
+  volume={67},
+  pages={4063--4091},
+  year={2026},
+  note={Open access; published online 2025-06-03},
+  publisher={Springer}
+}
+
+@article{neupane2026explaining,
+  title={Detecting and Explaining Unlawful Insider Trading: A Shapley Value and Causal Forest Approach to Identifying Key Drivers and Causal Relationships},
+  author={Neupane, Krishna and Griva, Igor and Axtell, Robert and Kennedy, William and Kinser, Jason},
+  journal={Computational Economics},
+  year={2026},
+  note={Published online 2026-04-15; volume/pages TBD -- verify},
+  publisher={Springer}
+}
+
+@phdthesis{neupane2025dissertation,
+  title={Identification, Classification and Interpretation of the Covariates Characterizing Unlawful Insider Trading: Comparative Analysis with Machine Learning Techniques},
+  author={Neupane, Krishna},
+  year={2025},
+  school={George Mason University},
+  note={Dissertation director: Igor Griva}
+}
+
+@article{ogburn2014causal,
+  title={Causal Diagrams for Interference},
+  author={Ogburn, Elizabeth L. and VanderWeele, Tyler J.},
+  journal={Statistical Science},
+  volume={29},
+  number={4},
+  pages={559--578},
+  year={2014},
+  publisher={Institute of Mathematical Statistics}
+}
+
+% --- visualization toolchain (for the survey's reproducibility note) ---
+@article{csardi2006igraph,
+  title={The igraph software package for complex network research},
+  author={Csardi, Gabor and Nepusz, Tamas},
+  journal={InterJournal, Complex Systems},
+  volume={1695},
+  number={5},
+  pages={1--9},
+  year={2006}
+}
+
+@article{virtanen2020scipy,
+  title={{SciPy} 1.0: fundamental algorithms for scientific computing in {Python}},
+  author={Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E and others},
+  journal={Nature Methods},
+  volume={17},
+  number={3},
+  pages={261--272},
+  year={2020},
+  publisher={Nature Publishing Group}
+}
+
+@article{hunter2007matplotlib,
+  title={Matplotlib: A 2D graphics environment},
+  author={Hunter, John D.},
+  journal={Computing in Science \& Engineering},
+  volume={9},
+  number={3},
+  pages={90--95},
+  year={2007},
+  publisher={IEEE}
+}
+
+% --- bibliometric / citation-network analysis (for the intro's positioning paragraph) ---
+@article{esmalifalak2025correlation,
+  title={Correlation networks in economics and finance: A review of methodologies and bibliometric analysis},
+  author={Esmalifalak, Hamidreza and Moradi-Motlagh, Amir},
+  journal={Journal of Economic Surveys},
+  volume={39},
+  number={3},
+  pages={1252--1286},
+  year={2025},
+  publisher={Wiley},
+  doi={10.1111/joes.12655}
+}
+
+@article{zupic2015bibliometric,
+  title={Bibliometric methods in management and organization},
+  author={Zupic, Ivan and {\v{C}}ater, Toma{\v{z}}},
+  journal={Organizational Research Methods},
+  volume={18},
+  number={3},
+  pages={429--472},
+  year={2015},
+  publisher={SAGE}
+}
+
+
+% master.bib — the 88 entries the survey cites that live in the user's master bibliography.
+% Reconstructed 2026-11-25 from the pasted master .bib. Concatenate with references.bib for a
+% complete, collision-free bibliography. (This is a SUBSET of the full ~1200-entry master —
+% only the keys survey-network-interference.md actually cites.)
+
+@article{agarwal2024mutli,
+  title={Mutli-Armed Bandits with Network Interference},
+  author={Agarwal, Abhineet and Agarwal, Anish and Masoero, Lorenzo and Whitehouse, Justin},
+  journal={Advances in Neural Information Processing Systems},
+  volume={37},
+  pages={36414--36437},
+  year={2024}
+}
+
+@article{ahern2017information,
+  title={Information networks: Evidence from illegal insider trading tips},
+  author={Ahern, Kenneth R},
+  journal={Journal of Financial Economics},
+  volume={125},
+  number={1},
+  pages={26--47},
+  year={2017},
+  publisher={Elsevier}
+}
+
+@article{ali2023peer,
+  title={Peer effects in financial economics: A literature survey},
+  author={Ali-Rind, Asad and Boubaker, Sabri and Jarjir, Souad Lajili},
+  journal={Research in International Business and Finance},
+  volume={64},
+  pages={101873},
+  year={2023},
+  publisher={Elsevier}
+}
+
+@article{an2015multilevel,
+  title={Multilevel meta network analysis with application to studying network dynamics of network interventions},
+  author={An, Weihua},
+  journal={Social Networks},
+  volume={43},
+  pages={48--56},
+  year={2015},
+  publisher={Elsevier}
+}
+
+@article{an2018causal,
+  title={Causal inference with networked treatment diffusion},
+  author={An, Weihua},
+  journal={Sociological Methodology},
+  volume={48},
+  number={1},
+  pages={152--181},
+  year={2018},
+  publisher={SAGE Publications Sage CA: Los Angeles, CA}
+}
+
+@article{an2022causal,
+  title={Causal network analysis},
+  author={An, Weihua and Beauvile, Roberson and Rosche, Benjamin},
+  journal={Annual Review of Sociology},
+  volume={48},
+  number={1},
+  pages={23--41},
+  year={2022},
+  publisher={Annual Reviews}
+}
+
+@article{antelmi2023survey,
+  title={A survey on hypergraph representation learning},
+  author={Antelmi, Alessia and Cordasco, Gennaro and Polato, Mirko and Scarano, Vittorio and Spagnuolo, Carmine and Yang, Dingqi},
+  journal={ACM Computing Surveys},
+  volume={56},
+  number={1},
+  pages={1--38},
+  year={2023},
+  publisher={ACM New York, NY}
+}
+
+@article{aral2011creating,
+  title={Creating social contagion through viral product design: A randomized trial of peer influence in networks},
+  author={Aral, Sinan and Walker, Dylan},
+  journal={Management science},
+  volume={57},
+  number={9},
+  pages={1623--1639},
+  year={2011},
+  publisher={INFORMS}
+}
+
+@article{arkhangelsky2024causal,
+  title={Causal models for longitudinal and panel data: A survey},
+  author={Arkhangelsky, Dmitry and Imbens, Guido},
+  journal={The Econometrics Journal},
+  volume={27},
+  number={3},
+  pages={C1--C61},
+  year={2024},
+  publisher={Oxford University Press}
+}
+
+@article{aronow2017estimating,
+  title={Estimating average causal effects under general interference, with application to a social network experiment},
+  author={Aronow, Peter M and Samii, Cyrus},
+  journal={The Annals of Applied Statistics},
+  volume={11},
+  number={4},
+  pages={1912--1947},
+  year={2017}
+}
+
+@article{athey2016recursive,
+  title={Recursive partitioning for heterogeneous causal effects},
+  author={Athey, Susan and Imbens, Guido},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={113},
+  number={27},
+  pages={7353--7360},
+  year={2016},
+  publisher={National Acad Sciences}
+}
+
+@article{athey2018exact,
+  title={Exact p-values for network interference},
+  author={Athey, Susan and Eckles, Dean and Imbens, Guido W},
+  journal={Journal of the American Statistical Association},
+  volume={113},
+  number={521},
+  pages={230--240},
+  year={2018},
+  publisher={Taylor \& Francis}
+}
+
+@article{athey2019generalized,
+  title={Generalized random forests},
+  author={Athey, Susan and Tibshirani, Julie and Wager, Stefan},
+  journal={The Annals of Statistics},
+  volume={47},
+  number={2},
+  pages={1148--1178},
+  year={2019}
+}
+
+@article{auerbach2021local,
+  title={The local approach to causal inference under network interference},
+  author={Auerbach, Eric and Tabord-Meehan, Max},
+  journal={arXiv preprint arXiv:2105.03810},
+  year={2021}
+}
+
+@article{bajari2023experimental,
+  title={Experimental design in marketplaces},
+  author={Bajari, Patrick and Burdick, Brian and Imbens, Guido W and Masoero, Lorenzo and McQueen, James and Richardson, Thomas S and Rosen, Ido M},
+  journal={Statistical Science},
+  volume={38},
+  number={3},
+  pages={458--476},
+  year={2023},
+  publisher={Institute of Mathematical Statistics}
+}
+
+@article{ballester2006s,
+  title={Who's who in networks. Wanted: The key player},
+  author={Ballester, Coralio and Calv{\'o}-Armengol, Antoni and Zenou, Yves},
+  journal={Econometrica},
+  volume={74},
+  number={5},
+  pages={1403--1417},
+  year={2006},
+  publisher={Wiley Online Library}
+}
+
+@article{banerjee2024changes,
+  title={Changes in social network structure in response to exposure to formal credit markets},
+  author={Banerjee, Abhijit and Breza, Emily and Chandrasekhar, Arun G and Duflo, Esther and Jackson, Matthew O and Kinnan, Cynthia},
+  journal={Review of Economic Studies},
+  volume={91},
+  number={3},
+  pages={1331--1372},
+  year={2024},
+  publisher={Oxford University Press UK}
+}
+
+@article{basse2018analyzing,
+  title={Analyzing two-stage experiments in the presence of interference},
+  author={Basse, Guillaume and Feller, Avi},
+  journal={Journal of the American Statistical Association},
+  volume={113},
+  number={521},
+  pages={41--55},
+  year={2018},
+  publisher={Taylor \& Francis}
+}
+
+@article{basse2019randomization,
+  title={Randomization tests of causal effects under interference},
+  author={Basse, Guillaume W and Feller, Avi and Toulis, Panos},
+  journal={Biometrika},
+  volume={106},
+  number={2},
+  pages={487--494},
+  year={2019},
+  publisher={Oxford University Press}
+}
+
+@article{battiston2020networks,
+  title={Networks beyond pairwise interactions: Structure and dynamics},
+  author={Battiston, Federico and Cencetti, Giulia and Iacopini, Iacopo and Latora, Vito and Lucas, Maxime and Patania, Alice and Young, Jean-Gabriel and Petri, Giovanni},
+  journal={Physics Reports},
+  volume={874},
+  pages={1--92},
+  year={2020},
+  publisher={Elsevier}
+}
+
+@article{beaman2021can,
+  title={Can network theory-based targeting increase technology adoption?},
+  author={Beaman, Lori and BenYishay, Ariel and Magruder, Jeremy and Mobarak, Ahmed Mushfiq},
+  journal={American Economic Review},
+  volume={111},
+  number={6},
+  pages={1918--1943},
+  year={2021}
+}
+
+@article{benson2016higher,
+  title={Higher-order organization of complex networks},
+  author={Benson, Austin R and Gleich, David F and Leskovec, Jure},
+  journal={Science},
+  volume={353},
+  number={6295},
+  pages={163--166},
+  year={2016},
+  publisher={American Association for the Advancement of Science}
+}
+
+@article{blume2015linear,
+  title={Linear social interactions models},
+  author={Blume, Lawrence E and Brock, William A and Durlauf, Steven N and Jayaraman, Rajshri},
+  journal={Journal of Political Economy},
+  volume={123},
+  number={2},
+  pages={444--496},
+  year={2015},
+  publisher={University of Chicago Press Chicago, IL}
+}
+
+@article{bramoulle2020peer,
+  title={Peer effects in networks: A survey},
+  author={Bramoull{\'e}, Yann and Djebbari, Habiba and Fortin, Bernard},
+  journal={Annual Review of Economics},
+  volume={12},
+  number={1},
+  pages={603--629},
+  year={2020},
+  publisher={Annual Reviews}
+}
+
+@article{brand2023recent,
+  title={Recent developments in causal inference and machine learning},
+  author={Brand, Jennie E and Zhou, Xiang and Xie, Yu},
+  journal={Annual Review of Sociology},
+  volume={49},
+  number={1},
+  pages={81--110},
+  year={2023},
+  publisher={Annual Reviews}
+}
+
+@article{bretto2013hypergraph,
+  title={Hypergraph theory},
+  author={Bretto, Alain},
+  journal={An introduction. Mathematical Engineering. Cham: Springer},
+  volume={1},
+  pages={209--216},
+  year={2013},
+  publisher={Springer}
+}
+
+@article{calvo2009peer,
+  title={Peer effects and social networks in education},
+  author={Calv{\'o}-Armengol, Antoni and Patacchini, Eleonora and Zenou, Yves},
+  journal={The Review of Economic Studies},
+  volume={76},
+  number={4},
+  pages={1239--1267},
+  year={2009},
+  publisher={Wiley-Blackwell}
+}
+
+@article{carrell2013natural,
+  title={From natural variation to optimal policy? The importance of endogenous peer group formation},
+  author={Carrell, Scott E and Sacerdote, Bruce I and West, James E},
+  journal={Econometrica},
+  volume={81},
+  number={3},
+  pages={855--882},
+  year={2013},
+  publisher={Wiley Online Library}
+}
+
+@techreport{chernozhukov2018generic,
+  title={Generic machine learning inference on heterogeneous treatment effects in randomized experiments, with an application to immunization in India},
+  author={Chernozhukov, Victor and Demirer, Mert and Duflo, Esther and Fernandez-Val, Ivan},
+  year={2018},
+  institution={National Bureau of Economic Research}
+}
+
+@article{chernozhukov2024applied,
+  title={Applied causal inference powered by ML and AI},
+  author={Chernozhukov, Victor and Hansen, Christian and Kallus, Nathan and Spindler, Martin and Syrgkanis, Vasilis},
+  journal={arXiv preprint arXiv:2403.02467},
+  year={2024}
+}
+
+@article{contrerasharold2025insidersinformation,
+  title={Insiders' information advantage: Evidence from competition with short sellers},
+  author={Contreras, Harold and Fidrmuc, Jana and Kozhan, Roman},
+  journal={Journal of Financial and Quantitative Analysis},
+  pages={1--60},
+  year={2025}
+}
+
+@article{cox1958planning,
+  title={Planning of experiments},
+  author={Cox, David Roxbee},
+  year={1958},
+  publisher={Wiley}
+}
+
+@article{crepon2013labor,
+  title={Do labor market policies have displacement effects? Evidence from a clustered randomized experiment},
+  author={Cr{\'e}pon, Bruno and Duflo, Esther and Gurgand, Marc and Rathelot, Roland and Zamora, Philippe},
+  journal={The Quarterly Journal of Economics},
+  volume={128},
+  number={2},
+  pages={531--580},
+  year={2013},
+  publisher={MIT Press}
+}
+
+@misc{dasaratha2026networkinterventionstargetingagents,
+  title={Network Interventions: Targeting Agents or Targeting Links?},
+  author={Dasaratha, Krishna and Shah, Anant},
+  year={2026},
+  eprint={2602.12897},
+  archivePrefix={arXiv},
+  primaryClass={econ.TH}
+}
+
+@article{de2020social,
+  title={Social contagion models on hypergraphs},
+  author={de Arruda, Guilherme Ferraz and Petri, Giovanni and Moreno, Yamir},
+  journal={Physical Review Research},
+  volume={2},
+  number={2},
+  pages={023032},
+  year={2020},
+  publisher={APS}
+}
+
+@incollection{epple2011peer,
+  title={Peer effects in education: A survey of the theory and evidence},
+  author={Epple, Dennis and Romano, Richard E},
+  journal={Handbook of social economics},
+  volume={1},
+  pages={1053--1163},
+  year={2011},
+  publisher={Elsevier}
+}
+
+@article{galeotti2020targeting,
+  title={Targeting interventions in networks},
+  author={Galeotti, Andrea and Golub, Benjamin and Goyal, Sanjeev},
+  journal={Econometrica},
+  volume={88},
+  number={6},
+  pages={2445--2471},
+  year={2020},
+  publisher={Wiley Online Library}
+}
+
+@article{gao2023causal,
+  title={Causal inference in network experiments: regression-based analysis and design-based properties},
+  author={Gao, Mengsi and Ding, Peng},
+  journal={arXiv preprint arXiv:2309.07476},
+  year={2023}
+}
+
+@article{glaeser1996crime,
+  title={Crime and social interactions},
+  author={Glaeser, Edward L and Sacerdote, Bruce and Scheinkman, Jose A},
+  journal={The Quarterly Journal of Economics},
+  volume={111},
+  number={2},
+  pages={507--548},
+  year={1996},
+  publisher={MIT Press}
+}
+
+@article{goergen2019insider,
+  title={Insider trading and networked directors},
+  author={Goergen, Marc and Renneboog, Luc and Zhao, Yang},
+  journal={Journal of Corporate Finance},
+  volume={56},
+  pages={152--175},
+  year={2019},
+  publisher={Elsevier}
+}
+
+@article{graham2008identifying,
+  title={Identifying social interactions through conditional variance restrictions},
+  author={Graham, Bryan S},
+  journal={Econometrica},
+  volume={76},
+  number={3},
+  pages={643--660},
+  year={2008},
+  publisher={Wiley Online Library}
+}
+
+@article{grennan2019dividend,
+  title={Dividend payments as a response to peer influence},
+  author={Grennan, Jillian},
+  journal={Journal of Financial Economics},
+  volume={131},
+  number={3},
+  pages={549--570},
+  year={2019},
+  publisher={Elsevier}
+}
+
+@article{halloran1995causal,
+  title={Causal inference in infectious diseases},
+  author={Halloran, M Elizabeth and Struchiner, Claudio J},
+  journal={Epidemiology},
+  pages={142--151},
+  year={1995},
+  publisher={JSTOR}
+}
+
+@article{holland1986statistics,
+  title={Statistics and Causal Inference},
+  author={Holland, Paul W},
+  journal={Journal of the American Statistical Association},
+  volume={81},
+  number={396},
+  pages={945--960},
+  year={1986},
+  publisher={Taylor \& Francis}
+}
+
+@article{hong2006evaluating,
+  title={Evaluating kindergarten retention policy: A case study of causal inference for multilevel observational data},
+  author={Hong, Guanglei and Raudenbush, Stephen W},
+  journal={Journal of the American Statistical Association},
+  volume={101},
+  number={475},
+  pages={901--910},
+  year={2006},
+  publisher={Taylor \& Francis}
+}
+
+@article{hudgens2008toward,
+  title={Toward causal inference with interference},
+  author={Hudgens, Michael G and Halloran, M Elizabeth},
+  journal={Journal of the American Statistical Association},
+  volume={103},
+  number={482},
+  pages={832--842},
+  year={2008},
+  publisher={Taylor \& Francis}
+}
+
+@article{imai2021causal,
+  title={Causal inference with interference and noncompliance in two-stage randomized experiments},
+  author={Imai, Kosuke and Jiang, Zhichao and Malani, Anup},
+  journal={Journal of the American Statistical Association},
+  volume={116},
+  number={534},
+  pages={632--644},
+  year={2021},
+  publisher={Taylor \& Francis}
+}
+
+@article{imbens2024causal,
+  title={Causal inference in the social sciences},
+  author={Imbens, Guido W},
+  journal={Annual Review of Statistics and Its Application},
+  volume={11},
+  year={2024},
+  publisher={Annual Reviews}
+}
+
+@article{johari2022experimental,
+  title={Experimental design in two-sided platforms: An analysis of bias},
+  author={Johari, Ramesh and Li, Hannah and Liskovich, Inessa and Weintraub, Gabriel Y},
+  journal={Management Science},
+  volume={68},
+  number={10},
+  pages={7069--7089},
+  year={2022},
+  publisher={INFORMS}
+}
+
+@inproceedings{kim2024survey,
+  title={A survey on hypergraph neural networks: an in-depth and step-by-step guide},
+  author={Kim, Sunwoo and Lee, Soo Yong and Gao, Yue and Antelmi, Alessia and Polato, Mirko and Shin, Kijung},
+  booktitle={Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+  pages={6534--6544},
+  year={2024}
+}
+
+@article{konig2019rnetworks,
+  title={R\&D networks: Theory, empirics, and policy implications},
+  author={K{\"o}nig, Michael D and Liu, Xiaodong and Zenou, Yves},
+  journal={Review of Economics and Statistics},
+  volume={101},
+  number={3},
+  pages={476--491},
+  year={2019},
+  publisher={MIT Press}
+}
+
+@article{kulkarni2017network,
+  title={Network-based anomaly detection for insider trading},
+  author={Kulkarni, Adarsh and Mani, Priya and Domeniconi, Carlotta},
+  journal={arXiv preprint arXiv:1702.05809},
+  year={2017}
+}
+
+@article{leary2014peer,
+  title={Do peer firms affect corporate financial policy?},
+  author={Leary, Mark T and Roberts, Michael R},
+  journal={The Journal of Finance},
+  volume={69},
+  number={1},
+  pages={139--178},
+  year={2014},
+  publisher={Wiley Online Library}
+}
+
+@article{lee2025survey,
+  title={A survey on hypergraph mining: Patterns, tools, and generators},
+  author={Lee, Geon and Bu, Fanchen and Eliassi-Rad, Tina and Shin, Kijung},
+  journal={ACM Computing Surveys},
+  volume={57},
+  number={8},
+  pages={1--36},
+  year={2025},
+  publisher={ACM New York, NY}
+}
+
+@article{leung2020treatment,
+  title={Treatment and spillover effects under network interference},
+  author={Leung, Michael P},
+  journal={Review of Economics and Statistics},
+  volume={102},
+  number={2},
+  pages={368--380},
+  year={2020},
+  publisher={MIT Press}
+}
+
+@article{leung2022causal,
+  title={Causal inference under approximate neighborhood interference},
+  author={Leung, Michael P},
+  journal={Econometrica},
+  volume={90},
+  number={1},
+  pages={267--293},
+  year={2022},
+  publisher={Wiley Online Library}
+}
+
+@article{liu2022regression,
+  title={Regression-based negative control of homophily in dyadic peer effect analysis},
+  author={Liu, Lan and Tchetgen Tchetgen, Eric},
+  journal={Biometrics},
+  volume={78},
+  number={2},
+  pages={668--678},
+  year={2022},
+  publisher={Wiley Online Library}
+}
+
+@article{lotito2022higher,
+  title={Higher-order motif analysis in hypergraphs},
+  author={Lotito, Quintino Francesco and Musciotto, Federico and Montresor, Alberto and Battiston, Federico},
+  journal={Communications Physics},
+  volume={5},
+  number={1},
+  pages={79},
+  year={2022},
+  publisher={Nature Publishing Group UK London}
+}
+
+@inproceedings{ma2021causal,
+  title={Causal inference under networked interference and intervention policy enhancement},
+  author={Ma, Yunpu and Tresp, Volker},
+  booktitle={International Conference on Artificial Intelligence and Statistics},
+  pages={3700--3708},
+  year={2021},
+  organization={PMLR}
+}
+
+@inproceedings{ma2022learning,
+  title={Learning causal effects on hypergraphs},
+  author={Ma, Jing and Wan, Mengting and Yang, Longqi and Li, Jundong and Hecht, Brent and Teevan, Jaime},
+  booktitle={Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+  pages={1202--1212},
+  year={2022}
+}
+
+@article{manski1993identification,
+  title={Identification problems in the social sciences},
+  author={Manski, Charles F},
+  journal={Sociological methodology},
+  pages={1--56},
+  year={1993},
+  publisher={JSTOR}
+}
+
+@article{manski1993identificationendogenous,
+  title={Identification of endogenous social effects: The reflection problem},
+  author={Manski, Charles F},
+  journal={The Review of Economic Studies},
+  volume={60},
+  number={3},
+  pages={531--542},
+  year={1993},
+  publisher={Wiley-Blackwell}
+}
+
+@article{manski2013identification,
+  title={Identification of treatment response with social interactions},
+  author={Manski, Charles F},
+  journal={The Econometrics Journal},
+  volume={16},
+  number={1},
+  pages={S1--S23},
+  year={2013},
+  publisher={Oxford University Press Oxford, UK}
+}
+
+@article{mcfowland2023estimating,
+  title={Estimating causal peer influence in homophilous social networks by inferring latent locations},
+  author={McFowland III, Edward and Shalizi, Cosma Rohilla},
+  journal={Journal of the American Statistical Association},
+  volume={118},
+  number={541},
+  pages={707--718},
+  year={2023},
+  publisher={Taylor \& Francis}
+}
+
+@article{miguel2004worms,
+  title={Worms: identifying impacts on education and health in the presence of treatment externalities},
+  author={Miguel, Edward and Kremer, Michael},
+  journal={Econometrica},
+  volume={72},
+  number={1},
+  pages={159--217},
+  year={2004},
+  publisher={Wiley Online Library}
+}
+
+@book{neyman1923selection,
+  title={A selection of early statistical papers of J. Neyman},
+  author={Neyman, Jerzy},
+  year={1923},
+  publisher={Univ of California Press}
+}
+
+@article{ogburn2024causal,
+  title={Causal inference for social network data},
+  author={Ogburn, Elizabeth L and Sofrygin, Oleg and Diaz, Ivan and Van der Laan, Mark J},
+  journal={Journal of the American Statistical Association},
+  volume={119},
+  number={545},
+  pages={597--611},
+  year={2024},
+  publisher={Taylor \& Francis}
+}
+
+@article{pouget2019testing,
+  title={Testing for arbitrary interference on experimentation platforms},
+  author={Pouget-Abadie, Jean and Saint-Jacques, Guillaume and Saveski, Martin and Duan, Weitao and Ghosh, Souvik and Xu, Ya and Airoldi, Edoardo M},
+  journal={Biometrika},
+  volume={106},
+  number={4},
+  pages={929--940},
+  year={2019},
+  publisher={Oxford University Press}
+}
+
+@article{prina2015banking,
+  title={Banking the poor via savings accounts: Evidence from a field experiment},
+  author={Prina, Silvia},
+  journal={Journal of development economics},
+  volume={115},
+  pages={16--31},
+  year={2015},
+  publisher={Elsevier}
+}
+
+@inproceedings{rayes2019exploring,
+  title={Exploring Insider Trading Within Hypernetworks},
+  author={Rayes, Jad and Mani, Priya},
+  booktitle={Data Science--Analytics and Applications: Proceedings of the 2nd International Data Science Conference--iDSC2019},
+  pages={15--20},
+  year={2019},
+  organization={Springer}
+}
+
+@article{rosenbaum2007interference,
+  title={Interference between units in randomized experiments},
+  author={Rosenbaum, Paul R},
+  journal={Journal of the American Statistical Association},
+  volume={102},
+  number={477},
+  pages={191--200},
+  year={2007},
+  publisher={Taylor \& Francis}
+}
+
+@article{rubin1974estimating,
+  title={Estimating causal effects of treatments in randomized and nonrandomized studies.},
+  author={Rubin, Donald B},
+  journal={Journal of educational Psychology},
+  volume={66},
+  number={5},
+  pages={688},
+  year={1974},
+  publisher={American Psychological Association}
+}
+
+@article{sacerdote2001peer,
+  title={Peer effects with random assignment: results for Dartmouth roommates},
+  author={Sacerdote, Bruce},
+  journal={The Quarterly Journal of Economics},
+  volume={116},
+  number={2},
+  pages={681--704},
+  year={2001},
+  publisher={MIT Press}
+}
+
+@article{savje2021average,
+  title={Average treatment effects in the presence of unknown interference},
+  author={S{\"a}vje, Fredrik and Aronow, Peter and Hudgens, Michael},
+  journal={Annals of statistics},
+  volume={49},
+  number={2},
+  pages={673},
+  year={2021}
+}
+
+@article{savje2024causal,
+  title={Causal inference with misspecified exposure mappings: separating definitions and assumptions},
+  author={S{\"a}vje, Fredrik},
+  journal={Biometrika},
+  volume={111},
+  number={1},
+  pages={1--15},
+  year={2024},
+  publisher={Oxford University Press}
+}
+
+@article{shalizi2011homophily,
+  title={Homophily and contagion are generically confounded in observational social network studies},
+  author={Shalizi, Cosma Rohilla and Thomas, Andrew C},
+  journal={Sociological methods \& research},
+  volume={40},
+  number={2},
+  pages={211--239},
+  year={2011},
+  publisher={Sage Publications Sage CA: Los Angeles, CA}
+}
+
+@article{sobel2006randomized,
+  title={What do randomized studies of housing mobility demonstrate? Causal inference in the face of interference},
+  author={Sobel, Michael E},
+  journal={Journal of the American Statistical Association},
+  volume={101},
+  number={476},
+  pages={1398--1407},
+  year={2006},
+  publisher={Taylor \& Francis}
+}
+
+@article{struchiner1990behaviour,
+  title={The behaviour of common measures of association used to assess a vaccination programme under complex disease transmission patterns---a computer simulation study of malaria vaccines},
+  author={Struchiner, Claudio J and Halloran, Mary Elizabeth and Robins, James M and Spielman, Andrew},
+  journal={International journal of epidemiology},
+  volume={19},
+  number={1},
+  pages={187--196},
+  year={1990},
+  publisher={Oxford University Press}
+}
+
+@article{tamersoy2014large,
+  title={Large-scale insider trading analysis: patterns and discoveries},
+  author={Tamersoy, Acar and Khalil, Elias and Xie, Bo and Lenkey, Stephen L and Routledge, Bryan R and Chau, Duen Horng and Navathe, Shamkant B},
+  journal={Social Network Analysis and Mining},
+  volume={4},
+  pages={1--17},
+  year={2014},
+  publisher={Springer}
+}
+
+@article{tchetgen2012causal,
+  title={On causal inference in the presence of interference},
+  author={Tchetgen, Eric J Tchetgen and VanderWeele, Tyler J},
+  journal={Statistical methods in medical research},
+  volume={21},
+  number={1},
+  pages={55--75},
+  year={2012},
+  publisher={SAGE Publications Sage UK: London, England}
+}
+
+@inproceedings{ugander2013graph,
+  title={Graph cluster randomization: Network exposure to multiple universes},
+  author={Ugander, Johan and Karrer, Brian and Backstrom, Lars and Kleinberg, Jon},
+  booktitle={Proceedings of the 19th ACM SIGKDD international conference on Knowledge discovery and data mining},
+  pages={329--337},
+  year={2013}
+}
+
+@article{van2014causal,
+  title={Causal inference for a population of causally connected units},
+  author={Van der Laan, Mark J},
+  journal={Journal of Causal Inference},
+  volume={2},
+  number={1},
+  pages={13--74},
+  year={2014},
+  publisher={De Gruyter}
+}
+
+@article{vanderweele2013social,
+  title={Social networks and causal inference},
+  author={VanderWeele, Tyler J and An, Weihua},
+  journal={Handbook of causal analysis for social research},
+  pages={353--374},
+  year={2013},
+  publisher={Springer}
+}
+
+@article{vanderweele2015interference,
+  title={Interference and sensitivity analysis},
+  author={VanderWeele, Tyler J and Tchetgen, Eric J Tchetgen and Halloran, M Elizabeth},
+  journal={Statistical science},
+  volume={29},
+  number={4},
+  pages={687},
+  year={2015}
+}
+
+@misc{wager2024causal,
+  title={Causal inference: A statistical learning approach},
+  author={Wager, Stefan},
+  year={2024},
+  publisher={Technical report, Stanford University}
+}
+
+@article{wasserman1996logit,
+  title={Logit models and logistic regressions for social networks: I. An introduction to Markov graphs and p},
+  author={Wasserman, Stanley and Pattison, Philippa},
+  journal={Psychometrika},
+  volume={61},
+  number={3},
+  pages={401--425},
+  year={1996},
+  publisher={Springer-Verlag}
+}
+
+@article{wilkins2024model,
+  title={Model-Based Inference and Experimental Design for Interference Using Partial Network Data},
+  author={Wilkins Reeves, Steven and Lubold, Shane and Chandrasekhar, Arun G and McCormick, Tyler H},
+  journal={arXiv e-prints},
+  pages={arXiv--2406},
+  year={2024}
+}
+
+@inproceedings{yuan2021causal,
+  title={Causal network motifs: Identifying heterogeneous spillover effects in A/B tests},
+  author={Yuan, Yuan and Altenburger, Kristen and Kooti, Farshad},
+  booktitle={Proceedings of the Web Conference 2021},
+  pages={3359--3370},
+  year={2021}
+}
+
+% ===== Additional master entries cited by P1-P12 (portfolio compile set) =====
+% The [master]-only keys referenced in the P-files' Shared-corpus anchors, reconstructed
+% from the full master so the whole portfolio compiles on-disk (not just the survey).
+
+@article{goldsmith2013social,
+  title={Social networks and the identification of peer effects},
+  author={Goldsmith-Pinkham, Paul and Imbens, Guido W},
+  journal={Journal of Business \& Economic Statistics},
+  volume={31},
+  number={3},
+  pages={253--264},
+  year={2013},
+  publisher={Taylor \& Francis}
+}
+
+@article{de2010identification,
+  title={Identification of social interactions through partially overlapping peer groups},
+  author={De Giorgi, Giacomo and Pellizzari, Michele and Redaelli, Silvia},
+  journal={American Economic Journal: Applied Economics},
+  volume={2},
+  number={2},
+  pages={241--275},
+  year={2010},
+  publisher={American Economic Association}
+}
+
+@article{huang2023temporal,
+  title={Temporal graph benchmark for machine learning on temporal graphs},
+  author={Huang, Shenyang and Poursafaei, Farimah and Danovitch, Jacob and Fey, Matthias and Hu, Weihua and Rossi, Emanuele and Leskovec, Jure and Bronstein, Michael and Rabusseau, Guillaume and Rabbany, Reihaneh},
+  journal={Advances in Neural Information Processing Systems},
+  volume={36},
+  pages={2056--2073},
+  year={2023}
+}
+
+@inproceedings{rossi2024edge,
+  title={Edge directionality improves learning on heterophilic graphs},
+  author={Rossi, Emanuele and Charpentier, Bertrand and Di Giovanni, Francesco and Frasca, Fabrizio and G{\"u}nnemann, Stephan and Bronstein, Michael M},
+  booktitle={Learning on Graphs Conference},
+  pages={25--1},
+  year={2024},
+  organization={PMLR}
+}
+
+@article{luan2024heterophilic,
+  title={The heterophilic graph learning handbook: Benchmarks, models, theoretical analysis, applications and challenges},
+  author={Luan, Sitao and Hua, Chenqing and Lu, Qincheng and Ma, Liheng and Wu, Lirong and Wang, Xinyu and Xu, Minkai and Chang, Xiao-Wen and Precup, Doina and Ying, Rex and others},
+  journal={arXiv preprint arXiv:2407.09618},
+  year={2024}
+}
+
+@inproceedings{melnychuk2022causal,
+  title={Causal transformer for estimating counterfactual outcomes},
+  author={Melnychuk, Valentyn and Frauen, Dennis and Feuerriegel, Stefan},
+  booktitle={International Conference on Machine Learning},
+  pages={15293--15329},
+  year={2022},
+  organization={PMLR}
+}
+
+@inproceedings{adhikari2025exposure,
+  title={Exposure Mapping Function Learning for Peer Effect Estimation},
+  author={Adhikari, Shishir and Medya, Sourav and Zheleva, Elena},
+  booktitle={AAAI 2025 Workshop on Artificial Intelligence with Causal Techniques},
+  year={2025}
+}
+
+@article{kyle1985continuous,
+  title={Continuous auctions and insider trading},
+  author={Kyle, Albert S},
+  journal={Econometrica},
+  volume={53},
+  number={6},
+  pages={1315--1335},
+  year={1985},
+  publisher={JSTOR}
+}
+
+@article{larcker2021gaming,
+  title={Gaming the System: Three 'Red Flags' of Potential 10b5-1 Abuse},
+  author={Larcker, David F and Levy, Bradford and Quinn, Phillip J and Tayan, Brian and Taylor, Daniel J},
+  journal={Rock Center for Corporate Governance at Stanford University Working Paper},
+  year={2021}
+}
+
+@article{huddart2001public,
+  title={Public disclosure and dissimulation of insider trades},
+  author={Huddart, Steven and Hughes, John S and Levine, Carolyn B},
+  journal={Econometrica},
+  volume={69},
+  number={3},
+  pages={665--681},
+  year={2001},
+  publisher={Wiley Online Library}
+}
+
+@article{wager2018estimation,
+  title={Estimation and inference of heterogeneous treatment effects using random forests},
+  author={Wager, Stefan and Athey, Susan},
+  journal={Journal of the American Statistical Association},
+  volume={113},
+  number={523},
+  pages={1228--1242},
+  year={2018},
+  publisher={Taylor \& Francis}
+}
+
+@article{nie2021quasi,
+  title={Quasi-oracle estimation of heterogeneous treatment effects},
+  author={Nie, Xinkun and Wager, Stefan},
+  journal={Biometrika},
+  volume={108},
+  number={2},
+  pages={299--319},
+  year={2021},
+  publisher={Oxford University Press}
+}
+
+@article{kunzel2019metalearners,
+  title={Metalearners for estimating heterogeneous treatment effects using machine learning},
+  author={K{\"u}nzel, S{\"o}ren R and Sekhon, Jasjeet S and Bickel, Peter J and Yu, Bin},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={116},
+  number={10},
+  pages={4156--4165},
+  year={2019},
+  publisher={National Acad Sciences}
+}
+
+@article{kennedy2017non,
+  title={Non-parametric methods for doubly robust estimation of continuous treatment effects},
+  author={Kennedy, Edward H and Ma, Zongming and McHugh, Matthew D and Small, Dylan S},
+  journal={Journal of the Royal Statistical Society Series B: Statistical Methodology},
+  volume={79},
+  number={4},
+  pages={1229--1245},
+  year={2017},
+  publisher={Oxford University Press}
+}
+
+@article{athey2021policy,
+  title={Policy learning with observational data},
+  author={Athey, Susan and Wager, Stefan},
+  journal={Econometrica},
+  volume={89},
+  number={1},
+  pages={133--161},
+  year={2021},
+  publisher={Wiley Online Library}
+}
+
+@article{franzen2013effect,
+  title={The effect of Sarbanes-Oxley on the timely disclosure of restricted stock trading},
+  author={Franzen, Laurel and Li, Xu and Vargus, Mark E},
+  journal={Research in Accounting Regulation},
+  volume={25},
+  number={1},
+  pages={47--52},
+  year={2013},
+  publisher={Elsevier}
+}
+
+@article{fama1993common,
+  title={Common risk factors in the returns on stocks and bonds},
+  author={Fama, Eugene F and French, Kenneth R},
+  journal={Journal of Financial Economics},
+  volume={33},
+  number={1},
+  pages={3--56},
+  year={1993},
+  publisher={Elsevier}
+}
+
+@article{carhart1997persistence,
+  title={On persistence in mutual fund performance},
+  author={Carhart, Mark M},
+  journal={The Journal of Finance},
+  volume={52},
+  number={1},
+  pages={57--82},
+  year={1997},
+  publisher={Wiley Online Library}
+}
+
+@article{lakonishok2001insider,
+  title={Are insider trades informative?},
+  author={Lakonishok, Josef and Lee, Inmoo},
+  journal={The Review of Financial Studies},
+  volume={14},
+  number={1},
+  pages={79--111},
+  year={2001},
+  publisher={Oxford University Press}
+}
+
+@article{seyhun1986insiders,
+  title={Insiders' profits, costs of trading, and market efficiency},
+  author={Seyhun, H Nejat},
+  journal={Journal of Financial Economics},
+  volume={16},
+  number={2},
+  pages={189--212},
+  year={1986},
+  publisher={Elsevier}
+}
+
+@article{cohen2008small,
+  title={The small world of investing: Board connections and mutual fund returns},
+  author={Cohen, Lauren and Frazzini, Andrea and Malloy, Christopher},
+  journal={Journal of Political Economy},
+  volume={116},
+  number={5},
+  pages={951--979},
+  year={2008},
+  publisher={University of Chicago Press}
+}
+
+@article{ozsoylev2011asset,
+  title={Asset pricing in large information networks},
+  author={Ozsoylev, Han N and Walden, Johan},
+  journal={Journal of Economic Theory},
+  volume={146},
+  number={6},
+  pages={2252--2280},
+  year={2011},
+  publisher={Elsevier}
+}
+
+@article{hong2005thy,
+  title={Thy neighbor's portfolio: Word-of-mouth effects in the holdings and trades of money managers},
+  author={Hong, Harrison and Kubik, Jeffrey D and Stein, Jeremy C},
+  journal={The Journal of Finance},
+  volume={60},
+  number={6},
+  pages={2801--2824},
+  year={2005},
+  publisher={Wiley Online Library}
+}
+
+@article{andrei2017information,
+  title={Information percolation, momentum and reversal},
+  author={Andrei, Daniel and Cujean, Julien},
+  journal={Journal of Financial Economics},
+  volume={123},
+  number={3},
+  pages={617--645},
+  year={2017},
+  publisher={Elsevier}
+}
+
+@article{huddart2007information,
+  title={Information asymmetry and cross-sectional variation in insider trading},
+  author={Huddart, Steven J and Ke, Bin},
+  journal={Contemporary Accounting Research},
+  volume={24},
+  number={1},
+  pages={195--232},
+  year={2007},
+  publisher={Wiley Online Library}
+}
+
+@article{cohen2012decoding,
+  title={Decoding inside information},
+  author={Cohen, Lauren and Malloy, Christopher and Pomorski, Lukasz},
+  journal={The Journal of Finance},
+  volume={67},
+  number={3},
+  pages={1009--1043},
+  year={2012},
+  publisher={Wiley Online Library}
+}
+
+@article{cohen2020lazy,
+  title={Lazy prices},
+  author={Cohen, Lauren and Malloy, Christopher and Nguyen, Quoc},
+  journal={The Journal of Finance},
+  volume={75},
+  number={3},
+  pages={1371--1415},
+  year={2020},
+  publisher={Wiley Online Library}
+}
+
+@article{verrecchia2006redacted,
+  title={Redacted disclosure},
+  author={Verrecchia, Robert E and Weber, Joseph},
+  journal={Journal of Accounting Research},
+  volume={44},
+  number={4},
+  pages={791--814},
+  year={2006},
+  publisher={Wiley Online Library}
+}
+
+@article{blankespoor2020disclosure,
+  title={Disclosure processing costs, investors' information choice, and equity market outcomes: A review},
+  author={Blankespoor, Elizabeth and deHaan, Ed and Marinovic, Ivan},
+  journal={Journal of Accounting and Economics},
+  volume={70},
+  number={2-3},
+  pages={101344},
+  year={2020},
+  publisher={Elsevier}
+}
+
+@book{jackson2008social,
+  title={Social and economic networks},
+  author={Jackson, Matthew O},
+  year={2008},
+  publisher={Princeton University Press}
+}
+
+% ===== Housekeeping: graph-node keys now backed on-disk =====
+
+@article{manski2000economic,
+  title={Economic analysis of social interactions},
+  author={Manski, Charles F},
+  journal={Journal of Economic Perspectives},
+  volume={14},
+  number={3},
+  pages={115--136},
+  year={2000},
+  publisher={American Economic Association}
+}
+
+@incollection{aronow2021spillover,
+  title={Spillover effects in experimental data},
+  author={Aronow, Peter M and Eckles, Dean and Samii, Cyrus and Zonszein, Stephanie},
+  booktitle={Advances in Experimental Political Science},
+  pages={289--319},
+  year={2021},
+  publisher={Cambridge University Press}
+}
+
+@book{imbens2015causal,
+  title={Causal Inference in Statistics, Social, and Biomedical Sciences: An Introduction},
+  author={Imbens, Guido W and Rubin, Donald B},
+  year={2015},
+  publisher={Cambridge University Press}
+}
+
+
+% p09-detection.bib — ML/DL insider-trading & market-manipulation DETECTION baseline for P9.
+% ---------------------------------------------------------------------------
+% The detection-method literature deferred from the causal survey (reviewed by
+% Priyadarshi & Kumar 2024, J. Comput. Soc. Sci.). This is P9's prediction/anomaly-detection
+% baseline — NOT the causal-interference survey's bibliography.
+%
+% USAGE: for P9, compile with references.bib + master.bib + this file.
+% CAVEAT: a few entries may already exist in the full ~1200-entry master (e.g., Fama EMH
+% classics were intentionally left out to avoid collisions) — dedupe on merge. Transcribed
+% from the Priyadarshi-Kumar reference list; spot-check vols/pages/DOIs.
+% ---------------------------------------------------------------------------
+
+% ===== Supervised / unsupervised ML manipulation detection =====
+
+@article{zare2021agent,
+  title={An agent-based model and detect price manipulation based on intraday transaction data with simulation},
+  author={Zare, Mohammad and Naghshineh, Omid and Salavati, Erfan and Mohammadpour, Adel},
+  journal={Applied Economics},
+  volume={53},
+  number={43},
+  pages={4931--4949},
+  year={2021},
+  publisher={Taylor \& Francis}
+}
+
+@inproceedings{cao2014detecting,
+  title={Detecting price manipulation in the financial market},
+  author={Cao, Yi and Li, Yuhua and Coleman, Sonya and Belatreche, Ammar and McGinnity, Thomas Martin},
+  booktitle={2014 IEEE Conference on Computational Intelligence for Financial Engineering \& Economics (CIFEr)},
+  pages={77--84},
+  year={2014},
+  organization={IEEE}
+}
+
+@inproceedings{golmohammadi2014detecting,
+  title={Detecting stock market manipulation using supervised learning algorithms},
+  author={Golmohammadi, Koosha and Zaiane, Osmar R and D{\'\i}az, David},
+  booktitle={2014 International Conference on Data Science and Advanced Analytics (DSAA)},
+  pages={435--441},
+  year={2014},
+  organization={IEEE}
+}
+
+@article{ogut2009detecting,
+  title={Detecting stock-price manipulation in an emerging market: The case of Turkey},
+  author={{\"O}{\u{g}}{\"u}t, Hulisi and Do{\u{g}}anay, M Mete and Akta{\c{s}}, Ramazan},
+  journal={Expert Systems with Applications},
+  volume={36},
+  number={9},
+  pages={11944--11949},
+  year={2009},
+  publisher={Elsevier}
+}
+
+@article{uslu2022machine,
+  title={A machine learning approach to detection of trade-based manipulations in Borsa Istanbul},
+  author={Uslu, N Ceran and Akal, Fatih},
+  journal={Computational Economics},
+  volume={60},
+  number={1},
+  pages={25--45},
+  year={2022},
+  publisher={Springer}
+}
+
+@inproceedings{zaborovskaya2019possibilities,
+  title={Possibilities of preventing manipulative transactions on the stock market in the conditions of new industrialization},
+  author={Zaborovskaya, Alena and Zaborovskiy, Vsevolod and Pletnev, Konstantin},
+  booktitle={2nd International Scientific Conference on New Industrialization (SICNI 2018)},
+  pages={154--160},
+  year={2019},
+  organization={Atlantis Press}
+}
+
+@inproceedings{sridhar2020detection,
+  title={Detection of market manipulation using ensemble neural networks},
+  author={Sridhar, Sashank and Mootha, Sowmya and Subramanian, Siddarth},
+  booktitle={2020 International Conference on Intelligent Systems and Computer Vision (ISCV)},
+  pages={1--8},
+  year={2020},
+  organization={IEEE}
+}
+
+@inproceedings{kasgari2019price,
+  title={Price manipulation fraud detection by intelligent visual fraud surveillance system},
+  author={Kasgari, Abbas Bagheri and Taghavifard, Mohammad Taghi and Kharazi, Shaban Gholampour},
+  booktitle={2019 6th International Conference on Control, Decision and Information Technologies (CoDIT)},
+  pages={1646--1651},
+  year={2019},
+  organization={IEEE}
+}
+
+@inproceedings{sridhar2021elm,
+  title={ELM-AD: Extreme learning machine framework for price and volume anomaly detection in stock markets},
+  author={Sridhar, Sashank and Sanagavarapu, Sowmya},
+  booktitle={2021 International Conference on Computing and Communications Applications and Technologies (I3CAT)},
+  pages={44--51},
+  year={2021},
+  organization={IEEE}
+}
+
+@inproceedings{mizuta2020can,
+  title={Can an AI perform market manipulation at its discretion?---A genetic algorithm learns in an artificial market simulation},
+  author={Mizuta, Takanobu},
+  booktitle={2020 IEEE Symposium Series on Computational Intelligence (SSCI)},
+  pages={407--412},
+  year={2020},
+  organization={IEEE}
+}
+
+@inproceedings{yagemann2020feasibility,
+  title={On the feasibility of automating stock market manipulation},
+  author={Yagemann, Carter and Chung, Simon P and Uzun, Erkam and Ragam, Sai and Saltaformaggio, Brendan and Lee, Wenke},
+  booktitle={Annual Computer Security Applications Conference (ACSAC)},
+  pages={277--290},
+  year={2020}
+}
+
+@article{shein2022stock,
+  title={Stock market anomaly detection: A case study of China's securities market insider trading},
+  author={Shein, Wai Hnin and Ing, Ng Lay and Fitrianto, Anwar},
+  journal={AIP Conference Proceedings},
+  volume={2662},
+  number={1},
+  pages={020036},
+  year={2022},
+  publisher={AIP Publishing}
+}
+
+@article{leangarun2021stock,
+  title={Stock price manipulation detection using deep unsupervised learning: The case of Thailand},
+  author={Leangarun, Teema and Tangamchit, Poj and Thajchayapong, Suttipong},
+  journal={IEEE Access},
+  volume={9},
+  pages={106824--106838},
+  year={2021},
+  publisher={IEEE}
+}
+
+@inproceedings{jin2022auto,
+  title={Auto encoder based abnormal fluctuations monitoring method},
+  author={Jin, Lei and Liu, Zheng and Tang, Yue},
+  booktitle={2022 International Conference on Big Data, Information and Computer Network (BDICN)},
+  pages={768--777},
+  year={2022},
+  organization={IEEE}
+}
+
+@inproceedings{rizvi2020stock,
+  title={Stock price manipulation detection based on autoencoder learning of stock trades affinity},
+  author={Rizvi, Baqar and Belatreche, Ammar and Bouridane, Ahmed and Mistry, Kashif},
+  booktitle={2020 International Joint Conference on Neural Networks (IJCNN)},
+  pages={1--8},
+  year={2020},
+  organization={IEEE}
+}
+
+@article{sridhar2022stock,
+  title={Stock market manipulation detection using feature modeling with hybrid recurrent neural networks},
+  author={Sridhar, Sashank and Mootha, Sowmya},
+  journal={International Journal of Networking and Virtual Organisations},
+  volume={26},
+  number={1/2},
+  pages={47--79},
+  year={2022},
+  publisher={Inderscience}
+}
+
+@inproceedings{seth2020predictive,
+  title={A predictive analytics framework for insider trading events},
+  author={Seth, Tarun and Chaudhary, Vipin},
+  booktitle={2020 IEEE International Conference on Big Data (Big Data)},
+  pages={218--225},
+  year={2020},
+  organization={IEEE}
+}
+
+@article{akba2021manipulator,
+  title={Manipulator detection in cryptocurrency markets based on forecasting anomalies},
+  author={Akba, Fatih and Medeni, Ihsan Tolga and Guzel, Mehmet Serdar and Askerzade, Iman},
+  journal={IEEE Access},
+  volume={9},
+  pages={108819--108831},
+  year={2021},
+  publisher={IEEE}
+}
+
+@inproceedings{leangarun2018stock,
+  title={Stock price manipulation detection using generative adversarial networks},
+  author={Leangarun, Teema and Tangamchit, Poj and Thajchayapong, Suttipong},
+  booktitle={2018 IEEE Symposium Series on Computational Intelligence (SSCI)},
+  pages={2104--2111},
+  year={2018},
+  organization={IEEE}
+}
+
+@inproceedings{leangarun2016stock,
+  title={Stock price manipulation detection using a computational neural network model},
+  author={Leangarun, Teema and Tangamchit, Poj and Thajchayapong, Suttipong},
+  booktitle={2016 Eighth International Conference on Advanced Computational Intelligence (ICACI)},
+  pages={337--341},
+  year={2016},
+  organization={IEEE}
+}
+
+@inproceedings{chullamonthon2022transformer,
+  title={A transformer model for stock price manipulation detection in the stock exchange of Thailand},
+  author={Chullamonthon, Poomsiri and Tangamchit, Poj},
+  booktitle={2022 19th International Conference on Electrical Engineering/Electronics, Computer, Telecommunications and Information Technology (ECTI-CON)},
+  pages={1--4},
+  year={2022},
+  organization={IEEE}
+}
+
+% ===== Fraud / anomaly detection surveys & ML-in-finance reviews =====
+
+@inproceedings{raut2020insider,
+  title={Insider threat detection using deep learning: A review},
+  author={Raut, Mayank and Dhavale, Sunita and Singh, Amarjeet and Mehra, Atul},
+  booktitle={2020 3rd International Conference on Intelligent Sustainable Systems (ICISS)},
+  pages={856--863},
+  year={2020},
+  organization={IEEE}
+}
+
+@article{sabau2012survey,
+  title={Survey of clustering based financial fraud detection research},
+  author={Sabau, Andrei Sorin},
+  journal={Informatica Economica},
+  volume={16},
+  number={1},
+  pages={110--122},
+  year={2012}
+}
+
+@article{ashtiani2022intelligent,
+  title={Intelligent fraud detection in financial statements using machine learning and data mining: A systematic literature review},
+  author={Ashtiani, Matin N and Raahemi, Bijan},
+  journal={IEEE Access},
+  volume={10},
+  pages={72504--72525},
+  year={2022},
+  publisher={IEEE}
+}
+
+@inproceedings{zulkifley2021stock,
+  title={Stock market manipulation detection using artificial intelligence: A concise review},
+  author={Zulkifley, Mohd Asyraf and Abd Sukor, Mohd Edil and Munir, Abdul Fatah and Mohd Shafiai, Muhammad Hakimi},
+  booktitle={2021 International Conference on Decision Aid Sciences and Application (DASA)},
+  pages={165--169},
+  year={2021},
+  organization={IEEE}
+}
+
+@article{hoang2023machine,
+  title={Machine learning methods in finance: Recent applications and prospects},
+  author={Hoang, Daniel and Wiegratz, Kevin},
+  journal={European Financial Management},
+  year={2023},
+  publisher={Wiley Online Library},
+  doi={10.1111/eufm.12408}
+}
+
+@inproceedings{deswal2023stock,
+  title={Stock market price prediction using machine learning techniques: A review},
+  author={Deswal, Vinod and Kumar, Dinesh and Suman},
+  booktitle={2023 International Conference on Computational Intelligence and Sustainable Engineering Solutions (CISES)},
+  pages={693--698},
+  year={2023},
+  organization={IEEE}
+}
+
+% ===== Graph/clustering & text/vocal fraud detection =====
+
+@article{palshikar2008collusion,
+  title={Collusion set detection using graph clustering},
+  author={Palshikar, Girish Keshav and Apte, Manoj M},
+  journal={Data Mining and Knowledge Discovery},
+  volume={16},
+  number={2},
+  pages={135--164},
+  year={2008},
+  publisher={Springer}
+}
+
+@article{dong2018leveraging,
+  title={Leveraging financial social media data for corporate fraud detection},
+  author={Dong, Wei and Liao, Shaoyi and Zhang, Zhongju},
+  journal={Journal of Management Information Systems},
+  volume={35},
+  number={2},
+  pages={461--487},
+  year={2018},
+  publisher={Taylor \& Francis}
+}
+
+@article{throckmorton2015financial,
+  title={Financial fraud detection using vocal, linguistic and financial cues},
+  author={Throckmorton, Chandra S and Mayew, William J and Venkatachalam, Mohan and Collins, Leslie M},
+  journal={Decision Support Systems},
+  volume={74},
+  pages={78--87},
+  year={2015},
+  publisher={Elsevier}
+}
+
+% ===== Event-study econometrics & emerging-market insider evidence =====
+
+@article{kothari2004econometrics,
+  title={The econometrics of event studies},
+  author={Kothari, S P and Warner, Jerold B},
+  journal={SSRN Electronic Journal},
+  year={2004},
+  doi={10.2139/ssrn.608601}
+}
+
+@article{tung2000trading,
+  title={Trading volumes with and without private information: A study using computerized market experiments},
+  author={Tung, Yuan-An and Marsden, James R},
+  journal={Journal of Management Information Systems},
+  volume={17},
+  number={1},
+  pages={31--57},
+  year={2000},
+  publisher={Taylor \& Francis}
+}
+
+@article{thalassinos2012observing,
+  title={Observing evidence of insider trading in the Athens Stock Exchange},
+  author={Thalassinos, Eleftherios and Maditinos, Dimitrios and Paschalidis, Athanasios},
+  journal={Journal of Economic Structures},
+  volume={1},
+  number={1},
+  pages={8},
+  year={2012},
+  publisher={Springer}
+}
+
+@article{lin2019how,
+  title={How to test an insider trading law and its effectiveness: Price movements and comparative empirical data from Taiwan},
+  author={Lin, Ch-Chun and Wu, Hsiang-Tai},
+  journal={International Review of Law and Economics},
+  volume={57},
+  pages={22--36},
+  year={2019},
+  publisher={Elsevier}
+}
+
+@article{chauhan2016information,
+  title={Information asymmetry and the information content of insider trades: Evidence from the Indian stock market},
+  author={Chauhan, Yogesh and Kumar, K Kiran and Chaturvedula, Chakrapani},
+  journal={Journal of Multinational Financial Management},
+  volume={34},
+  pages={65--79},
+  year={2016},
+  publisher={Elsevier}
+}
+
+@article{panetsidou2022price,
+  title={Price run-ups and insider trading laws under different regulatory environments},
+  author={Panetsidou, Styliani and Synapis, Angelos and Tsalavoutas, Ioannis},
+  journal={Review of Quantitative Finance and Accounting},
+  volume={59},
+  number={2},
+  pages={601--639},
+  year={2022},
+  publisher={Springer}
+}
+
+@article{adams2018challenges,
+  title={The challenges of detection and enforcement of insider trading},
+  author={Adams, Brian J and Perry, Tod and Mahoney, Carl},
+  journal={Journal of Business Ethics},
+  volume={153},
+  number={2},
+  pages={375--388},
+  year={2018},
+  publisher={Springer}
+}
+
+@article{doffou2007insider,
+  title={Insider trading: A review of theory and empirical work},
+  author={Doffou, Ako},
+  journal={SSRN Electronic Journal},
+  year={2007},
+  doi={10.2139/ssrn.1028898}
+}
+
+@article{finnerty1976activity,
+  title={Insiders' activity and inside information: A multivariate analysis},
+  author={Finnerty, Joseph E},
+  journal={Journal of Financial and Quantitative Analysis},
+  volume={11},
+  number={2},
+  pages={205--215},
+  year={1976},
+  publisher={Cambridge University Press}
+}

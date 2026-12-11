@@ -1,0 +1,66 @@
+% ==========================================
+% --- STYLE & FORMATTING SWITCH FLAG ---
+% ==========================================
+% Options: preprint, apa7, aaai
+\def\targetstyle{apa7}
+% ==========================================
+
+\usepackage{xstring}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{setspace}
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+% Spacing by target style (let Quarto YAML control papersize/margins)
+\IfStrEq{\targetstyle}{aaai}{%
+    \singlespacing%
+}{%
+    \IfStrEq{\targetstyle}{apa7}{%
+        \onehalfspacing%
+    }{%
+        \onehalfspacing%
+    }%
+}
+
+\usepackage{hyperref}
+\usepackage{lineno}
+% \linenumbers
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+
+\IfStrEq{\targetstyle}{aaai}{%
+    \pagestyle{plain}%
+}{%
+    \fancypagestyle{draftbanner}{%
+      \fancyhf{}%
+      \fancyhead[L]{\small\color{red}PREPRINT/WORKING PAPER}%
+      \fancyhead[C]{\small\color{red}\url{https://krishpn.github.io}}%
+      \fancyhead[R]{\small\color{red}PREPRINT/WORKING PAPER}%
+      \fancyfoot[L]{\small\color{red}PREPRINT/WORKING PAPER}%
+      \fancyfoot[C]{\thepage}%
+      \fancyfoot[R]{\small\color{red}PREPRINT/WORKING PAPER}%
+    }%
+    \pagestyle{draftbanner}%
+    \AtBeginDocument{\thispagestyle{draftbanner}}%
+}
+
+% --- Custom Math & Text Commands ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\quotes}[1]{``#1''}

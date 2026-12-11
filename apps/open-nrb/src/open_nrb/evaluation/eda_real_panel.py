@@ -43,7 +43,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 import seaborn as sns
-
+from matplotlib.ticker import FormatStrFormatter
 try:
     from ..models.data_loader import is_commercial_bank
 except ImportError:
@@ -279,7 +279,162 @@ def plot_size_distribution_by_year(df: pl.DataFrame, out_path: Path) -> None:
     plt.close(fig)
     print(f"saved: {out_path}")
 
+def _skewness(x: np.ndarray) -> float:
+    """Compute sample skewness on raw values."""
+    if x.size < 3 or np.std(x, ddof=0) == 0:
+        return np.nan
+    z = (x - x.mean()) / x.std(ddof=0)
+    return float(np.mean(z**3))
 
+
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+
+
+
+def plot_log_distribution_by_year(
+    df: pl.DataFrame, out_path: Path
+) -> dict[int, dict[str, float]]:
+    """Plot nonzero lending/borrowing log10 boxplots and raw skewness on one (1, 1) axis."""
+    annual = _annual_interbank(df).to_pandas()
+    years = sorted(annual["year_bs"].unique())
+    x = np.arange(len(years), dtype=float)
+    offset = 0.18
+    box_width = 0.32
+
+    raw_r_by_year = [
+        annual.loc[(annual["year_bs"] == y) & (annual["r"] > 0), "r"].to_numpy()
+        for y in years
+    ]
+    raw_c_by_year = [
+        annual.loc[(annual["year_bs"] == y) & (annual["c"] > 0), "c"].to_numpy()
+        for y in years
+    ]
+
+    log_r_by_year = [np.log10(v) for v in raw_r_by_year]
+    log_c_by_year = [np.log10(v) for v in raw_c_by_year]
+
+    skew_by_year: dict[int, dict[str, float]] = {}
+    r_skew, c_skew = [], []
+    for y, raw_r, raw_c in zip(years, raw_r_by_year, raw_c_by_year):
+        rs = _skewness(raw_r)
+        cs = _skewness(raw_c)
+        skew_by_year[int(y)] = {"r": rs, "c": cs}
+        r_skew.append(rs)
+        c_skew.append(cs)
+
+    fig, ax = plt.subplots(1, 1, figsize=(13.5, 5.6))
+    ax_s = ax.twinx()
+
+    bp_r = ax.boxplot(
+        log_r_by_year,
+        positions=x - offset,
+        widths=box_width,
+        patch_artist=True,
+        showfliers=True,
+        boxprops={"facecolor": NET_LENDER_COLOR, "edgecolor": NET_LENDER_COLOR, "alpha": 0.32},
+        medianprops={"color": NET_LENDER_COLOR, "linewidth": 1.4},
+        whiskerprops={"color": NET_LENDER_COLOR, "linewidth": 1.1},
+        capprops={"color": NET_LENDER_COLOR, "linewidth": 1.1},
+        flierprops={
+            "marker": "o",
+            "markerfacecolor": NET_LENDER_COLOR,
+            "markeredgecolor": NET_LENDER_COLOR,
+            "markersize": 3,
+            "alpha": 0.45,
+        },
+        zorder=2,
+    )
+
+    bp_c = ax.boxplot(
+        log_c_by_year,
+        positions=x + offset,
+        widths=box_width,
+        patch_artist=True,
+        showfliers=True,
+        boxprops={"facecolor": NET_BORROWER_COLOR, "edgecolor": NET_BORROWER_COLOR, "alpha": 0.32},
+        medianprops={"color": NET_BORROWER_COLOR, "linewidth": 1.4},
+        whiskerprops={"color": NET_BORROWER_COLOR, "linewidth": 1.1},
+        capprops={"color": NET_BORROWER_COLOR, "linewidth": 1.1},
+        flierprops={
+            "marker": "s",
+            "markerfacecolor": NET_BORROWER_COLOR,
+            "markeredgecolor": NET_BORROWER_COLOR,
+            "markersize": 3,
+            "alpha": 0.45,
+        },
+        zorder=2,
+    )
+
+    ax_s.axhline(0.0, color="#999999", linewidth=0.7, linestyle=":", alpha=0.35, zorder=1)
+    l_r_skew, = ax_s.plot(
+        x, r_skew, color=NET_LENDER_COLOR, linestyle="--", marker="^", markersize=5,
+        linewidth=1.4, alpha=0.9, zorder=4,
+    )
+    l_c_skew, = ax_s.plot(
+        x, c_skew, color=NET_BORROWER_COLOR, linestyle="--", marker="v", markersize=5,
+        linewidth=1.4, alpha=0.9, zorder=4,
+    )
+
+    ax.set_ylabel(r"$\log_{10}(\text{amount} \mid \text{amount} > 0)$ (NPR mlns.)", fontsize=10)
+    ax_s.set_ylabel("Raw skewness (0 = symmetric)", fontsize=10)
+    ax.set_xlabel("Fiscal year (BS)", fontsize=10)
+    ax.set_xticks(x)
+    ax.set_xticklabels(years, rotation=0, ha="center", fontsize=9)
+
+    ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
+    ax_s.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
+
+    ax.spines["top"].set_visible(False)
+    ax_s.spines["top"].set_visible(False)
+
+    box_handles = [
+        Patch(facecolor="none", edgecolor="none"),
+        bp_r["boxes"][0],
+        bp_c["boxes"][0],
+    ]
+    box_labels = ["Box", "r > 0", "c > 0"]
+
+    skew_handles = [
+        Line2D([], [], linestyle="none", marker=""),
+        l_r_skew,
+        l_c_skew,
+    ]
+    skew_labels = ["Skew", "r > 0", "c > 0"]
+
+    leg_box = ax.legend(
+        box_handles,
+        box_labels,
+        loc="upper left",
+        bbox_to_anchor=(0.0, 1.08),
+        ncol=3,
+        columnspacing=0.7,
+        handlelength=1.2,
+        handletextpad=0.35,
+        fontsize=8.5,
+        frameon=False,
+    )
+    ax.add_artist(leg_box)
+
+    ax.legend(
+        skew_handles,
+        skew_labels,
+        loc="upper right",
+        bbox_to_anchor=(1.0, 1.08),
+        ncol=3,
+        columnspacing=0.7,
+        handlelength=1.4,
+        handletextpad=0.35,
+        fontsize=8.5,
+        frameon=False,
+    )
+
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    print(f"saved: {out_path}")
+    return skew_by_year
 # ---------------------------------------------------------------------------
 # Group 2: interbank marginals (r_target / c_target)
 # ---------------------------------------------------------------------------
@@ -391,6 +546,87 @@ def plot_log_distribution_by_year(df: pl.DataFrame, out_path: Path) -> None:
     plt.close(fig)
     print(f"saved: {out_path}")
 
+
+def plot_log_distribution_by_year(df: pl.DataFrame, out_path: Path) -> None:
+    """Plot nonzero lending (r) and borrowing (c) side by side on a single (1, 1) axis."""
+    annual = _annual_interbank(df).to_pandas()
+    print(annual.head())
+    years = sorted(annual["year_bs"].unique())
+    x = np.arange(len(years), dtype=float)
+    offset = 0.18
+    box_width = 0.32
+
+    log_r_by_year = [
+        np.log10(annual.loc[(annual["year_bs"] == y) & (annual["r"] > 0), "r"])
+        for y in years
+    ]
+    log_c_by_year = [
+        np.log10(annual.loc[(annual["year_bs"] == y) & (annual["c"] > 0), "c"])
+        for y in years
+    ]
+
+    fig, ax = plt.subplots(1, 1, figsize=(14, 5.5))
+
+    bp_r = ax.boxplot(
+        log_r_by_year,
+        positions=x - offset,
+        widths=box_width,
+        patch_artist=True,
+        showfliers=True,
+        boxprops={"facecolor": NET_LENDER_COLOR, "edgecolor": NET_LENDER_COLOR, "alpha": 0.35},
+        medianprops={"color": NET_LENDER_COLOR, "linewidth": 1.4},
+        whiskerprops={"color": NET_LENDER_COLOR, "linewidth": 1.1},
+        capprops={"color": NET_LENDER_COLOR, "linewidth": 1.1},
+        flierprops={
+            "marker": "o",
+            "markerfacecolor": NET_LENDER_COLOR,
+            "markeredgecolor": NET_LENDER_COLOR,
+            "markersize": 3,
+            "alpha": 0.45,
+        },
+    )
+
+    bp_c = ax.boxplot(
+        log_c_by_year,
+        positions=x + offset,
+        widths=box_width,
+        patch_artist=True,
+        showfliers=True,
+        boxprops={"facecolor": NET_BORROWER_COLOR, "edgecolor": NET_BORROWER_COLOR, "alpha": 0.35},
+        medianprops={"color": NET_BORROWER_COLOR, "linewidth": 1.4},
+        whiskerprops={"color": NET_BORROWER_COLOR, "linewidth": 1.1},
+        capprops={"color": NET_BORROWER_COLOR, "linewidth": 1.1},
+        flierprops={
+            "marker": "s",
+            "markerfacecolor": NET_BORROWER_COLOR,
+            "markeredgecolor": NET_BORROWER_COLOR,
+            "markersize": 3,
+            "alpha": 0.45,
+        },
+    )
+    ax.set_title(
+        r"Annual Distribution of interbank lending (r) and borrowing (c), by year ($\log_{10}$ scale)",
+        fontsize=12,
+        pad=10,
+    )
+    ax.set_ylabel(r"$\log_{10}(\text{amount} \mid \text{amount} > 0)$ (NPR mlns.)", fontsize=10)
+    ax.set_xlabel("Fiscal year (BS)", fontsize=10)
+    ax.set_xticks(x)
+    ax.set_xticklabels(years, rotation=45, ha="right", fontsize=9)
+    # ax.grid(axis="y", linestyle="--", alpha=0.35)
+
+    ax.legend(
+        [bp_r["boxes"][0], bp_c["boxes"][0]],
+        ["r > 0", "c > 0"],
+        loc="upper right",
+        frameon=True,
+    )
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    fig.savefig(out_path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    print(f"saved: {out_path}")
 
 def plot_r_vs_c_scatter(df: pl.DataFrame, out_path: Path) -> None:
     """Plot a bank-year scatter of interbank lending vs borrowing, colored by net position.
