@@ -1,0 +1,1886 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% ==========================================
+% --- STYLE & FORMATTING SWITCH FLAG ---
+% ==========================================
+% Options: 'preprint', 'apa7', 'aaai'
+\def\targetstyle{apa7} 
+% ==========================================
+
+% --- Layout & Document Setup ---
+\usepackage{iftex}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{makecell}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{mathtools}
+
+% Conditional Geometry & Spacing based on flag
+\usepackage{setspace}
+\ifx\targetstyle\string\aaai
+    % AAAI uses strict two-column and tight margins
+    \usepackage[letterpaper, left=1in, right=1in, top=1in, bottom=1in]{geometry} 
+\else\ifx\targetstyle\string\apa7
+    % APA 7th edition standard margins
+    \usepackage[letterpaper, margin=1in]{geometry}
+    \doublespacing
+\else
+    % Default: Preprint / Working Paper setup
+    \usepackage[margin=1in]{geometry}
+    \onehalfspacing
+\fi\fi
+
+% --- Mathematical Enhancements ---
+\usepackage{amsmath, amssymb, amsfonts}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+
+% --- Reference & Tracking Systems ---
+\usepackage{hyperref}
+\usepackage[backend=biber]{biblatex}
+\usepackage{lineno}
+% \linenumbers % Uncomment to enable line numbering for faculty review
+
+% --- Conditional Header/Footer Logic ---
+\usepackage{fancyhdr}
+
+\ifx\targetstyle\string\aaai
+    % AAAI strictly forbids running headers/footers of this type in final publication, 
+    % but can use plain pagestyle if needed. We disable custom fancy headers for AAAI.
+    \pagestyle{plain}
+\else
+    % Active Fancy Headers for Preprint / Working Paper / APA Drafts
+    \pagestyle{fancy}
+    \fancyhf{} 
+
+    \fancyhead[L,R]{\small\color{red}PREPRINT/WORKING PAPER}
+    \fancyhead[C]{\small\color{red}\url{https://krishpn.github.io}}
+    \fancyfoot[L,R]{\small\color{red}PREPRINT/WORKING PAPER}
+    \fancyfoot[C]{\thepage}
+    % \renewcommand{\headrulewidth}{0.4pt}
+    % \renewcommand{\footrulewidth}{0.4pt}
+
+    % First Page (Title Page) Style Override
+    \fancypagestyle{plain}{
+      \fancyhf{}
+      \fancyhead[L,R]{\small\color{red}PREPRINT/WORKING PAPER}
+      \fancyhead[C]{%
+        \small\color{red}\url{https://krishpn.github.io}
+      }
+      \fancyfoot[L,R]{\small\color{red}PREPRINT/WORKING PAPER}
+      \fancyfoot[C]{\thepage}
+    }
+\fi
+
+% --- Custom Math Commands ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\quotes}[1]{``#1''}
+
+% 
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Causal Spillover Effects of NRB's 2015 Capital-Floor Mandate: Evidence from Nepal's Commercial Banks},
+  pdfauthor={Krishna Neupane},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Causal Spillover Effects of NRB's 2015 Capital-Floor Mandate:
+Evidence from Nepal's Commercial Banks}
+\author{Krishna Neupane}
+\date{2026-12-13}
+\begin{document}
+\maketitle
+\begin{abstract}
+Capital regulation in small banking systems often takes the form of an
+absolute floor on paid-up capital rather than a risk-based ratio, yet
+its effects remain rarely studied. We examine Nepal Rastra Bank's
+requirement that every commercial bank hold at least NPR 8,000 million
+in paid-up capital by mid-July 2017, using a monthly panel of 16
+commercial banks hand-extracted from NRB statistical bulletins alongside
+a reconstructed interbank exposure network. We estimate a
+treatment-intensity difference-in-differences design with a frozen
+pre-mandate dose. The floor bound: ten of the 16 banks ended within NPR
+400 million above the threshold, the median capital raise equaled 1.01
+times the bank's shortfall, and starting rank did not predict ending
+capital, indicating floor compliance rather than catch-up. Banks further
+below the floor raised more paid-up capital; this result survives merger
+adjustments and single-bank exclusions, and retains its sign and
+significance under dose-specific linear trends, though a whole-panel
+trend yields a significant pre-period lead. Profitability shows no
+robust response. Net interest income per unit of assets fell more at
+higher-dose banks after the mandate (a one-standard-deviation higher
+dose reduces this ratio by about 31\% of its pre-period mean) with flat
+pre-period coefficients, but the shift operates largely through faster
+asset growth and cannot be separated from a dose-specific linear
+trend---a pre-period trend produces a 95\% confidence interval spanning
+both zero and the baseline estimate---so we treat it as suggestive. The
+concurrent Basel III leverage floor was slack for 15 of 16 banks, and
+leverage headroom has no effect. Network exposure to counterparties
+further below the paid-up floor---or exposure constructed from leverage
+headroom---has no detectable effect on any outcome. Because the design
+can detect only spillovers of roughly two to five within-bank standard
+deviations per standard deviation of exposure, and because published
+interbank marginals fail to balance within the sample in 43 of 45
+months, this null is weak and tighter spillover tests require bilateral
+exposure data.
+\end{abstract}
+
+
+\setstretch{1.5}
+\noindent\textbf{Keywords:} capital requirements; paid-up capital;
+interference; difference-in-differences; interbank networks; Nepal.
+\textbf{JEL:} G21, G28, C21, C23. \vspace{1.5em}
+
+\section{Introduction}\label{sec-introduction-network-reconstruction}
+
+Empirical evidence on bank adjustments to capital regulation comes
+mainly from risk-based regimes in large banking systems, including the
+European Banking Authority capital exercise (Mésonnier and Monks 2015;
+Gropp et al. 2019), United Kingdom bank-specific capital rules (Aiyar,
+Calomiris, and Wieladek 2014), and Spanish dynamic provisioning (Jiménez
+et al. 2017). Many regulators in emerging markets use a direct
+instrument: an absolute floor on paid-up capital that each licensed bank
+must meet by a set date. An absolute floor is simple to supervise, yet
+its burden varies across bank size because a fixed capital level
+requires a smaller share change for a large bank and a larger share
+change for a small bank. Because banks lend to and borrow from one
+another, a capital floor that requires balance-sheet adjustment at
+constrained banks can also affect other banks through interbank
+exposures (Allen and Gale 2000; Acemoglu, Ozdaglar, and Tahbaz-Salehi
+2015).This paper examines one such policy in Nepal. Under Directive 23
+of Nepal Rastra Bank (NRB) Unified Directive 2073, implementing the FY
+2072/73 Monetary Policy, each commercial (``Class A'') bank had to reach
+NPR 8,000 million in paid-up capital by the end of Asar 2074 BS
+(mid-July 2017) (Nepal Rastra Bank 2016). That requirement quadrupled
+the NPR 2,000 million floor that applied through Asar 2071 (Nepal Rastra
+Bank 2007, 2013). Over the same period, NRB introduced a 4 percent Basel
+III leverage-ratio minimum, with a parallel run from Poush 2072 to Asar
+end 2073 (mid-July 2016) (Nepal Rastra Bank 2015).The analysis addresses
+three questions:Did the paid-up capital floor bind across commercial
+banks?Did banks further below the floor change their profitability,
+interest margins, or loan-loss provisioning?Did banks whose interbank
+counterparties sat further below the floor change their outcomes,
+holding their own position fixed?Design. The study constructs a monthly
+panel of 16 commercial banks from NRB statistical bulletins (Nepal
+Rastra Bank 2013-\/-2026) covering Baisakh 2070 to Shrawan 2083 BS. Each
+bank's treatment dose is fixed at its mean over the six months before
+the leverage parallel run (Asar--Mangsir 2072). Two continuous doses are
+evaluated:the paid-up shortfall,
+\((8{,}000 - \text{paid-up capital})/\text{assets}\);the leverage-ratio
+headroom, \(0.04 - \text{capital fund}/\text{assets}\).Outcomes are
+quarterly flows of net interest income (NIM), net profit, loan-loss
+provisions, and loans written off, each divided by assets. The main
+estimand is the dose-only total effect estimated from Baisakh 2070,
+which provides pre-period lead terms. Network exposure equals the
+exposure-weighted sum of counterparties' fixed doses (Aronow and Samii
+2017), using weights from the companion study
+(\textbf{paper1companion?}) that reconstruct each monthly bilateral
+matrix from two published interbank marginals subject to a regulatory
+exposure cap.Findings.The paid-up floor bound. Bank-level compliance
+shows adjustment to a threshold rather than uniform size growth: 10 of
+16 banks cluster in \([8{,}000, 8{,}400)\) at Asar 2075 versus at most 2
+at any placebo threshold; capital raised matches shortfall close to
+one-for-one (median 1.01); and initial rank shows no correlation with
+final capital (Spearman \(\rho = 0.011\)). First-stage regressions
+confirm that one within-sample standard deviation of paid-up dose raises
+paid-up capital by about 55\% (wild-cluster bootstrap \(p = 0.009\))
+with a flat lead. The result holds without either merging bank and when
+excluding any single bank, and keeps its sign and significance with
+dose-specific linear trends, though a whole-panel trend yields a
+significant lead (\(0.22\), \(p = 0.001\)) and a pre-only trend relies
+on extrapolation ((\textbf{subsec-paidup-bound?})).Profitability effects
+are not robust. Without trends, event-study estimates show NIM per unit
+of assets falling by \(0.040\)--\(0.064\) per unit of dose in each
+post-mandate year (\(p \le 0.006\)), with pre-period estimates of
+\(0.0014\) and \(-0.0003\). Scaling by fixed pre-mandate assets reduces
+the estimate by 63\% and removes statistical significance. Higher-dose
+banks expanded assets faster, a pre-period linear trend yields a
+confidence interval covering both zero and the no-trend estimate, and
+the net-profit result depends on one bank.The leverage floor was slack.
+Only one bank sat below 4\% before the mandate, and leverage headroom
+shows no significant effect on any outcome with flat leads. Because the
+original research design specified only the leverage dose and added the
+paid-up dose after observing the leverage null
+((\textbf{subsec-leverage-slack?})), the leverage null serves as a
+design check showing that the estimator and sample find no effect where
+the constraint did not bind.No detectable spillover occurs. Exposure
+from the paid-up dose shows no effect on any outcome under either
+network specification (wild \(p \ge 0.29\)), exposure from the leverage
+dose shows no effect, and no exposure estimate survives multiple-testing
+adjustment. Statistical power is low: in the main specification, minimum
+detectable effects are roughly \(2\)--\(5\) within-bank standard
+deviations of the outcome per standard deviation of paid-up exposure
+(\(4\)--\(8\) for leverage exposure), compared with \(0.4\)--\(2\) for
+own dose.Contributions.The paper documents bank-by-bank compliance with
+an absolute paid-up floor from hand-extracted bulletins and a full
+extraction audit, providing threshold, raise-to-shortfall, and rank
+diagnostics that do not require a control group.The paper demonstrates
+that apparent effects on asset-scaled ratios can arise through
+denominator growth when recapitalising banks expand assets, motivating a
+routine check with frozen pre-mandate assets.The paper applies an
+exposure-mapping interference framework (Aronow and Samii 2017; Leung
+2020) to a reconstructed interbank network, showing why design-based
+Horvitz--Thompson weighting fails overlap at 16 banks
+(Section~\ref{sec-robustness}) and quantifying power limits when
+published interbank marginals are mostly zero and fail to balance within
+the 16 banks in 43 of 45 months.With 16 clusters, every null estimate is
+paired with a minimum detectable effect, wild-cluster bootstrap
+inference (Cameron, Gelbach, and Miller 2008; Webb 2023), and familywise
+multiple-testing adjustments (Holm 1979; Benjamini and Hochberg
+1995).Section Section~\ref{sec-related-work} reviews related literature,
+Section Section~\ref{sec-institutional-background} describes the
+regulatory setting, Section Section~\ref{sec-data} presents the data and
+extraction audit, and Section Section~\ref{sec-empirical-strategy} sets
+out the estimation design. Section Section~\ref{sec-results} reports
+main findings, Section Section~\ref{sec-robustness} reports robustness
+checks, Section Section~\ref{sec-limitations} states limitations, and
+Section \textbf{?@sec-conclusion} concludes.
+
+\section{Related Work}\label{sec-related-work}
+
+\subsubsection{capital requirements and Interbank
+NEtworks}\label{subsec-lit-capital-networks}
+
+ABanks facing higher capital rules can issue equity, retain earnings, or
+reduce or re-weight assets. External equity issuance is costly under
+asymmetric information (Myers and Majluf 1984), raising policy questions
+about credit supply (Admati and Hellwig 2013). Evidence from the 2011
+EBA capital exercise shows that affected banks adjusted mainly by
+trimming risk-weighted assets rather than issuing equity (Gropp et al.
+2019; Mésonnier and Monks 2015), United Kingdom evidence indicates
+adjustment can shift toward unregulated lenders (Aiyar, Calomiris, and
+Wieladek 2014), and Spanish evidence shows capital buffers built in
+expansions support lending during downturns (Jiménez et al. 2017).
+Unlike risk-weighted ratios, an absolute paid-up floor cannot be
+satisfied by re-weighting assets---only by issuing ordinary shares,
+including bonus and rights shares---and its relative balance-sheet
+burden decreases with bank size.
+
+Models of financial networks show that shocks propagate across bilateral
+interbank claims (Allen and Gale 2000; Eisenberg and Noe 2001; Acemoglu,
+Ozdaglar, and Tahbaz-Salehi 2015), and empirical contagion studies use
+observed or estimated exposures to assess spillovers (Furfine 2003;
+Upper 2011). When bilateral exposures are unpublished, researchers
+reconstruct networks from marginals (Squartini et al. 2018; Anand,
+Craig, and Peter 2018) via iterative proportional fitting / RAS (Deming
+and Stephan 1940) or network sampling (\textbf{gandy2013financial?}).
+The companion paper (\textbf{paper1companion?}) constructs such a
+monthly matrix for Nepal, which this study uses strictly as an
+exposure-weighting matrix rather than a validated network (Section
+Section~\ref{sec-data}).
+
+{[}LIT GAP, to source before submission: Nepal-specific studies of bank
+capital, the 2015/16 capital increase and the merger wave that followed.
+Do not cite from recall.{]}
+
+Theory predicts that shocks travel along interbank exposures Allen and
+Gale (2000) Eisenberg and Noe (2001) Acemoglu, Ozdaglar, and
+Tahbaz-Salehi (2015), and early simulation studies use observed or
+estimated exposures to measure contagion Furfine (2003) Upper (2011).
+Where bilateral exposures are not published, the network has to be
+reconstructed from marginals Squartini et al. (2018) Anand, Craig, and
+Peter (2018), most often by iterative proportional fitting / RAS Deming
+and Stephan (1940), or by sampling consistent networks
+(\textbf{gandy2013financial?}). Our companion paper
+(\textbf{paper1companion?}) builds such a reconstruction for Nepal. Here
+we use it only as an exposure-weighting matrix and do not treat it as a
+validated network (Section 4.3).
+
+\subsubsection{Causal Inference Under Interference and Continuous
+Dose}\label{subsec-lit-causal-did}
+
+When one unit's treatment affects another unit's outcome, the
+no-interference condition of SUTVA does not hold (Hudgens and Halloran
+2008). Aronow and Samii (2017) formalize exposure mappings and
+design-based Horvitz--Thompson estimators, Leung (2020) develops
+inference for network treatment and spillover effects, and Tchetgen
+Tchetgen and VanderWeele (2012) extends causal interference to
+observational data under conditional ignorability. In an observational
+setting, propensity weighting relies on an estimated generalised
+propensity score (Hirano and Imbens 2004) rather than known design
+probabilities. Because overlap fails with 16 banks (Section
+Section~\ref{sec-robustness}), unweighted two-way fixed effects serves
+as the main estimator within a potential-outcomes framework (Imbens and
+Rubin 2015).
+
+With a continuous dose and common timing across banks,
+staggered-adoption weighting issues (Goodman-Bacon 2021; Chaisemartin
+and D'Haultfœuille 2020) are less central, yet the estimator averages
+dose-response derivatives and requires a strong parallel-trends
+assumption (\textbf{callaway2024continuous?}). The analysis tests
+pre-trends, estimates dose-specific trends, reports a smoothness bound
+following Rambachan and Roth (2023), and interprets pre-tests following
+Roth (2022) and Freyaldenhoven, Hansen, and Shapiro (2019).
+Cluster-robust inference with few clusters follows Bertrand, Duflo, and
+Mullainathan (2004), Cameron, Gelbach, and Miller (2008), MacKinnon and
+Webb (2017), Webb (2023), and Roodman et al. (2019).
+
+Our dose is continuous and the timing is common to all banks. Two-way
+fixed-effects estimators with heterogeneous effects can misweight units
+under staggered timing Goodman-Bacon (2021) Chaisemartin and
+D'Haultfœuille (2020). With common timing that concern is smaller, but
+with a continuous dose the coefficient is a weighted average of
+dose-response derivatives, and identification needs a strong
+parallel-trends assumption (\textbf{callaway2024continuous?}). We test
+pre-trends, allow dose-specific trends, and report a smoothness bound in
+the spirit of Rambachan and Roth (2023). We interpret the pre-tests with
+the caution in Roth (2022) Freyaldenhoven, Hansen, and Shapiro (2019).
+Inference with few clusters follows Bertrand, Duflo, and Mullainathan
+(2004) Cameron, Gelbach, and Miller (2008) MacKinnon and Webb (2017)
+Webb (2023) Roodman et al. (2019).
+
+\emph{{[}LIT GAP, to source before submission: Nepal-specific studies of
+bank capital, the 2015/16 capital increase and the merger wave that
+followed. Do not cite from recall.{]}}
+
+\section{Empirical Strategy}\label{sec-empirical-strategy}
+
+The primary empirical design estimates event-study and
+difference-in-differences specifications around the 2015 capital-floor
+mandate under a parallel-trends assumption, paired with a secondary
+regression-discontinuity check near the leverage threshold (Section
+Section~\ref{sec-robustness}) under a local no-sorting assumption.
+Event-study bins correspond to Nepali fiscal years.
+
+\subsection{Timing}\label{subsec-timing}
+
+\begin{table}[htbp]
+\centering
+\caption{Sample windows and event-study timing in Bikram Sambat (BS) calendar months.}
+\label{tab:timing}
+\begin{tabular}{lll}
+\toprule
+Phase & Months (BS) & Role \\
+\midrule
+Early pre & Baisakh 2070 -- Asar 2072 & Leads (total-effect panel only) \\
+Pre-mandate window & Asar -- Mangsir 2072 & Dose frozen here; reference bin = FY 2072/73 Q1 (Ashwin 2072) \\
+Transition & Poush 2072 -- Asar 2073 & Leverage parallel run; separate transition indicator \\
+Post & Shrawan 2073 -- Falgun 2075 & Includes the paid-up deadline (Asar 2074) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table\textasciitilde{}\ref{tab:timing} summarizes the sample windows in
+Bikram Sambat (BS) calendar months. Treatment intensity \(\bar d_i\) is
+frozen in the pre-mandate window (Asar--Mangsir 2072), with FY 2072/73
+Q1 (Ashwin 2072) serving as the omitted reference period.
+
+\subsection{Interference Structure and Identification
+Caveat}\label{subsec-interference-caveat}
+
+Under network interference, each bank's outcome depends on both its own
+pre-mandate treatment intensity \(\bar d_i\) (distance below the floor)
+and an exposure mapping aggregating counterparties' treatment
+intensities through the reconstructed interbank network \(\hat W_t\)
+from Paper\textasciitilde1, \(E_{it} = \sum_j \hat W_{ij,t}\,\bar d_j\).
+In the framework of Aronow and Samii (2017), \(E_{it}\) instantiates the
+exposure-mapping function \(f(z,\theta_i) \to D_i\) using an estimated
+interbank weighting matrix \(\hat W_t\) rather than a known experimental
+graph.
+
+In Aronow and Samii (2017), unbiasedness and conservative-variance
+guarantees for Horvitz--Thompson and H\textquotesingle ajek estimators
+rely on a design-based generalized propensity score \(\pi_i(d_k)\) whose
+assignment probabilities \(\Pr(Z=z)\) are known by experimental
+construction. Because the NRB capital-floor mandate is an observational
+regulatory shock rather than a randomized experiment, \(\pi_i(d_k)\) is
+unknown and must be estimated from pre-mandate observables (bank size,
+capital ratio, and bank class) under a conditional ignorability
+(selection-on-observables) assumption (Tchetgen Tchetgen and VanderWeele
+2012; Hirano and Imbens 2004). Consequently, every unbiasedness or
+variance property that holds by construction in a randomized
+interference setting holds here only conditionally on correct
+specification of the propensity model and the reconstructed exposure
+weights \(\hat W_t\). This caveat applies uniformly to all estimators
+that follow.
+
+\subsection{Total Effect and Spillover
+Specifications}\label{subsec-specifications}
+
+The headline total-effect specification is:
+
+\begin{flalign}
+y_{it} = \beta\,\bar d_i\,\text{post}_t + \lambda\,\bar d_i\,\text{lead}_t + \theta\,\bar d_i\,\text{trans}_t + \delta^\top(\bar Z_i\,\text{post}_t) + \alpha_i + \tau_t + \varepsilon_{it},
+\label{eq:total_effect}
+\end{flalign}
+
+where \(\text{lead}_t\) marks pre-period quarters before the reference
+bin, \(\text{trans}_t\) marks the transition window, \(\bar Z_i\)
+denotes pre-mandate bank controls, and \(\alpha_i, \tau_t\) denote bank
+and time fixed effects. Under parallel trends in dose with
+\(\lambda = 0\), \(\beta\) measures the total effect of a unit increase
+in own dose. Network exposure is excluded from
+Equation\textasciitilde(\ref{eq:total_effect}) because \(E_{it}\)
+incorporates post-mandate network weights whose capital-proportional cap
+responds to capital raised under the mandate---making exposure a bad
+control (Angrist and Pischke 2009)---and excluding it allows estimation
+from Baisakh 2070 with up to seven pre-period quarters per bank.
+
+The spillover specification is:
+
+\begin{flalign}
+y_{it} = \beta\,\bar d_i\,\text{post}_t + \gamma\,E_{it}\,\text{post}_t + \rho\,E_{it} + \delta^\top(\bar Z_i\,\text{post}_t) + \alpha_i + \tau_t + \varepsilon_{it},
+\label{eq:spillover}
+\end{flalign}
+
+where \(\gamma\) captures the post-mandate outcome change when
+counterparties sit further below the floor, holding own dose fixed.
+Including \(\rho\,E_{it}\) identifies \(\gamma\) from pre/post changes
+rather than cross-sectional network levels. Because the reconstructed
+network begins in Asar 2072, \(\gamma\) has no lead test, and \(\beta\)
+in Equation\textasciitilde(\ref{eq:spillover}) represents a
+post-network-conditional direct effect shown for comparison.
+
+\subsection{Inference and Minimum Detectable
+Effects}\label{subsec-inference-mde}
+
+Standard errors are CR1 clustered by bank (\(G = 16\)). Every
+\(p\)-value comes from a WCR wild-cluster bootstrap with Webb six-point
+weights and 9,999 draws (Cameron, Gelbach, and Miller 2008; Webb 2023;
+Roodman et al. 2019). Joint tests across all post bins impose the null
+via a bootstrap Wald test rather than an asymptotic \(\chi^2\)
+reference, and multiple testing within families uses Holm (Holm 1979)
+and Benjamini--Hochberg (Benjamini and Hochberg 1995) adjustments. At
+\(G = 16\),
+\(\text{MDE} = (t_{0.975} + t_{0.80};\, G-1) \times \text{SE} \approx 3.0 \times \text{SE}\),
+reported as the outcome change from a one-SD higher regressor in
+within-bank outcome SDs. Weighted Horvitz--Thompson estimation with a
+generalized propensity score (Aronow and Samii 2017; Hirano and Imbens
+2004) appears in Section Section~\ref{sec-robustness}, while unweighted
+two-way fixed effects serves as the main estimator because
+inverse-probability weights fail overlap at 16 banks.
+
+\subsection{Institutional
+Background}\label{sec-institutional-background}
+
+\emph{All quotations in this section were decoded from Preeti-font text
+supplied to the author. {[}CHECK EACH AGAINST THE PDF BEFORE
+SUBMISSION.{]} Dates are Bikram Sambat (BS); the Nepali fiscal year runs
+from Shrawan to Asar (mid-July to mid-July).}
+
+\subsubsection{Paid-Up Capital Floors}\label{subsec-paidup-floors}
+
+NRB circular no. 25 (2063/64, dated 2064-01-02 BS) set a minimum paid-up
+capital of NPR 200 crore (NPR 2,000 mn) for national-level commercial
+banks by the end of Asar 2070 (Nepal Rastra Bank 2007). It permitted up
+to 20\% from other primary-capital sources and established annual
+sanctions: withheld dividends, then a deposit ban, then a lending ban,
+then a ban on all business except loan recovery and deposit repayment,
+and finally licence cancellation. Circular no. 02 (2070/71, dated
+2070-04-27 BS) removed the 20\% allowance and required compliance in
+ordinary paid-up shares by the end of Asar 2071 (Nepal Rastra Bank
+2013). All 16 panel banks exceeded NPR 2,000 mn in the pre-mandate
+window (minimum NPR 2,031 mn), so that earlier floor no longer bound.
+
+Directive 23, point 4 of Unified Directive 2073, implementing the FY
+2072/73 Monetary Policy, raised minimum paid-up capital for
+national-level commercial banks to NPR 800 crore (NPR 8,000 mn) (Nepal
+Rastra Bank 2016). Existing banks had to reach NPR 8,000 mn by the end
+of Asar 2074 (mid-July 2017) and submit a capital plan by the end of
+Bhadra 2072 for publication on their websites. Bonus shares proposed
+from FY 2073/74 accounts could count toward the floor, while banks short
+at the deadline faced bans on cash dividends and bonus shares as well as
+restrictions on deposit taking, lending, and branch opening. Point 6
+defines paid-up capital as ordinary-share capital, including bonus and
+rights shares, corresponding to \texttt{A.\ PAID-UP\ CAPITAL} on the
+bulletin balance sheet. Mergers were also permitted under the earlier
+circular's combined-capital rule. Because capital plans were due by
+Bhadra end 2072, the policy was known at or before the start of the
+Asar--Mangsir 2072 pre-mandate window even though the directive does not
+state the announcement month. Only three banks raised paid-up capital
+inside the pre-mandate window, with a median pre-window share of total
+raise equal to 0.00 (Section (\textbf{subsec-paidup-bound?})).
+
+\subsubsection{Leverage-Ratio Floor and Concurrent
+Shocks}\label{subsec-leverage-shocks}
+
+NRB's Capital Adequacy Framework 2015 introduced a 4\% Basel III
+leverage ratio (Basel Committee on Banking Supervision 2014) (Tier 1
+capital over an exposure measure) with a parallel run from Poush end
+2072 to Asar end 2073 (mid-July 2016) (Nepal Rastra Bank 2015). Because
+the framework noted that the final ratio might be revised later without
+specifying a later figure, 4\% is applied throughout. The empirical
+ratio (capital fund over total assets) is an approximation because
+capital fund includes Tier 2 capital and total assets differs from the
+regulatory exposure measure (Section Section~\ref{sec-limitations}).
+Across the 16 banks, the paid-up dose and leverage dose correlate at
+\(-0.26\).
+
+Two major shocks occurred near the pre-mandate window: the Gorkha
+earthquake of Baisakh 12, 2072 (April 2015) (National Planning
+Commission, Government of Nepal 2015) two months earlier, and the
+2015--16 India--Nepal border blockade {[}CITATION NEEDED for dates{]}
+overlapping the window. NRB circulars 22--30 of 2071/72 introduced
+borrower relief (reconstruction refinancing and loan-classification
+relief), and circulars 07 and 12 of 2072/73 (dated 2072-07-10 and
+2072-09-30) added relief for ``the recently arisen difficult situation''
+without naming its cause. Period fixed effects absorb common shocks,
+while bank-level exposure differences correlated with dose remain a
+potential threat because bank-level shock exposure data are unavailable
+(Section Section~\ref{sec-limitations}).
+
+\section{Data}\label{sec-data}
+
+NRB publishes monthly \emph{Banking and Financial Statistics} bulletins
+as PDFs (Nepal Rastra Bank 2013-\/-2026), from which balance sheets and
+profit-and-loss statements are extracted using the companion paper's
+pipeline (\textbf{paper1companion?}). On the balance sheet, \(r_{i,t}\)
+is \texttt{a.\ Interbank\ Lending} under
+\texttt{3\ SHARE\ \&\ OTHER\ INVESTMENT} (assets), \(c_{i,t}\) is
+\texttt{b.\ Interbank\ Borrowing} under \texttt{2\ BORROWINGS}
+(liabilities), and \(K_{i,t}\) is \texttt{1\ CAPITAL\ FUND}. The five
+covariates are size (sum of the ten top-level asset rows), capital
+ratio, liquidity ratio, loans over deposits, and NRB borrowing over
+total borrowing (Appendix B).
+
+The corpus contains 156 bulletins, 4,094 institution-month balance
+sheets, and 42 institutions. Panel construction applies five rules:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Bulletins re-issued as \texttt{-NEW} replace the original release
+  (1,844 balance-sheet rows superseded).
+\item
+  Cells missing a required field are set to missing (22 bank-month
+  cells).
+\item
+  Only commercial (``Class A'') banks are retained, excluding 9 of 42
+  institutions.
+\item
+  The network sample begins in Asar 2072, the first month with a
+  reconstructed network.
+\item
+  Banks must appear in every month under the companion paper's
+  complete-case rule.
+\end{enumerate}
+
+The resulting panel contains \(N = 16\) commercial banks across
+\(T = 133\) observed months from Asar 2072 to Shrawan 2083 (134 calendar
+months minus Kartik 2078, which is absent from the bulletins). For the
+total-effect panel, the same 16 banks extend back to Baisakh 2070, with
+Chaitra 2071, Baisakh 2072, and Jestha 2072 missing due to missing
+extracted rows.
+
+\subsection{Extraction Audit and Sample
+Window}\label{subsec-extraction-audit}
+
+Because item numbers shift across bulletin eras, lettered sub-items
+recur under different parents, early bulletins omit a liabilities total,
+and rows interleave across banks, the parser matches normalized label
+text and parent sections, tracks balance-sheet sides per bank, and
+treats an absent optional row as zero only inside a sum.
+Accounting-identity audits check three identities per
+sheet---liabilities sum to \texttt{TOTAL\ Liabilities}, assets sum to
+\texttt{TOTAL\ ASSETS}, and total liabilities equal total
+assets---alongside single-digit values (``fragments'') that indicate
+split numbers (Figure\textasciitilde{}\ref{fig-extraction-audit},
+Appendix C).
+
+From Baisakh 2070 through Falgun 2075 (pre-mandate window, transition,
+and 32 post-mandate months; \(6 + 7 + 32 = 45\) network months),
+96--100\% of sheets pass every identity in each bulletin with 0--0.3
+fragments per sheet and a 0.00\% median asset-sum gap. From Chaitra 2075
+onward, pass rates drop to 0--31\% in Chaitra 2075--Asar 2077 and 0--8\%
+from Magh 2079 onward (median asset-sum gaps of 28--48\%), whereas
+reported totals still balance in 100\% of sheets reporting both totals,
+and asset-identity pass rates by fiscal year run 100\% through FY
+2074/75 and then 71\%, 22\%, 28\%, 91\%, 50\%, and \(\le 2\%\).
+
+The main sample therefore ends at Falgun 2075. All six pre-mandate
+bulletins used to construct fixed doses pass every identity for all 16
+banks. This cutoff is a sample choice rather than a data repair; the
+full panel through Shrawan 2083 appears in Appendix F only, where
+extraction noise inflates dose standard errors above clean-window
+standard errors despite 88 additional months. Missing values are never
+imputed because missingness is non-random (Little and Rubin 2019),
+leaving \(N = 16\) of 33 commercial-bank labels over \(T = 133\) months
+(Section Section~\ref{sec-robustness}).
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{src/open_nrb_causal/results/figures/extraction_audit_20261212.png}
+
+}
+
+\caption{\label{fig-extraction-audit}Balance-sheet accounting-identity
+pass rates and extraction audit diagnostics across NRB bulletins.}
+
+\end{figure}%
+
+\subsection{Reconstructed Interbank Network and
+Variables}\label{subsec-network-variables}
+
+Because bilateral exposures are unpublished, the companion paper
+(\textbf{paper1companion?}) reconstructs a monthly matrix \(\hat W_t\)
+for the 16 banks by fitting published lending and borrowing marginals
+under a capital-proportional exposure cap and temporal smoothing. The
+matrix \(\hat W_t\) serves strictly as an exposure-weighting matrix
+rather than a validated network because no bilateral ground truth exists
+in Nepal, an ablation removing KL pressure on the latent posterior
+differs by a relative distance of \(1.5\times 10^{-5}\) (showing
+marginal projection, the cap, and smoothing dominate), and the RAS
+baseline (Deming and Stephan 1940) targets the same marginals with a
+different fitting rule (Section Section~\ref{sec-limitations}).
+Comparison with RAS on real data uses a training-aligned
+temporal-stability criterion and is therefore not treated as validation.
+
+\textbf{Doses.} With \(\text{PU}_{it}\) denoting paid-up capital,
+\(K_{it}\) capital fund, and \(A_{it}\) the sum of top-level asset
+items, the treatment doses are:
+
+\begin{flalign}
+d^{pu}_{it} = \frac{8{,}000 - \text{PU}_{it}}{A_{it}}, \qquad d^{lev}_{it} = 0.04 - \frac{K_{it}}{A_{it}},
+\label{eq:doses}
+\end{flalign}
+
+each frozen at its bank mean over Asar--Mangsir 2072 (\(\bar d_i\)).
+Fourteen of 16 banks sit below the paid-up floor in the pre-window
+(ADBNL and RBB sit above), with paid-up capital ranging from NPR 2,031
+to 9,861 mn (median 2,985) and \(\bar d^{pu}_i \in [-0.016, 0.134]\) (SD
+\(0.044\)). One bank sits below the leverage floor, with
+\(\bar d^{lev}_i \in [-0.081, 0.0003]\) (SD \(0.020\)). The design
+document initially specified only the leverage dose; the paid-up dose
+was added after the leverage-dose estimates returned null and showed
+that the leverage floor was slack (Section
+(\textbf{subsec-paidup-bound?})). The paid-up estimates are therefore
+not pre-specified, while timing, sample, controls, estimator, and
+inference remain identical across both doses.
+
+\textbf{Outcomes.} Profit-and-loss lines are fiscal-year-to-date
+cumulative, with a median ratio of Shrawan (first-month) NIM to prior
+Asar (twelfth-month) NIM of \(0.087 \approx 1/12\). Monthly figures
+between quarter ends are unreliable: in the clean window, NIM is
+negative in 0\% of cells at quarter-end months versus 32--41\% of cells
+in non-quarter months, including Shrawan, which requires no differencing
+(Appendix A). Quarterly flows are therefore constructed as quarter-end
+YTD minus the prior quarter-end YTD of the same fiscal year, divided by
+quarter-end assets, without reading non-quarter months. The four
+outcomes are NIM (interest income minus interest expense), net profit,
+loan-loss provisions, and loans written off. A blank written-off row in
+a month where a bank reports other P\&L lines is coded as zero, with
+blank treated as missing in a robustness check (Appendix E).
+
+\textbf{Controls.} Controls consist of pre-window means of the liquidity
+ratio, loan-to-deposit ratio, NRB-borrowing share, and log assets, each
+interacted with the post indicator. These match the companion paper's
+covariates while omitting the capital ratio, which defines the leverage
+dose.
+
+\textbf{Exposure.} Network exposure is
+\(E_{it} = \sum_j \hat W_{ij,t}\,\bar d_j\), the exposure-weighted sum
+of counterparties' frozen doses (Aronow and Samii 2017). Across
+post-mandate cells, the correlation between \(\bar d_i\,\text{post}_t\)
+and \(E_{it}\,\text{post}_t\) is \(0.10\)--\(0.18\), allowing separate
+identification of own-dose and network-exposure terms.
+
+\section{Results}\label{sec-results}
+
+\subsubsection{The Leverage Floor Was
+Slack}\label{subsec-leverage-slack}
+
+Before the mandate, 1 of 16 banks fell below the 4\% leverage floor, and
+in the clean bulletins no bank-month falls below 4\% during FY 2073/74
+-- 2075/76. Table\textasciitilde{}\ref{tab:leverage_total} reports total
+effects (Equation\textasciitilde(\ref{eq:total_effect})) for leverage
+headroom.
+
+\begin{table}[htbp]
+\centering
+\caption{Total effect of the leverage dose on quarterly outcomes, Baisakh 2070 -- Falgun 2075.}
+\label{tab:leverage_total}
+\begin{tabular}{lccccc}
+\toprule
+Outcome & $\beta$ (SE) & Wild $p$ & Lead $\beta$ (wild $p$) & Obs. & Clusters \\
+\midrule
+NIM & $0.0196$ ($0.0270$) & $0.566$ & $-0.0066$ ($0.440$) & $284$ & $16$ \\
+Net profit & $-0.0073$ ($0.0178$) & $0.714$ & $0.0078$ ($0.690$) & $290$ & $16$ \\
+Provisions & $0.0119$ ($0.0103$) & $0.334$ & $0.0019$ ($0.760$) & $268$ & $16$ \\
+Loans written off & $-0.0020$ ($0.0015$) & $0.280$ & --- ($0.400$) & $290$ & $16$ \\
+\bottomrule
+\end{tabular}
+
+\small
+\textit{Notes:} Outcomes are quarterly flows divided by quarter-end total assets. All specifications include bank and quarter fixed effects and frozen pre-window controls interacted with $\text{post}_t$. Standard errors are CR1 clustered by bank; $p$-values are from the WCR wild-cluster bootstrap (Webb weights, $9{,}999$ draws). Blank entries for loans written off are coded as zero when other profit-and-loss lines are reported (Appendix~E).
+
+\end{table}
+
+None of the four coefficients is statistically significant or survives
+multiple-testing adjustment, and pre-period leads are flat. A one-SD
+higher leverage dose shifts quarterly NIM by about 5\% of its pre-period
+mean, and with SE \(0.0270\) and
+\(\text{MDE} \approx 3.0 \times \text{SE}\), the design detects a one-SD
+effect of about \(0.0016\) per quarter (20\% of the pre-period NIM mean
+of \(0.0080\); net profit MDE is about 26\% of its pre-period mean of
+\(0.0042\)). Because the constraint did not bind, \(\beta\) measures
+headroom above a non-binding threshold rather than forced
+recapitalisation. Reporting these estimates separates the two
+instruments during 2016--18 and serves as a design check on the
+pre-specified dose showing that the estimator, sample, and inference
+find no effect where the constraint did not bind, even though a
+slack-constraint null does not rule out all potential biases in the
+paid-up estimates.
+
+\subsubsection{The Paid-Up Floor Bound}\label{subsec-paidup-bound}
+
+Table\textasciitilde{}\ref{tab:paidup_first_stage} reports total effects
+of \(\bar d^{pu}_i\) on quarter-end stock
+
+Table\textasciitilde{}\ref{tab:paidup_first_stage} reports the total
+effect of the paid-up dose \(\bar d^{pu}_i\) on quarter-end
+balance-sheet stocks.
+
+\begin{table}[htbp]
+\centering
+\caption{First stage and balance-sheet growth under the paid-up capital dose.}
+\label{tab:paidup_first_stage}
+\begin{tabular}{lcc}
+\toprule
+Outcome & $\beta$ & Wild $p$ (lead $\beta$, wild $p$) \\
+\midrule
+Paid-up capital / pre-window assets & $0.358$ & $0.005$ ($-0.037$, $0.280$) \\
+Log paid-up capital & $9.99$ & $0.009$ ($-0.83$, $0.250$) \\
+Log assets & $3.04$ & $0.062$ ($-0.82$, $0.088$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One within-sample SD of paid-up dose raises paid-up capital by about
+\(0.44\) log points (\(\approx 55\%\)) over the post period. Because
+\(\beta\) averages across all post quarters---many before banks reached
+the floor---\(0.358\) is an average post-window shift rather than an
+end-of-window compliance share. The negative log-assets lead (\(-0.82\),
+\(p = 0.088\)) indicates faster pre-mandate asset growth among
+higher-dose (mostly smaller) banks, examined further in Subsection
+(\textbf{subsec-profitability?}).
+
+Bank-level compliance patterns (Figure 2) reinforce the regression first
+stage. At Asar 2075, 10 of 16 banks hold paid-up capital in
+\([8{,}000, 8{,}400)\) and 11 in \([8{,}000, 8{,}800)\), whereas every
+placebo threshold has at most one bank in a matching window (two at
+7,000). Among the 14 banks below NPR 8,000 mn in Mangsir 2072, the ratio
+of capital raised to initial shortfall falls between \(1.00\) and
+\(1.04\) for 10 banks (median \(1.01\)), while OLS across all 16 banks
+gives \(\text{raise} = 1{,}627 + 0.68 \times \text{shortfall}\)
+(\(R^2 = 0.73\), permutation \(p = 0.0004\)) because ADBNL
+(\(+4{,}077\)) and RBB (\(+416\)) were already above the floor yet still
+raised capital; exceptions among shortfall banks are Global (\(1.48\)),
+SBL (\(1.08\)), Kumari (\(0.85\)), and NMB (\(0.90\)). Initial rank does
+not predict ending level among the 14 shortfall banks (Spearman
+\(\rho = 0.011\), \(p = 0.97\)), and the coefficient of variation drops
+from \(0.41\) to \(0.05\) (ending median \(8{,}043\), range
+\(7{,}163\)--\(8{,}888\)). Annual capital raises total NPR 3.4--6.8 bn
+in FY 2069/70 -- 2071/72, then 13.5 bn in FY 2072/73, 33.6 bn in FY
+2073/74, and 26.7 bn in FY 2074/75; four banks reached 8,000 by Asar
+2074 (ADBNL and RBB already above; Global and NBL in Asar 2074), 11
+crossed 2--15 months later (mostly Bhadra--Chaitra 2074), 15 of 16
+reached it inside the clean window (Kumari stood at NPR 7,163 mn at
+Falgun 2075 for reasons not established), and only Global, Laxmi, and
+NMB raised paid-up capital inside the pre-mandate window (median
+pre-window share of total raise \(0.00\), maximum \(0.24\)).
+
+Because \(\bar d^{pu}_i = 8{,}000/A_i - \text{PU}_i/A_i\) and variation
+in \(8{,}000/A_i\) (\(0.053\)--\(0.192\)) exceeds variation in
+\(\text{PU}_i/A_i\) (\(0.023\)--\(0.082\)), the dose correlates strongly
+with inverse size. Threshold clustering, unit raise-to-shortfall
+matching, and rank erasure distinguish a floor from smooth convergence;
+fixed log assets \(\times\) post is included in all fits; and the first
+stage holds without either merging bank or with an SBL-plus-Lumbini
+pro-forma (\(p = 0.008\)--\(0.034\); Section
+Section~\ref{sec-robustness}). With a dose-specific linear trend over
+the full panel, \(\beta\) is \(0.39\) (\(p = 0.018\)) with a significant
+lead (\(0.22\), \(p = 0.001\)), whereas a trend fitted only on
+pre-period cells yields \(\beta = 0.89\) (\(p = 0.010\)) by
+extrapolating a noisy pre slope (\(-0.168/\text{yr}\), SE \(0.11\))
+roughly two years forward, with a smoothness breakdown value of
+\(M^* = 0.118\) per year (\(0.70\times\) the estimated pre slope).
+
+\paragraph{Bank-level compliance (Figure~2).}
+\begin{itemize}
+\item \textbf{Bunching.} At Asar 2075, $10$ of $16$ banks hold paid-up capital in $[8{,}000, 8{,}400)$ NPR million and $11$ hold paid-up capital in $[8{,}000, 8{,}800)$ NPR million. Every placebo threshold contains at most one bank in a matching-width band (two at $7{,}000$).
+\item \textbf{Capital raised matches shortfall.} Among the $14$ banks below the NPR $8{,}000$ million floor in Mangsir 2072, the ratio of capital raised to initial shortfall lies in $1.00$--$1.04$ for $10$ banks (median $1.01$). Across all $16$ banks, OLS yields $\text{raise} = 1{,}627 + 0.68 \times \text{shortfall}$ ($R^2 = 0.73$, permutation $p = 0.0004$), where the intercept and below-unity slope reflect the two banks already above the floor that still raised capital ($\text{ADBNL} +4{,}077$, $\text{RBB} +416$). Exceptions among shortfall banks are Global ($1.48$), SBL ($1.08$), Kumari ($0.85$), and NMB ($0.90$).
+\item \textbf{Convergence to the floor rather than rank-preserving catch-up.} Initial rank does not predict ending paid-up capital among the $14$ shortfall banks (Spearman $\rho = 0.011$, $p = 0.97$). The coefficient of variation falls from $0.41$ to $0.05$ (ending median $8{,}043$, range $7{,}163$--$8{,}888$).
+\item \textbf{Timing and anticipation.} Aggregate paid-up raises rise from NPR $3.4$--$6.8$ billion per year in FY 2069/70--2071/72 to NPR $13.5$ billion in FY 2072/73, NPR $33.6$ billion in FY 2073/74 (the deadline year), and NPR $26.7$ billion in FY 2074/75. Four banks met the NPR $8{,}000$ million threshold by Asar 2074 (ADBNL and RBB already above; Global and NBL reaching it in Asar 2074), while $11$ crossed $2$--$15$ months later (predominantly Bhadra--Chaitra 2074, consistent with FY 2073/74 bonus-share capitalisation) and $15$ of $16$ complied within the clean window (Kumari stood at NPR $7{,}163$ million at Falgun 2075). Only Global, Laxmi, and NMB raised paid-up capital inside the pre-mandate window, with a median pre-window share of total raise equal to $0.00$ (maximum $0.24$).
+\end{itemize}
+
+\paragraph{Floor versus size trend.}
+
+Because \(\bar d^{pu}_i = 8{,}000/A_i - \text{PU}_i/A_i\) and variation
+in \(8{,}000/A_i\) (\(0.053\)--\(0.192\)) exceeds variation in
+\(\text{PU}_i/A_i\) (\(0.023\)--\(0.082\)), the paid-up dose correlates
+strongly with inverse pre-mandate asset size. Sharp bunching at NPR
+\(8{,}000\) million, unit-slope raise-to-shortfall matching, and rank
+erasure distinguish a binding regulatory floor from smooth size
+convergence. In addition, frozen log assets \(\times \text{post}_t\) is
+included in every specification, and the first stage holds when dropping
+either merging bank or using an SBL-plus-Lumbini pro-forma
+(\(p = 0.008\)--\(0.034\);
+Section\textasciitilde{}\ref{sec:robustness}). Adding a dose-specific
+linear trend yields \(\beta = 0.39\) (\(p = 0.018\)) over the full
+panel---though the pre-period lead then rejects (\(0.22\),
+\(p = 0.001\))---and \(\beta = 0.89\) (\(p = 0.010\)) when extrapolated
+from pre-period cells alone (slope \(-0.168/\text{yr}\),
+\(\text{SE} = 0.11\); smoothness breakdown \(M^* = 0.118/\text{yr}\), or
+\(0.70\times\) the pre-period slope).
+
+\subsubsection{6.3 Profitability: suggestive, not
+robust}\label{profitability-suggestive-not-robust}
+
+\begin{table}[htbp]
+\centering
+\caption{Total effect of the paid-up dose on profit-and-loss outcomes.}
+\label{tab:paidup_pnl}
+\begin{tabular}{lcccc}
+\toprule
+Outcome & $\beta$ & Wild $p$ & Lead $p$ & 1-SD effect / pre mean \\
+\midrule
+NIM & $-0.057$ & $0.002$ & $0.840$ & $-0.0025 / 0.0080$ ($-31\%$) \\
+Net profit & $-0.041$ & $0.021$ & $0.870$ & $-0.0018 / 0.0042$ ($-43\%$) \\
+Provisions & $-0.001$ & $0.910$ & $0.940$ & $\approx 0$ \\
+Loans written off (blank $= 0$) & \multicolumn{4}{c}{\textit{[Insert paid-up dose $\times$ written-off from \texttt{reviewer\_checks\_main.md}]}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across these four tests, Holm adjustment retains NIM (adjusted
+\(p = 0.008 = 4 \times 0.002\)) and Benjamini--Hochberg retains NIM and
+net profit. Three checks show that these estimates are not robust::
+
+\begin{enumerate}
+\item \textbf{Event-study (Figure~3).} Without trends, NIM event-study coefficients by fiscal year are small prior to the mandate ($0.0014$, $p = 0.80$; $-0.0003$, $p = 0.94$), small in transition ($-0.011$, $p = 0.38$), and negative across post bins ($-0.064$, $-0.060$, and $-0.040$; $p = 0.002$, $0.001$, $0.006$), while net profit has post bins of $-0.039$, $-0.047$, and $-0.033$ ($p = 0.047$, $0.013$, $0.019$) and transition near zero..
+\item \textbf{Denominator growth.} Dividing by frozen pre-window assets rather than current assets shifts NIM to $-0.021$ ($p = 0.38$; 95% interval $[-0.055, 0.012]$, SE $0.016$) and net profit to $-0.020$ ($p = 0.56$), indicating that faster asset growth at higher-dose banks (Table~\ref{tab:paidup_first_stage}) accounts for most of the ratio decline while leaving the remaining estimate imprecise.
+\item \textbf{Sensitivity to dose-specific trends.}  Adding a whole-panel linear trend shifts NIM to $-0.017$ ($p = 0.52$) and net profit to $+0.028$ ($p = 0.100$), while a trend estimated on pre-period cells alone gives NIM $= +0.020$ ($p = 0.66$, SE $0.036$, 95% interval $[-0.056, 0.096]$ at $M = 0$). The pre slope for NIM is $-0.030/\text{yr}$ (SE $0.012$) despite flat pre-period bin means because it relies on within-year variation in an unbalanced pre-sample (5–7 quarters per bank, only Q1–Q2 of FY 2071/72 with no bulletins for Chaitra 2071 – Jestha 2072, and a single-quarter reference bin), leaving roughly 2.5 years of data unable to separate a level shift from a slope.
+\end{enumerate}
+
+Although pre-mandate log-asset convergence (\(-1.12, -0.45, 0\)) did not
+depress pre-mandate NIM, and although the NIM estimate survives a joint
+horse race against leverage headroom (\(-0.057\), \(p = 0.017\),
+vs.~\(0.015\), \(p = 0.16\)) and leave-one-bank-out checks (\(-0.071\)
+to \(-0.049\), \(|t| \ge 5.1\)), net profit loses significance when
+excluding NBL (\(-0.020\), \(t = -1.28\)), in the joint horse race
+(\(p = 0.127\)), or under pre-only trend adjustment (\(p = 0.81\)). We
+therefore classify the profitability response as suggestive rather than
+robust.
+
+Before the mandate, higher-dose banks already grew faster in log assets
+(pre-period bins \(-1.12\), \(-0.45\), \(0\)) without lower NIM per unit
+of assets; in a joint regression with leverage headroom, NIM loads on
+paid-up dose (\(-0.057\), \(p = 0.017\)) rather than leverage headroom
+(\(0.015\), \(p = 0.16\)), with leave-one-bank-out values from
+\(-0.071\) to \(-0.049\) (\(\vert{}t\vert{} \ge 5.1\)). Net profit, by
+contrast, is \(-0.020\) (\(t = -1.28\)) without NBL, has \(p = 0.127\)
+in the joint fit, and is null with the pre-only trend (\(p = 0.81\)), so
+the profitability response remains suggestive rather than established or
+ruled out.
+
+\subsubsection{Spillovers Through the Interbank
+Network}\label{subsec-spillovers}
+
+Estimating Equation\textasciitilde(\ref{eq:spillover}) with paid-up
+exposure, \(E^{pu}_{it} = \sum_j W_{ij,t}\,\bar d^{pu}_j\) (not
+pre-specified), yields null spillover coefficients \(\gamma\) across
+every outcome under both \(\widehat{W}\) and RAS
+(Table\textasciitilde{}\ref{tab:paidup_spillover}), with own NIM dose at
+\(-0.080\) (wild \(p = 0.12\)) under \(\widehat{W}\) and \(-0.074\)
+(\(p = 0.18\)) under RAS.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{src/open_nrb_causal/results/figures/did_forest_20261212.png}
+
+}
+
+\caption{\label{fig-did-forest}Pooled difference-in-differences
+estimates and 95\% confidence intervals for own dose and network
+exposure across outcomes and sample windows.}
+
+\end{figure}%
+
+\paragraph{Paid-up exposure (primary test).}
+
+Evaluating \eqref{eq:spillover} with exposure constructed from the
+binding paid-up dose, \(E^{pu}_{it} = \sum_j W_{ij,t}\,\bar d^{pu}_j\),
+yields null spillover estimates \(\gamma\) across every outcome under
+both \(\widehat{W}\) and the RAS baseline
+(Table\textasciitilde{}\ref{tab:paidup_spillover}). Own-dose NIM
+coefficients in this post-network-conditional specification are
+\(-0.080\) (\(p = 0.12\)) under \(\widehat{W}\) and \(-0.074\)
+(\(p = 0.18\)) under RAS.
+
+\begin{table}[htbp]
+\centering
+\caption{Wild-bootstrap $p$-values for the paid-up network spillover coefficient $\gamma$ in \eqref{eq:spillover}.}
+\label{tab:paidup_spillover}
+\begin{tabular}{lcc}
+\toprule
+Outcome & Wild $p$ ($\widehat{W}$) & Wild $p$ (RAS) \\
+\midrule
+NIM & $0.405$ & $0.439$ \\
+Net profit & $0.853$ & $0.673$ \\
+Provisions & $0.994$ & $0.711$ \\
+Loans written off (blank $= 0$) & $0.516$ & $0.294$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Leverage exposure (secondary test).}
+
+Equation\textasciitilde(\ref{eq:spillover}) with leverage exposure
+(pre-specified) likewise yields null \(\gamma\) across all four
+outcomes: NIM (\(p = 0.183\) under \(\widehat{W}\), \(p = 0.084\) under
+RAS), net profit and provisions (\(p \ge 0.17\)), and loans written off
+(\(p = 0.715\) / \(0.430\)). Every other pooled coefficient is null
+except own NIM dose at \(0.082\) (\(p = 0.040\)) under \(\widehat{W}\)
+and \(0.088\) (\(p = 0.011\)) under RAS, which halves without exposure
+terms (\(0.043\), \(p = 0.21\)) and halves again when adding 2070--71
+pre-period quarters (\(0.020\), \(p = 0.566\);
+Table\textasciitilde{}\ref{tab:spec_sensitivity}), motivating
+Equation\textasciitilde(\ref{eq:total_effect}) for headline \(\beta\)
+and Equation\textasciitilde(\ref{eq:spillover}) for \(\gamma\). Joint
+post-bin tests in the leverage-exposure specification
+(Table\textasciitilde{}\ref{tab:joint_wald}) reject at 5\% only for NIM
+exposure (\(p = 0.038\)), which does not survive Holm or BH within the
+eight joint tests (minimum Holm \(p = 0.302\)) or across all 16 pooled
+DiD tests (minimum Holm \(p = 0.178\)), with nearly constant
+coefficients across transition and post bins (\(-1.5\times 10^{-4}\) to
+\(-1.2\times 10^{-4}\)) relative to the single Ashwin 2072 reference
+quarter. In monthly full-panel event studies (Appendix F), 16 of 96 bin
+tests have \(p < 0.05\) (versus \(4.8\) expected under the null), with
+none surviving Holm or BH.
+
+\begin{table}[htbp]
+\centering
+\caption{Joint wild-bootstrap Wald tests ($H_0$: all post bins $= 0$) for the main leverage specification.}
+\label{tab:joint_wald}
+\begin{tabular}{lcc}
+\toprule
+Outcome & Dose $\times$ post ($W$, $p$) & Exposure $\times$ post ($W$, $p$) \\
+\midrule
+NIM & $26.9$, $0.137$ & $30.6$, $0.038$ \\
+Net profit & $5.05$, $0.498$ & $19.0$, $0.548$ \\
+Provisions & $7.00$, $0.477$ & $26.3$, $0.124$ \\
+Loans written off & $0.408$, $0.970$ & $4.08$, $0.300$ \\
+\bottomrule
+\end{tabular}
+
+\small
+\textit{Notes:} With 16 clusters the CR1 Wald statistic is heavy-tailed ($W = 19$ has bootstrap $p = 0.55$). Bootstrap $p$-values are reported.
+
+\end{table}
+
+RAS and \(\widehat{W}\) estimates align closely (own NIM dose \(0.082\)
+vs.~\(0.088\) for leverage; \(-0.080\) vs.~\(-0.074\) for paid-up),
+showing robustness to cap, smoothing, and marginal fitting rather than
+validating either network.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{src/open_nrb_causal/results/figures/event_study_20261212.png}
+
+}
+
+\caption{\label{fig-event-study}Fiscal-year event-study estimates and
+95\% confidence intervals for own dose and network exposure across
+outcomes and sample windows.}
+
+\end{figure}%
+
+\paragraph{Statistical power and MDEs.}
+
+Table\textasciitilde{}\ref{tab:mde} reports standardised minimum
+detectable effects (the within-bank SD outcome change induced by a
+one-SD higher regressor at \(80\%\) power). Because including the
+exposure level \(\rho E_{it}\) absorbs \(86\)--\(93\%\) of within-bank
+exposure variation (leaving only \(1.9\)--\(3.8\%\) of total exposure
+spread once fixed effects, controls, and own dose are partialled out), a
+one-SD shift in \(E_{it}\,\text{post}_t\) lies far outside the
+within-bank pre/post variation identifying \(\gamma\). In the main
+quarterly specification, the design can only detect paid-up spillover
+effects of \(1.97\)--\(5.05\) within-bank SDs. We therefore interpret
+the null \(\gamma\) estimates as \emph{no detectable} spillover rather
+than evidence of zero economic transmission.
+
+\begin{table}[htbp]
+\centering
+\caption{Standardised minimum detectable effects (range across the four outcomes and both networks).}
+\label{tab:mde}
+\begin{tabular}{lcccc}
+\toprule
+Specification & Paid-up exposure & Leverage exposure & Paid-up dose & Leverage dose \\
+\midrule
+Main (quarterly, from Asar 2072) & $1.97$--$5.05$ & $3.85$--$7.83$ & $0.63$--$1.99$ & $0.42$--$0.99$ \\
+Clean window (monthly, Appendix~F) & $0.45$--$1.10$ & $0.59$--$1.12$ & $0.31$--$0.64$ & $0.13$--$0.36$ \\
+Full panel (monthly, Appendix~F) & $0.15$--$0.48$ & $0.15$--$0.48$ & $0.09$--$0.31$ & $0.07$--$0.16$ \\
+\bottomrule
+\end{tabular}
+
+\small
+ \textit{Notes:} Standardised MDEs express the outcome response to a one-SD higher regressor in within-bank SDs of the outcome. Dose columns reflect the conditional direct dose term in \eqref{eq:spillover} rather than the headline total effect in \eqref{eq:total_effect}. Dose columns report the own-dose coefficient in the same Equation~(\ref{eq:spillover}) fit, not the headline Equation~(\ref{eq:total_effect}) total effect.
+
+\end{table}
+
+Measured against residual exposure SD after partialling out fixed
+effects, controls, and own dose, the main-specification MDE is
+\(0.06\)--\(0.17\) within-bank SDs for paid-up exposure and
+\(0.08\)--\(0.16\) for leverage exposure; scaled by post-cell SD of
+exposure \(\times\) post (Table\textasciitilde{}\ref{tab:mde}), MDEs are
+higher because only \(3.4\)--\(3.8\%\) of paid-up exposure spread and
+\(1.9\)--\(2.6\%\) of leverage exposure spread remain after partialling
+out those terms (fixed effects remove roughly a third, own dose removes
+almost none, \(\rho E_{it}\) leaves \(13\)--\(14\%\) of post-FE spread
+for paid-up and \(7\)--\(8\%\) for leverage, and fixed covariates
+\(\times\) post leave \(98\%\) or more). Within a bank,
+\(E_{it}\,\text{post}_t\) tracks \(E_{it}\) closely, so \(\gamma\)
+relies on small mandate-period shifts while a one-SD shift lies well
+outside that variation; with main-specification MDEs of roughly two to
+five within-bank SDs for paid-up exposure, the null indicates no
+detectable spillover rather than zero spillover.
+
+\subsection{Robustness}\label{sec-robustness}
+
+\subsection{Specification Sensitivity, Denominator Decomposition, and Weighting} \label{subsec:subsec-spec-weighting}
+
+\begin{table}[htbp]
+\centering
+\caption{Leverage-dose NIM coefficient across specifications (wild-bootstrap $p$-values in parentheses).}
+\label{tab:spec_sensitivity}
+\begin{tabular}{lcc}
+\toprule
+Specification & All quarters & Q1 cells only \\
+\midrule
+From Asar 2072, with exposure terms \eqref{eq:spillover} & $0.082$ ($0.051$) & $0.055$ ($0.160$) \\
+From Asar 2072, dose only & $0.043$ ($0.210$) & $0.024$ ($0.420$) \\
+From Baisakh 2070, dose only \eqref{eq:total_effect}, headline & $0.020$ ($0.566$) & $0.008$ ($0.800$) \\
+\bottomrule
+\end{tabular}
+
+\small
+\textit{Notes:} The first row reproduces the main Equation~(\ref{eq:spillover}) fit ($0.082$, $p = 0.040$ in the main run) with a different bootstrap draw.
+\end{table}
+
+Moving down Table\textasciitilde{}\ref{tab:spec_sensitivity} roughly
+halves \(\beta\) at each step, showing sensitivity to post-mandate
+exposure controls and the single Ashwin 2072 reference quarter. Adding
+exposure terms also raises Q1 dose estimates for net profit
+(\(0.036 \to 0.065\)) and provisions (\(0.007 \to 0.050\),
+\(p = 0.044\)), whereas in Equation\textasciitilde(\ref{eq:spillover})
+leave-one-bank-out NIM dose estimates remain positive (\(\widehat{W}\)
+\(0.044\)--\(0.092\), RAS \(0.055\)--\(0.098\)) and Q1-only estimates
+(\(n = 61\)) range from \(0.055\) to \(0.089\), indicating a window
+effect rather than a single-bank effect.
+
+Splitting \(\bar d^{pu}_i\,\text{post}_t\) into its capital term
+(\(-\text{paid-up/assets} \times \text{post}\)) and inverse-size term
+(\(8{,}000/\text{assets} \times \text{post}\)) shows that the capital
+term drives the estimate---NIM \(-0.062\) (wild \(p = 0.012\)), net
+profit \(-0.041\) (\(p = 0.016\))---while the inverse-size term is null
+(NIM \(0.011\), \(p = 0.650\); net profit \(-0.106\), \(p = 0.160\)) and
+correlates \(-0.984\) with log pre-window assets; with frozen pre-window
+assets as denominator, NIM is \(-0.021\) (\(p = 0.38\)) and net profit
+is \(-0.020\) (\(p = 0.56\)) with roughly doubled SEs (Subsection
+(\textbf{subsec-profitability?})).
+
+\subsection{Horvitz--Thompson weighting}\label{subsec-ht-weighting}
+
+Inverse-probability weighting via the Aronow--Samii generalised
+propensity score \parencite{aronow2017estimating,hirano2004propensity}
+performs poorly with \(G = 16\) banks. UHorvitz--Thompson weighting with
+an estimated generalised propensity score (Aronow and Samii 2017; Hirano
+and Imbens 2004) fails overlap at 16 banks: under pooled GPS weights,
+max/mean weight reaches 76, Kish effective sample size
+(\textbf{kish1965survey?}) drops to 30 of 2,016 monthly full-panel cells
+and 9 of 608 monthly clean-window cells, three banks hold most
+clean-window weight (\(\text{NBL } 0.45\), \(\text{NMB } 0.28\),
+\(\text{ADBNL } 0.26\)), and pre-window cells receive \(0.00\) weight
+because nominal exposure rises over time against fixed pre-mandate
+covariates; adding period intercepts and period-specific \(\sigma\)
+raises pre-window weight shares to \(0.08\) and \(0.23\) (ESS 53 and 18)
+but leaves NBL with \(0.50\)--\(0.58\) of clean-window weight and
+produces a full-panel NIM dose of \(-0.159\) (\(p = 0.002\)) absent
+unweighted (\(p = 0.82\)) or in the clean window (\(p = 0.90\)), with
+every trimmed or untrimmed HT variant null except where a few banks hold
+dominant weight (Appendix B).
+
+\subsection{Mergers, Survivorship, and Additional
+Checks}\label{subsec-mergers-checks}
+
+\paragraph{Mergers inside the window.}
+
+NRB institution records list post-merger joint operation dates for SBL
+(21 June 2016, \(\approx\) Asar 2073) and RBB (2 May 2018, \(\approx\)
+Baisakh 2075) (Nepal Rastra Bank 2025) without listing absorbed banks.
+Lumbini's final bulletin is Jestha 2073, SBL's log assets rise by
+\(0.144\) in Asar 2073 (just under the 99th percentile of clean monthly
+changes of \(0.146\); median \(0.021\), \(n = 1{,}679\), versus
+\(\approx +0.34\) for immediate full absorption), and RBB's largest
+monthly change near its date is \(+0.099\). Re-estimating without SBL,
+without RBB, or with an SBL-plus-Lumbini pro-forma (reducing SBL's dose
+from \(0.106\) to \(0.049\)) preserves the first stage (paid-up/assets
+\(p = 0.008\)--\(0.034\)) and the joint NIM coefficient (\(-0.057\) to
+\(-0.061\), \(p = 0.001\)--\(0.014\)), while net profit is significant
+only without RBB (\(p = 0.013\); \(p = 0.14\)--\(0.20\) otherwise).
+
+\paragraph{Survivorship.}
+
+Sixteen of 33 commercial-bank labels meet the complete-case rule across
+all 133 network months, while 21 are complete across the clean window
+alone (BOK, Mega, NCC, NIBL, and Sunrise drop out solely after Falgun
+2075). Excluded banks match the leverage dose (median \(-0.0438\) in
+both groups; Mann--Whitney \(p = 0.25\)) but have smaller pre-window
+assets (median NPR 64.9 bn included vs.~44.5 bn excluded,
+\(p = 0.005\)), and four excluded labels reflect name changes from Magh
+2075 (Citizens \(\to\) Citizen, NBB \(\to\) NBBL, PRABHU \(\to\) Prabhu,
+Civil \(\to\) CBL), so results apply primarily to larger commercial
+banks.
+
+Sixteen of the \(33\) commercial-bank labels satisfy the complete-case
+filter across all \(133\) reconstructed months, whereas \(21\) labels
+are complete over the clean window alone (BOK, Mega, NCC, NIBL, and
+Sunrise drop out solely due to post-Falgun 2075 missingness). Excluded
+banks have identical median leverage dose (\(-0.0438\) in both groups;
+Mann--Whitney \(p = 0.25\)) but smaller median pre-window assets (NPR
+\(64.9\) billion included versus \(44.5\) billion excluded,
+\(p = 0.005\)). Four excluded labels correspond to bank name changes
+from Magh 2075 (\texttt{Citizens}\(\to\)\texttt{Citizen},
+\texttt{NBB}\(\to\)\texttt{NBBL}, \texttt{PRABHU}\(\to\)\texttt{Prabhu},
+\texttt{Civil}\(\to\)\texttt{CBL}). Our sample therefore represents the
+larger commercial banks.
+
+Additional checks confirm that coding blank written-off cells as missing
+rather than zero gives a leverage total effect of \(0.077\) (SE
+\(2.65\), \(p = 0.97\), 7 clusters) and a paid-up total effect of
+\(-0.058\) (\(p = 0.97\), lead \(p = 0.16\), 7 clusters; Appendix E);
+scaling monthly full-panel outcomes by frozen pre-window assets yields
+nulls across all outcomes and networks (minimum \(p = 0.082\));
+row-normalised shares \(\tilde W_{ij,t} = W_{ij,t}/\sum_k W_{ik,t}\)
+with zero exposure for non-lending banks yield null exposure
+coefficients (minimum \(p = 0.161\); monthly full panel minimum
+\(p = 0.107\)) while own provisions dose has \(p = 0.035\)
+(\(\widehat{W}\)) and \(0.023\) (RAS) (2 of 16 conditional
+coefficients); exploratory Katz--Bonacich exposure
+\(\tilde W(I - 0.5\tilde W)^{-1}\bar d\) correlates \(0.965\)
+(\(\widehat{W}\)) and \(0.978\) (RAS) with direct row-normalised
+exposure and yields no significant coefficients (minimum \(p = 0.163\);
+Holm \(p = 1.00\) across eight tests); RAS specifications match
+\(\widehat{W}\) closely; dose \(\times\) post and exposure \(\times\)
+post correlate at \(0.10\)--\(0.18\); and regression discontinuity
+around the 4\% leverage threshold is infeasible because no cell lies on
+the binding side in any sample (\(n_{\text{right}} = 0\); Appendix D).
+
+\begin{itemize}
+\item \textbf{Loans written off coding (Appendix~E).} Coding blank written-off entries as missing rather than zero yields a leverage total effect of $0.077$ ($\text{SE} = 2.65$, $p = 0.97$, $7$ clusters) and a paid-up total effect of $-0.058$ ($p = 0.97$, lead $p = 0.16$, $7$ clusters), confirming that the null finding is invariant to zero-filling.
+\item \textbf{Frozen-size denominator (leverage dose).} Scaling monthly full-panel outcomes by frozen pre-window assets yields null effects across all outcomes and networks (minimum $p = 0.082$).
+\item \textbf{Row-normalised and indirect exposure.} Replacing level exposure with row-normalised shares $\tilde W_{ij,t} = W_{ij,t}/\sum_k W_{ik,t}$ yields null spillover coefficients across all outcomes and networks in the main specification (minimum $p = 0.161$) and monthly full panel (minimum $p = 0.107$). Exploratory Katz--Bonacich exposure $\tilde W(I - 0.5\tilde W)^{-1}\bar d$ correlates $0.965$ ($\widehat{W}$) and $0.978$ (RAS) with direct row-normalised exposure and produces no significant spillover coefficients (minimum $p = 0.163$; Holm-adjusted $p = 1.00$ across all eight tests).
+\item \textbf{RAS baseline network.} All \eqref{eq:spillover} estimates under the RAS baseline closely match those under $\widehat{W}$, indicating insensitivity to the exposure cap and temporal smoothing penalty.
+\item \textbf{Collinearity and regression discontinuity.} The correlation between $\bar d_i\,\text{post}_t$ and $E_{it}\,\text{post}_t$ across post cells is $0.10$--$0.18$. Local-linear regression discontinuity around the $4\%$ leverage threshold is infeasible because no bank-quarter or bank-month lies on the binding side of the cutoff in any sample window ($n_{\text{right}} = 0$; Appendix~D).
+\end{itemize}
+
+\subsection{Limitations}\label{sec-limitations}
+
+\textbf{Identification.} - \emph{Concurrent shocks.} The pre-mandate
+window follows the Baisakh 2072 earthquake (National Planning
+Commission, Government of Nepal 2015) and overlaps the 2015--16 border
+blockade {[}CITATION NEEDED{]} and NRB relief circulars (Subsection
+(\textbf{subsec-leverage-shocks?})). Bank and period fixed effects
+absorb common shocks, but bank-level shock exposure correlated with dose
+is unmeasured. Because capital plans were due by Bhadra 2072 under the
+FY 2072/73 Monetary Policy, the fixed dose is partly post-announcement
+despite small measured pre-window raises (Subsection
+(\textbf{subsec-paidup-bound?})) and an undocumented announcement month.
+Roughly 2.5 years of unbalanced pre-mandate quarters cannot separate a
+level shift from a dose-specific trend (leaving NIM suggestive;
+Subsection (\textbf{subsec-profitability?})), exposure terms have no
+pre-mandate leads because the network starts in Asar 2072, and paid-up
+dose analysis followed the leverage null and policy reading with all
+checks reported.
+
+\textbf{Measurement.} - \emph{The leverage dose is not the regulatory
+ratio.} The empirical leverage dose divides capital fund (Tier 1 plus
+Tier 2) by total assets rather than Tier 1 capital by regulatory
+leverage exposure (Nepal Rastra Bank 2015), attenuating \(\beta\) under
+non-proportional mismatch. Bulletin P\&L data are reliable only at
+quarter ends (Appendix A), restricting the analysis to quarterly flows,
+and coding blank written-off rows as zero (Appendix E) leaves seven
+banks identically zero (roughly six effective clusters).
+
+\textbf{The reconstructed network.} . \(\widehat{W}\) comes from the
+marginal-constrained, capped reconstruction of
+(\textbf{paper1companion?}). Because only the 16 panel banks enter,
+exposures with other institutions, NRB, and foreign banks are excluded
+from \(E_{it}\). Treating \(\widehat{W}\) as fixed omits estimation
+error (which would widen SEs and reinforce nulls), model uncertainty
+across matrices fitting the marginals without bilateral ground truth,
+and single-seed sensitivity (only seed 0 was run); in addition, the
+capital-proportional cap links the mandate directly to \(\widehat{W}\)
+where the cap binds, and training across all 133 months links Falgun
+2075 to post-cutoff Chaitra 2075 via temporal smoothing despite intact
+clean-window marginals.
+
+Interface diagnostics on the saved artifact (lambda\_mi \(0.0\),
+lambda\_smooth \(0.05\), 500 epochs, seed 0) show shape
+\((133, 16, 16)\) over Asar 2072 -- Shrawan 2083 (133 of 134 calendar
+months; Kartik 2078 missing outside the 45-month main window), no
+non-finite or degenerate periods, marginals matching the bulletins, and
+implied cap \(\kappa = 0.05\) binding on 7.0\% of entries across all
+months and 1.9\% in the main window. Across the 720 main-window
+bank-months, zero lending appears in 398 bank-months and zero borrowing
+in 465, and marginal fit differs across methods: RAS matches lending
+totals closely (max deviation NPR 41 mn, preserving every zero) with
+borrowing deviations up to NPR 8,290 mn, whereas \(\widehat{W}\) matches
+borrowing totals more closely (max deviation NPR 438 mn) while assigning
+positive borrowing above NPR 1 mn to all 465 zero-borrowing bank-months
+(median NPR 101 mn) and positive lending above NPR 1 mn to 249 of 398
+zero-lending bank-months (median NPR 27 mn; max lending deviation NPR
+2,311 mn). Even so, exposure under \(\widehat{W}\) and RAS correlates
+\(0.968\) across the 400 post-mandate cells of the main window
+(\(0.939\) across all 720 cells; \(0.849\) across the 1,576 post cells
+of the full panel), indicating insensitivity to fitting differences,
+cap, and smoothing rather than network validity.
+
+Published lending and borrowing totals do not balance within the 16
+banks---differing by more than 1\% in 43 of 45 months (median relative
+gap \(0.32\), max \(0.93\)), with worst marginal misses tracking the gap
+(Spearman \(0.93\) for each) and RAS placing the full gap on borrowing
+while \(\widehat{W}\) splits it---partly because panel banks trade with
+outside institutions (\textbf{paper1companion?}). Two diagnostics were
+not run and are noted without numbers: digit-fragment shares inside
+marginal lines and a clean-window-only reconstruction..
+
+\textbf{Scope.} The sample covers 16 large commercial banks; excluded
+banks are smaller (Subsection (\textbf{subsec-mergers-checks?})), where
+an absolute floor has larger relative scale, and Kumari remains below
+NPR 8,000 mn at Falgun 2075 (NPR 7,163 mn) for reasons not established.
+
+\subsection{Conclusion}\label{conclusion}
+
+Nepal's NPR 8,000 million paid-up capital floor bound across commercial
+banks. Banks raised paid-up capital close to the requirement and near
+the deadline, initial rank did not predict final capital, and raises
+matched shortfalls close to one-for-one, supported by first-stage
+regressions despite sensitivity to dose-specific trends. The concurrent
+4\% Basel III leverage floor did not bind and leverage headroom predicts
+no outcomes, providing a design check on the pre-specified framework.
+
+Whether the paid-up floor reduced profitability remains uncertain. NIM
+per unit of assets fell at higher-dose banks after the mandate with flat
+pre-period coefficients, but faster asset growth in the denominator
+accounts for most of the shift: scaling by pre-mandate assets lowers the
+estimate and removes significance, and confidence intervals under
+pre-period trends include both zero and the no-trend point estimate. No
+spillover appears through the reconstructed interbank network under
+either dose, though main-specification MDEs of roughly two or more
+within-bank SDs per SD of exposure mean only large spillovers are ruled
+out.
+
+Three lessons extend beyond Nepal:
+
+\begin{itemize}
+\item
+  The effect of an absolute capital floor can be assessed directly from
+  paid-up capital distributions (bunching, raise relative to shortfall,
+  and rank changes) without a control group.
+\item
+  Ratio outcomes can shift through denominator growth alone, so
+  frozen-denominator checks are useful whenever capital rules scale by
+  assets.
+\item
+  Exposure designs using reconstructed networks inherit the limits of
+  published marginals: sparse, unbalanced marginals prevent exact
+  marginal matching and restrict detectable spillovers to large effects,
+  making bilateral or large-exposure reporting valuable for supervision.
+\end{itemize}
+
+\subsection*{Data and code
+availability}\label{data-and-code-availability}
+\addcontentsline{toc}{subsection}{Data and code availability}
+
+The bulletins are public on NRB's website. The extraction, model,
+synthetic generator, all configurations and the evaluation scripts are
+released at {[}TO FILL: repository URL{]}. Every number in Sections 5--6
+is produced by a named script: synthetic results by
+\texttt{run\_synthetic\_experiment} and \texttt{seed\_significance};
+real-data fits by \texttt{run\_real\_experiment}
+(\texttt{baseline.yaml}, \texttt{ablation\_no\_kl\_pressure.yaml});
+margin balance, zero-cell fit, cap binding, panel window and
+survivorship checks by the companion paper's \texttt{reviewer\_checks},
+\texttt{check\_paper1\_interface}, \texttt{panel\_window\_checks} and
+\texttt{survivorship} scripts, which read the saved reconstruction
+without retraining.
+
+The bulletins are public on NRB's website. Extraction code, model code,
+synthetic generator, configurations, and evaluation scripts are archived
+at {[}TO FILL: repository URL{]}. Each empirical result comes from a
+named script reading the saved reconstruction without retraining: main
+causal estimation from run\_causal\_experiment.py, robustness and power
+checks from reviewer\_checks.py and power\_mde.py, and interface,
+panel-window, extraction-audit, compliance-figure, and survivorship
+checks from check\_paper1\_interface.py, panel\_window\_checks.py,
+audit\_bs\_extraction.py, and plot\_paid\_up\_figures.py
+(\textbf{paper1companion?}).
+
+\subsection*{Declarations}\label{declarations}
+\addcontentsline{toc}{subsection}{Declarations}
+
+Funding:
+
+Competing interests:
+
+Author contributions:
+
+Use of AI tools in preparation:
+
+\subsection*{Appendix A --- Algorithms 2 and
+3}\label{appendix-a-algorithms-2-and-3}
+\addcontentsline{toc}{subsection}{Appendix A --- Algorithms 2 and 3}
+
+\pagebreak
+
+\subsection*{Appendix B --- Variables}\label{appendix-b-variables}
+\addcontentsline{toc}{subsection}{Appendix B --- Variables}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variables and bulletin mappings}
+  \label{tab:variables}
+  \begin{tabular}{ll p{4.5cm} p{4.5cm}}
+    \toprule
+    Symbol & Side & Bulletin line & Transformation \\
+    \midrule
+    $r_{i,t}$ & Assets & \texttt{a. Interbank Lending} (under \texttt{3 SHARE \& OTHER INVESTMENT}) & as reported \\
+    $c_{i,t}$ & Liabilities & \texttt{b. Interbank Borrowing} (under \texttt{2 BORROWINGS}) & as reported \\
+    $K_{i,t}$ & Liabilities & \texttt{1 CAPITAL FUND} & as reported; cap = $\kappa K_{i,t}$ \\
+    $X^{(1)}$ size & Assets & sum of ten top-level asset rows (\texttt{1 LIQUID FUNDS} $\dots$ \texttt{10 NON BANKING ASSETS}) & sum; $r_{i,t}$ not added (already inside item 3) \\
+    $X^{(2)}$ & Liabilities & \texttt{1 CAPITAL FUND} & $\div$ size \\
+    $X^{(3)}$ & Assets & \texttt{1 LIQUID FUNDS} & $\div$ size \\
+    $X^{(4)}$ & both & \texttt{4 LOANS \& ADVANCES} $\div$ \texttt{3 DEPOSITS} & ratio \\
+    $X^{(5)}$ & Liabilities & \texttt{a. NRB} $\div$ \texttt{2 BORROWINGS} & ratio; denominator = sum of sub-items a.–e. when subtotal not printed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection*{Appendix C --- Mutual-information term sweep (synthetic, 5
+seeds
+each)}\label{appendix-c-mutual-information-term-sweep-synthetic-5-seeds-each}
+\addcontentsline{toc}{subsection}{Appendix C --- Mutual-information term
+sweep (synthetic, 5 seeds each)}
+
+\subsection*{References}\label{references}
+\addcontentsline{toc}{subsection}{References}
+
+\section{Code and Artifact Provenance Appendix}
+\label{app:code_provenance}
+
+All empirical estimates, extraction audits, and interface checks are
+produced by modular, read-only scripts that consume pre-saved
+reconstruction artifacts from the first-stage network model without
+retraining or modifying raw data files.
+Table\textasciitilde{}\ref{tab:code_mapping} maps each empirical
+component in the main text and robustness sections to its corresponding
+script, entry point, and output artifact.
+
+\begin{table}[htbp]
+\centering
+\caption{Mapping from empirical analysis and diagnostics to implementation scripts and outputs.}
+\label{tab:code_mapping}
+\begin{tabular}{lp{4.2cm}lp{3.8cm}}
+\toprule
+Analysis / Check & Script & Key Functions & Output Artifact \\
+\midrule
+Main causal estimation & \texttt{models/run\_causal\_experiment.py} & \texttt{build\_inputs}, \texttt{main} & \texttt{results/<cfg>\_seed<seed>.json} \\
+Paper 1 interface check & \texttt{evaluation/check\_paper1\_interface.py} & \texttt{report}, \texttt{main} & \texttt{results/paper1\_interface\_<cfg>.md} \\
+Balance-sheet audit & \texttt{evaluation/audit\_bs\_extraction.py} & \texttt{audit\_sheet}, \texttt{main} & \texttt{results/bs\_extraction\_audit.csv} \\
+Capital-ratio break dump & \texttt{evaluation/diagnose\_capital\_break.py} & \texttt{main} & Stdout table; raw rows \\
+Panel \& window checks & \texttt{evaluation/panel\_window\_checks.py} & \texttt{\_complete}, \texttt{report} & \texttt{results/panel\_window\_checks\_<cfg>.md} \\
+Paid-up plots \& tables & \texttt{evaluation/plot\_paid\_up\_figures.py} & \texttt{plot\_compliance}, \texttt{plot\_event\_study} & \texttt{results/figures/paid\_up\_*.png}, \texttt{.md} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize \textit{Notes:} \texttt{build\_inputs} enforces index alignment with the saved reconstruction artifact, runs marginal consistency checks, slices to \texttt{post\_window\_end} when configured, freezes pre-mandate dose and covariates, and constructs outcomes scaled by \texttt{bank\_size} (sum of top-level assets).}
+\end{table}
+
+\subsection*{Implementation Details by
+Component}\label{implementation-details-by-component}
+\addcontentsline{toc}{subsection}{Implementation Details by Component}
+
+\paragraph{Estimation pipeline and saved run JSONs.}
+
+\texttt{run\_causal\_experiment.py} builds a shared
+\texttt{CausalInputs} bundle per configuration (\texttt{baseline},
+\texttt{clean\_window}, and \texttt{main}), computes quarterly or
+monthly outcome-to-size ratios, estimates the quarterly dose-only total
+effect from Baisakh 2070 via \texttt{fit\_total\_effect}, compares
+pooled treatment-intensity DiD under \texttt{W\_hat} and the RAS
+baseline via \texttt{compare\_against\_ras\_baseline}, fits fiscal-year
+event studies via \texttt{fit\_event\_study}, and evaluates local-linear
+discontinuities via \texttt{fit\_rdd}. All estimates use bank-clustered
+CR1 standard errors and wild cluster restricted (WCR) bootstrap
+\(p\)-values, writing full numerical results to
+\texttt{results/<config>\_seed<seed>.json}.
+
+\paragraph{Artifact interface, provenance, and marginal consistency.}
+
+\texttt{check\_paper1\_interface.py} verifies artifact keys, tensor
+shapes for \texttt{W\_hat} and \texttt{W\_baseline}, non-finite and
+degenerate periods, marginal and capacity-cap consistency against the
+aligned commercial-bank panel (\texttt{check\_marginals}), upstream YAML
+configuration parameters and modification timestamps, capacity-cap
+binding shares (\texttt{cap\_binding\_fraction}), and correlations
+between \texttt{W\_hat} and RAS exposures across post-mandate and all
+cells.
+
+\paragraph{Balance-sheet extraction audit and clean-window cutoff.}
+
+\texttt{audit\_bs\_extraction.py} audits each extracted sheet within a
+tolerance of \(\max(1.0,\, 0.005\,|\text{total}|)\) across top-level
+liability sums against \texttt{TOTAL Liabilities}, top-level asset sums
+(matching \texttt{bank\_size}) against \texttt{TOTAL ASSETS},
+capital-fund sub-items (\texttt{a.}--\texttt{g.}) against
+\texttt{1 CAPITAL FUND}, and balance-sheet equality
+(\texttt{TOTAL Liabilities} vs.~\texttt{TOTAL ASSETS}), while counting
+exact integer values in \(\{1,\dots,9\}\) as potential digit fragments
+and handling both \texttt{total\_rows} and pre-Baisakh 2075
+\texttt{numbering\_reset} layouts. \texttt{diagnose\_capital\_break.py}
+inspects fiscal-year medians of size, capital fund, and their ratio
+alongside raw balance-sheet lines around Asar 2077, Poush 2078, Asar
+2080, and Poush 2081, supporting truncation of the clean window at
+Falgun 2075.
+
+\paragraph{Panel gaps, complete-case survivorship, zero-marginal fit, and KL ablation.}
+
+\texttt{panel\_window\_checks.py} checks calendar-month continuity
+across the reconstructed span (identifying the missing Kartik 2078
+month), compares complete-case bank sets over the full span versus the
+estimation window, counts bank-months with zero published lending or
+borrowing that receive positive implied flows above
+\texttt{ZERO\_TOL = 1.0} NPR million under \texttt{W\_hat} or RAS, and
+computes relative Frobenius and \(L_1\) differences between
+\texttt{W\_hat} and the \texttt{ablation\_no\_kl\_pressure} artifact.
+
+\paragraph{Paid-up compliance and event-study figures.}
+
+\texttt{plot\_paid\_up\_figures.py} generates Figure\textasciitilde2
+(\texttt{paid\_up\_compliance.png})---plotting bank paid-up trajectories
+against the NPR \(8{,}000\) million requirement, pre-window end, and
+Asar 2074 deadline alongside raise-versus-shortfall scatter and the
+\([8{,}000, 8{,}400)\) bunching band (\texttt{BUNCH\_BAND = 1.05})---and
+Figure\textasciitilde3 (\texttt{paid\_up\_event\_study.png}) for NIM and
+net profit/loss relative to reference bin \(-1\), saving both figures
+and their backing tables to
+\texttt{results/figures/paid\_up\_figures.md}.
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-acemoglu2015systemic}
+Acemoglu, Daron, Asuman Ozdaglar, and Alireza Tahbaz-Salehi. 2015.
+{``Systemic Risk and Stability in Financial Networks.''} \emph{American
+Economic Review} 105 (2): 564--608.
+
+\bibitem[\citeproctext]{ref-admati2013bankers}
+Admati, Anat, and Martin Hellwig. 2013. \emph{The Bankers' New Clothes:
+What's Wrong with Banking and What to Do about It}. Princeton University
+Press.
+
+\bibitem[\citeproctext]{ref-aiyar2014does}
+Aiyar, Shekhar, Charles W. Calomiris, and Tomasz Wieladek. 2014. {``Does
+Macro-Prudential Regulation Leak? Evidence from a {UK} Policy
+Experiment.''} \emph{Journal of Money, Credit and Banking} 46 (s1):
+181--214.
+
+\bibitem[\citeproctext]{ref-allen2000financial}
+Allen, Franklin, and Douglas Gale. 2000. {``Financial Contagion.''}
+\emph{Journal of Political Economy} 108 (1): 1--33.
+
+\bibitem[\citeproctext]{ref-anand2018filling}
+Anand, Kartik, Ben Craig, and Goetz von Peter. 2018. {``Filling in the
+Blanks: Network Structure and Interbank Contagion.''} \emph{Quantitative
+Finance} 18 (4): 625--36.
+
+\bibitem[\citeproctext]{ref-angrist2009mostly}
+Angrist, Joshua D., and Jörn-Steffen Pischke. 2009. \emph{Mostly
+Harmless Econometrics: An Empiricist's Companion}. Princeton University
+Press.
+
+\bibitem[\citeproctext]{ref-aronow2017estimating}
+Aronow, Peter M., and Cyrus Samii. 2017. {``Estimating Average Causal
+Effects Under General Interference, with Application to a Social Network
+Experiment.''} \emph{The Annals of Applied Statistics} 11 (4): 1912--47.
+
+\bibitem[\citeproctext]{ref-bcbs2014leverage}
+Basel Committee on Banking Supervision. 2014. {``Basel {III} Leverage
+Ratio Framework and Disclosure Requirements.''} Bank for International
+Settlements.
+
+\bibitem[\citeproctext]{ref-benjamini1995controlling}
+Benjamini, Yoav, and Yosef Hochberg. 1995. {``Controlling the False
+Discovery Rate: A Practical and Powerful Approach to Multiple
+Testing.''} \emph{Journal of the Royal Statistical Society: Series B} 57
+(1): 289--300.
+
+\bibitem[\citeproctext]{ref-bertrand2004much}
+Bertrand, Marianne, Esther Duflo, and Sendhil Mullainathan. 2004. {``How
+Much Should We Trust Differences-in-Differences Estimates?''} \emph{The
+Quarterly Journal of Economics} 119 (1): 249--75.
+
+\bibitem[\citeproctext]{ref-cameron2008bootstrap}
+Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller. 2008.
+{``Bootstrap-Based Improvements for Inference with Clustered Errors.''}
+\emph{The Review of Economics and Statistics} 90 (3): 414--27.
+
+\bibitem[\citeproctext]{ref-dechaisemartin2020two}
+Chaisemartin, Clément de, and Xavier D'Haultfœuille. 2020. {``Two-Way
+Fixed Effects Estimators with Heterogeneous Treatment Effects.''}
+\emph{American Economic Review} 110 (9): 2964--96.
+
+\bibitem[\citeproctext]{ref-deming1940least}
+Deming, W. Edwards, and Frederick F. Stephan. 1940. {``On a Least
+Squares Adjustment of a Sampled Frequency Table When the Expected
+Marginal Totals Are Known.''} \emph{The Annals of Mathematical
+Statistics} 11 (4): 427--44.
+
+\bibitem[\citeproctext]{ref-eisenberg2001systemic}
+Eisenberg, Larry, and Thomas H. Noe. 2001. {``Systemic Risk in Financial
+Systems.''} \emph{Management Science} 47 (2): 236--49.
+
+\bibitem[\citeproctext]{ref-freyaldenhoven2019pre}
+Freyaldenhoven, Simon, Christian Hansen, and Jesse M. Shapiro. 2019.
+{``Pre-Event Trends in the Panel Event-Study Design.''} \emph{American
+Economic Review} 109 (9): 3307--38.
+
+\bibitem[\citeproctext]{ref-furfine2003interbank}
+Furfine, Craig H. 2003. {``Interbank Exposures: Quantifying the Risk of
+Contagion.''} \emph{Journal of Money, Credit and Banking} 35 (1):
+111--28.
+
+\bibitem[\citeproctext]{ref-goodmanbacon2021difference}
+Goodman-Bacon, Andrew. 2021. {``Difference-in-Differences with Variation
+in Treatment Timing.''} \emph{Journal of Econometrics} 225 (2): 254--77.
+
+\bibitem[\citeproctext]{ref-gropp2019banks}
+Gropp, Reint, Thomas Mosk, Steven Ongena, and Carlo Wix. 2019. {``Banks
+Response to Higher Capital Requirements: Evidence from a Quasi-Natural
+Experiment.''} \emph{The Review of Financial Studies} 32 (1): 266--99.
+
+\bibitem[\citeproctext]{ref-hirano2004propensity}
+Hirano, Keisuke, and Guido W. Imbens. 2004. {``The Propensity Score with
+Continuous Treatments.''} In \emph{Applied Bayesian Modeling and Causal
+Inference from Incomplete-Data Perspectives}, edited by Andrew Gelman
+and Xiao-Li Meng, 73--84. Wiley.
+
+\bibitem[\citeproctext]{ref-holm1979simple}
+Holm, Sture. 1979. {``A Simple Sequentially Rejective Multiple Test
+Procedure.''} \emph{Scandinavian Journal of Statistics} 6 (2): 65--70.
+
+\bibitem[\citeproctext]{ref-hudgens2008toward}
+Hudgens, Michael G., and M. Elizabeth Halloran. 2008. {``Toward Causal
+Inference with Interference.''} \emph{Journal of the American
+Statistical Association} 103 (482): 832--42.
+
+\bibitem[\citeproctext]{ref-imbens2015causal}
+Imbens, Guido W., and Donald B. Rubin. 2015. \emph{Causal Inference for
+Statistics, Social, and Biomedical Sciences: An Introduction}. Cambridge
+University Press.
+
+\bibitem[\citeproctext]{ref-jimenez2017macroprudential}
+Jiménez, Gabriel, Steven Ongena, José-Luis Peydró, and Jesús Saurina.
+2017. {``Macroprudential Policy, Countercyclical Bank Capital Buffers,
+and Credit Supply: Evidence from the {Spanish} Dynamic Provisioning
+Experiments.''} \emph{Journal of Political Economy} 125 (6): 2126--77.
+
+\bibitem[\citeproctext]{ref-leung2020treatment}
+Leung, Michael P. 2020. {``Treatment and Spillover Effects Under Network
+Interference.''} \emph{The Review of Economics and Statistics} 102 (2):
+368--80.
+
+\bibitem[\citeproctext]{ref-little2019statistical}
+Little, Roderick JA, and Donald B Rubin. 2019. \emph{Statistical
+Analysis with Missing Data}. John Wiley \& Sons.
+
+\bibitem[\citeproctext]{ref-mackinnon2017wild}
+MacKinnon, James G., and Matthew D. Webb. 2017. {``Wild Bootstrap
+Inference for Wildly Different Cluster Sizes.''} \emph{Journal of
+Applied Econometrics} 32 (2): 233--54.
+
+\bibitem[\citeproctext]{ref-mesonnier2015did}
+Mésonnier, Jean-Stéphane, and Allen Monks. 2015. {``Did the {EBA}
+Capital Exercise Cause a Credit Crunch in the Euro Area?''}
+\emph{International Journal of Central Banking} 11 (3): 75--117.
+
+\bibitem[\citeproctext]{ref-myers1984corporate}
+Myers, Stewart C., and Nicholas S. Majluf. 1984. {``Corporate Financing
+and Investment Decisions When Firms Have Information That Investors Do
+Not Have.''} \emph{Journal of Financial Economics} 13 (2): 187--221.
+
+\bibitem[\citeproctext]{ref-npc2015pdna}
+National Planning Commission, Government of Nepal. 2015. {``Nepal
+Earthquake 2015: Post Disaster Needs Assessment.''} Kathmandu:
+Government of Nepal.
+
+\bibitem[\citeproctext]{ref-nrbbulletins}
+Nepal Rastra Bank. 2013-\/-2026. {``Banking and Financial Statistics.''}
+Bank and Financial Institutions Regulation Department, Kathmandu.
+
+\bibitem[\citeproctext]{ref-nrb2064circular25}
+---------. 2007. {``Circular No. 25 (2063/64).''} Kathmandu.
+
+\bibitem[\citeproctext]{ref-nrb2070circular02}
+---------. 2013. {``Circular No. 02 (2070/71).''} Kathmandu.
+
+\bibitem[\citeproctext]{ref-nrb2015caf}
+---------. 2015. {``Capital Adequacy Framework, 2015.''} Bank and
+Financial Institutions Regulation Department, Kathmandu.
+
+\bibitem[\citeproctext]{ref-nrb2073unified}
+---------. 2016. {``Unified Directive 2073.''} Kathmandu.
+
+\bibitem[\citeproctext]{ref-nrblistbfi}
+---------. 2025. {``List of Banks and Financial Institutions.''}
+Kathmandu.
+
+\bibitem[\citeproctext]{ref-rambachan2023more}
+Rambachan, Ashesh, and Jonathan Roth. 2023. {``A More Credible Approach
+to Parallel Trends.''} \emph{The Review of Economic Studies} 90 (5):
+2555--91.
+
+\bibitem[\citeproctext]{ref-roodman2019fast}
+Roodman, David, James G. MacKinnon, Morten Ørregaard Nielsen, and
+Matthew D. Webb. 2019. {``Fast and Wild: Bootstrap Inference in {Stata}
+Using Boottest.''} \emph{The Stata Journal} 19 (1): 4--60.
+
+\bibitem[\citeproctext]{ref-roth2022pretest}
+Roth, Jonathan. 2022. {``Pretest with Caution: Event-Study Estimates
+After Testing for Parallel Trends.''} \emph{American Economic Review:
+Insights} 4 (3): 305--22.
+
+\bibitem[\citeproctext]{ref-squartini2018reconstruction}
+Squartini, Tiziano, Guido Caldarelli, Giulio Cimini, Andrea Gabrielli,
+and Diego Garlaschelli. 2018. {``Reconstruction Methods for Networks:
+The Case of Economic and Financial Systems.''} \emph{Physics Reports}
+757: 1--47. \url{https://doi.org/10.1016/j.physrep.2018.06.008}.
+
+\bibitem[\citeproctext]{ref-tchetgen2012causal}
+Tchetgen Tchetgen, Eric J., and Tyler J. VanderWeele. 2012. {``On Causal
+Inference in the Presence of Interference.''} \emph{Statistical Methods
+in Medical Research} 21 (1): 55--75.
+
+\bibitem[\citeproctext]{ref-upper2011simulation}
+Upper, Christian. 2011. {``Simulation Methods to Assess the Contagion
+Risk in Interbank Markets.''} \emph{Journal of Financial Stability} 7
+(3): 111--25. \url{https://doi.org/10.1016/j.jfs.2011.05.001}.
+
+\bibitem[\citeproctext]{ref-webb2023reworking}
+Webb, Matthew D. 2023. {``Reworking Wild Bootstrap-Based Inference for
+Clustered Errors.''} \emph{Canadian Journal of Economics} 56 (3):
+839--58.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

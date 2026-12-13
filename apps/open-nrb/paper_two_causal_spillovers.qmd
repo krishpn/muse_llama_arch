@@ -143,9 +143,7 @@ Outcome for bank $i$ depends on two exposure components. Formalized as a panel r
 
 \begin{flalign}
     y_{i,t} = \beta \cdot \text{dose}_{i,t} + \gamma \cdot \text{spillover}_{i,t} + \delta^\top Z_{i,t} + \alpha_i + \tau_t + \varepsilon_{i,t} \qquad \label{eq:equation_a}
-\end{flalign} 
-
-\begin{flalign}
+\end{flalign} \begin{flalign}
     \text{spillover}_{i,t} = \sum_j \hat W_{ij,t} \cdot \text{dose}_{j,t} \qquad  \label{eq:equation_b}
 \end{flalign}
 
